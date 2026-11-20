@@ -8,7 +8,7 @@ type Props = {
   subtitle?: React.ReactNode;
   align?: "left" | "center";
   as?: "h1" | "h2";
-  size?: "display" | "h1" | "h2";
+  size?: "display" | "h1" | "h2" | "h2-sm";
   className?: string;
 };
 
@@ -16,6 +16,7 @@ const sizes = {
   display: "text-4xl sm:text-5xl lg:text-6xl xl:text-display",
   h1: "text-4xl sm:text-5xl xl:text-h1",
   h2: "text-3xl sm:text-4xl xl:text-h2",
+  "h2-sm": "text-3xl xl:text-4xl",
 };
 
 export default function SectionHeading({
