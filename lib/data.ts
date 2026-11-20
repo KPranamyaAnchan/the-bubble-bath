@@ -188,7 +188,7 @@ export const posts: Post[] = [
     title: "How Often Should You Groom Your Dog?",
     excerpt:
       "A coat-by-coat guide to grooming frequency, and why monthly maintenance grooming makes such a difference.",
-    category: "Featured",
+    category: "Grooming Guide",
     date: "Oct 2026",
     readTime: "5 min read",
     image: "/images/placeholders/blog-featured.svg",
