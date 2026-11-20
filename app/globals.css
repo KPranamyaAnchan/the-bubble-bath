@@ -68,3 +68,10 @@
     @apply font-display font-semibold text-ink;
   }
 }
+
+/* Long-form blog article headings */
+@layer components {
+  .article h2 {
+    @apply pt-6 font-display text-2xl font-semibold text-ink md:text-3xl;
+  }
+}
