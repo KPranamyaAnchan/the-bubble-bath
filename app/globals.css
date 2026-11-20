@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Scan every page and component for class names (not only already-compiled routes). */
+@source "../app";
+@source "../components";
+@source "../lib";
+
 /*
   Design tokens extracted from the designs in /design.
   Everything here becomes a Tailwind utility, e.g. bg-butter, text-berry,
