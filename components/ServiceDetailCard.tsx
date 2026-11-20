@@ -8,9 +8,9 @@ export default function ServiceDetailCard({ service }: { service: Service }) {
   return (
     <article
       id={service.slug}
-      className="grid h-full scroll-mt-24 grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-4 rounded-card border-2 border-line bg-butter p-4 sm:gap-5 lg:p-5"
+      className="grid h-full scroll-mt-24 gap-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] rounded-card border-2 border-line bg-butter p-4 sm:gap-5 lg:p-5"
     >
-      <div className="relative min-h-48 overflow-hidden rounded-2xl bg-pink-soft">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-pink-soft sm:aspect-auto sm:min-h-48">
         <Image
           src={service.image}
           alt={`${service.title} at The Bubble Bath`}

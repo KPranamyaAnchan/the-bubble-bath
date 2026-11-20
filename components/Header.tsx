@@ -56,10 +56,12 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href={site.bookHref} className="hidden sm:inline-flex">
-            <span className="xl:hidden">Book Now</span>
-            <span className="hidden xl:inline">Book an appointment</span>
-          </Button>
+          <div className="hidden sm:block">
+            <Button href={site.bookHref}>
+              <span className="xl:hidden">Book Now</span>
+              <span className="hidden xl:inline">Book an appointment</span>
+            </Button>
+          </div>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ink lg:hidden"
