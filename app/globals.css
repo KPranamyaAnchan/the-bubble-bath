@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+  Design tokens extracted from the designs in /design.
+  Everything here becomes a Tailwind utility, e.g. bg-butter, text-berry,
+  font-display, text-display, rounded-card, shadow-card.
+*/
+@theme {
+  /* Colours */
+  --color-butter: #fff0b3; /* main yellow section background */
+  --color-cream: #fff9db; /* light cream section background */
+  --color-sun: #ffd60a; /* brand yellow: primary buttons, icon circles */
+  --color-sun-soft: #ffe57a; /* yellow highlighter / borders */
+  --color-pink: #e88aa8; /* pink buttons, CTA banners, paw icons */
+  --color-pink-soft: #f7c8dc; /* decorative blobs */
+  --color-blush: #fde6ef; /* pale pink panels */
+  --color-berry: #a8325e; /* eyebrow labels, accent text */
+  --color-ink: #1a1a1a; /* headings, footer background */
+  --color-body: #4a4540; /* paragraph text */
+  --color-line: #f0e2a8; /* card borders on yellow */
+  --color-placeholder: #eeeeee;
+
+  /* Fonts (variables are set by next/font in app/layout.tsx) */
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Font sizes (desktop values; pages step down with responsive prefixes) */
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 600;
+  --text-display: 4.5rem; /* 72px hero headings */
+  --text-display--line-height: 1.1;
+  --text-h1: 3.5rem; /* 56px page headings */
+  --text-h1--line-height: 1.1;
+  --text-h2: 3rem; /* 48px section headings */
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.5rem; /* 24px card titles */
+  --text-h3--line-height: 1.25;
+  --text-lead: 1.25rem; /* 20px intro paragraphs */
+  --text-lead--line-height: 1.6;
+
+  /* Radius */
+  --radius-card: 1.5rem; /* 24px cards */
+  --radius-panel: 2.5rem; /* 40px large panels and banners */
+
+  /* Shadows */
+  --shadow-card: 0 10px 30px -12px rgb(26 26 26 / 0.15);
+  --shadow-polaroid: 0 12px 24px -10px rgb(26 26 26 / 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold text-ink;
+  }
+}
