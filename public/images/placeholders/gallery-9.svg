@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="880" viewBox="0 0 800 880">
+  <rect width="800" height="880" fill="#EEEEEE"/>
+  <g transform="translate(368 376)" fill="none" stroke="#9A9A9A" stroke-width="4.571428571428571" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="64" height="64" rx="10.666666666666666"/>
+    <circle cx="22.4" cy="22.4" r="6.4"/>
+    <path d="M64 41.6 L44.8 24.32 L0 64"/>
+  </g>
+  <text x="400" y="484.8" font-family="Arial, sans-serif" font-size="26.88" text-anchor="middle" fill="#7A7A7A">Dog photo</text>
+</svg>

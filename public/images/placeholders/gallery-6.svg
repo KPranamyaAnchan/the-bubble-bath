@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="580" viewBox="0 0 800 580">
+  <rect width="800" height="580" fill="#EEEEEE"/>
+  <g transform="translate(376.8 243.6)" fill="none" stroke="#9A9A9A" stroke-width="3.314285714285714" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="46.4" height="46.4" rx="7.733333333333333"/>
+    <circle cx="16.24" cy="16.24" r="4.64"/>
+    <path d="M46.4 30.16 L32.48 17.631999999999998 L0 46.4"/>
+  </g>
+  <text x="400" y="322.48" font-family="Arial, sans-serif" font-size="19.488" text-anchor="middle" fill="#7A7A7A">Salon photo</text>
+</svg>

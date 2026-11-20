@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" viewBox="0 0 880 660">
+  <rect width="880" height="660" fill="#EEEEEE"/>
+  <g transform="translate(413.6 277.2)" fill="none" stroke="#9A9A9A" stroke-width="3.771428571428572" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="52.800000000000004" height="52.800000000000004" rx="8.8"/>
+    <circle cx="18.48" cy="18.48" r="5.280000000000001"/>
+    <path d="M52.800000000000004 34.32000000000001 L36.96 20.064000000000004 L0 52.800000000000004"/>
+  </g>
+  <text x="440" y="366.96" font-family="Arial, sans-serif" font-size="22.176000000000002" text-anchor="middle" fill="#7A7A7A">Grooming station photo</text>
+</svg>

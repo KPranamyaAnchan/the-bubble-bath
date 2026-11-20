@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="830" viewBox="0 0 1200 830">
+  <rect width="1200" height="830" fill="#EEEEEE"/>
+  <g transform="translate(566.8 348.6)" fill="none" stroke="#9A9A9A" stroke-width="4.742857142857143" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="66.4" height="66.4" rx="11.066666666666668"/>
+    <circle cx="23.240000000000002" cy="23.240000000000002" r="6.640000000000001"/>
+    <path d="M66.4 43.160000000000004 L46.480000000000004 25.232000000000003 L0 66.4"/>
+  </g>
+  <text x="600" y="461.48" font-family="Arial, sans-serif" font-size="27.888" text-anchor="middle" fill="#7A7A7A">Featured post image</text>
+</svg>

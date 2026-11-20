@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800">
+  <rect width="1600" height="800" fill="#EEEEEE"/>
+  <g transform="translate(768 336)" fill="none" stroke="#9A9A9A" stroke-width="4.571428571428571" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="64" height="64" rx="10.666666666666666"/>
+    <circle cx="22.4" cy="22.4" r="6.4"/>
+    <path d="M64 41.6 L44.8 24.32 L0 64"/>
+  </g>
+  <text x="800" y="444.8" font-family="Arial, sans-serif" font-size="26.88" text-anchor="middle" fill="#7A7A7A">Post cover image</text>
+</svg>

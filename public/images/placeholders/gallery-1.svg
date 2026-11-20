@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640">
+  <rect width="800" height="640" fill="#EEEEEE"/>
+  <g transform="translate(374.4 268.8)" fill="none" stroke="#9A9A9A" stroke-width="3.6571428571428575" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="51.2" height="51.2" rx="8.533333333333333"/>
+    <circle cx="17.919999999999998" cy="17.919999999999998" r="5.120000000000001"/>
+    <path d="M51.2 33.28 L35.839999999999996 19.456000000000003 L0 51.2"/>
+  </g>
+  <text x="400" y="355.84" font-family="Arial, sans-serif" font-size="21.504" text-anchor="middle" fill="#7A7A7A">Before / after photo</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="540" viewBox="0 0 420 540">
+  <rect width="420" height="540" fill="#EEEEEE"/>
+  <g transform="translate(193.2 236.4)" fill="none" stroke="#9A9A9A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="33.6" height="33.6" rx="5.6000000000000005"/>
+    <circle cx="11.76" cy="11.76" r="3.3600000000000003"/>
+    <path d="M33.6 21.840000000000003 L23.52 12.768 L0 33.6"/>
+  </g>
+  <text x="210" y="293.52" font-family="Arial, sans-serif" font-size="14.112" text-anchor="middle" fill="#7A7A7A">Oil massage photo</text>
+</svg>
