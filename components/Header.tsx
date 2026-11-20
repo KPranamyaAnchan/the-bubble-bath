@@ -33,7 +33,7 @@ export default function Header() {
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7 xl:gap-9">
+          <ul className="flex items-center gap-5 xl:gap-9">
             {navLinks.map((link) => {
               const active = isActive(pathname, link.href);
               return (
@@ -56,7 +56,7 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <div className="hidden sm:block">
-            <Button href={site.bookHref}>Book Now</Button>
+            <Button href={site.bookHref}>Book an appointment</Button>
           </div>
           <button
             type="button"
