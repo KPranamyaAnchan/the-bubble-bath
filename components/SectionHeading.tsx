@@ -31,7 +31,7 @@ export default function SectionHeading({
 }: Props) {
   const center = align === "center";
   return (
-    <div className={`${center ? "text-center" : ""} ${className}`}>
+    <div className={`reveal ${center ? "text-center" : ""} ${className}`}>
       {eyebrow && (
         <Eyebrow icon={eyebrowIcon} className={`mb-3 ${center ? "justify-center" : ""}`}>
           {eyebrow}

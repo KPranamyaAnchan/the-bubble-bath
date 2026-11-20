@@ -49,6 +49,7 @@ export default function AboutPage() {
     <>
       {/* Hero */}
       <Section
+        hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         innerClassName="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]"
         decor={
@@ -72,7 +73,7 @@ export default function AboutPage() {
             subtitle="A grooming salon and pet store built around one thing: your pet's comfort."
           />
         </div>
-        <div className="relative -mt-12 hidden md:block lg:-mt-20">
+        <div className="relative -mt-12 hidden animate-fade-up md:block lg:-mt-20">
           <Image
             src="/images/golden-peek-transparent.png"
             alt="Golden Retriever peeking upside down into the frame"
@@ -110,7 +111,7 @@ export default function AboutPage() {
             ))}
           </dl>
         </div>
-        <div className="relative mx-auto w-full max-w-xl">
+        <div className="reveal relative mx-auto w-full max-w-xl">
           {/* Pink copy of the same outline, offset down-right like the design */}
           <Blob shape="drop" className="inset-0 translate-x-4 translate-y-5 bg-pink-soft" />
           <div className="relative aspect-[6/5] overflow-hidden" style={{ borderRadius: blobShapes.drop }}>
@@ -138,7 +139,7 @@ export default function AboutPage() {
             title="A visit, from wag-in to wag-out"
             subtitle="A bright, hygienic grooming space with sterilised tools and dedicated stations. Built for calm, careful, one-pup-at-a-time grooming."
           />
-          <div className="relative mt-6 max-w-sm">
+          <div className="reveal relative mt-6 max-w-sm">
             <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-panel bg-pink-soft" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-panel">
               <Image
@@ -151,9 +152,9 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-        <ol className="grid content-center gap-4 sm:grid-cols-2">
+        <ol className="stagger grid content-center gap-4 sm:grid-cols-2">
           {steps.map((s, i) => (
-            <li key={s.title}>
+            <li key={s.title} className="reveal">
               <StepCard step={String(i + 1).padStart(2, "0")} {...s} />
             </li>
           ))}

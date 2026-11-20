@@ -134,6 +134,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
     <>
       {/* Header + cover */}
       <Section
+        hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
@@ -167,7 +168,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
             {post.date} · {post.readTime}
           </p>
         </div>
-        <div className="relative mx-auto mt-8 aspect-[2/1] max-w-5xl overflow-hidden rounded-panel border-2 border-line">
+        <div className="reveal relative mx-auto mt-8 aspect-[2/1] max-w-5xl overflow-hidden rounded-panel border-2 border-line">
           <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
         </div>
       </Section>
@@ -198,9 +199,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
             All posts
           </Button>
         </div>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="stagger mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="reveal">
               <BlogCard post={p} className="bg-cream" />
             </li>
           ))}

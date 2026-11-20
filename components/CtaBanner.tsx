@@ -1,33 +1,29 @@
 import Image from "next/image";
 import Button from "./Button";
-import Icon from "./Icon";
 import Section from "./Section";
 import { site } from "@/lib/data";
 
 type Props = { title: string; peekingDog?: boolean; className?: string };
 
-// Pink call-to-action banner with a "Book Now" button.
+// Compact pink call-to-action banner with a "Book Now" button.
 export default function CtaBanner({ title, peekingDog = false, className = "bg-cream" }: Props) {
   return (
     <Section className={className}>
-      <div className={`relative ${peekingDog ? "pt-16 md:pt-24 lg:pt-28" : ""}`}>
-        {peekingDog && (
-          <Image
-            src="/images/bubble-bath-dog-transparent.png"
-            alt=""
-            width={951}
-            height={504}
-            className="absolute right-6 top-0 w-40 md:right-12 md:w-56 lg:right-0 lg:w-64"
-          />
-        )}
-        <div className="relative flex flex-col items-start gap-6 rounded-panel bg-pink px-6 py-8 sm:flex-row sm:items-center sm:justify-between md:px-12 md:py-10 lg:px-16 lg:py-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-h2">{title}</h2>
-          <Button href={site.bookHref} size="lg">
-            Book Now
-          </Button>
+      <div className={`reveal mx-auto max-w-6xl ${peekingDog ? "pt-16 md:pt-20 lg:pt-24" : ""}`}>
+        <div className="relative flex flex-col items-start gap-4 rounded-card bg-pink px-6 py-6 sm:flex-row sm:items-center sm:justify-between md:px-10 md:py-7 lg:px-12 lg:py-8">
           {peekingDog && (
-            <Icon name="bath" className="absolute bottom-4 left-1/2 hidden size-10 lg:block" />
+            // Paws rest on the top edge of the banner
+            <Image
+              src="/images/bubble-bath-dog-transparent.png"
+              alt=""
+              width={951}
+              height={504}
+              sizes="192px"
+              className="pointer-events-none absolute bottom-[calc(100%-4px)] right-8 w-32 md:right-12 md:w-40 lg:w-48"
+            />
           )}
+          <h2 className="text-xl md:text-2xl lg:text-[1.75rem]">{title}</h2>
+          <Button href={site.bookHref}>Book Now</Button>
         </div>
       </div>
     </Section>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 type Variant = "sun" | "pink" | "outline";
-type Size = "md" | "lg";
+type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   sun: "bg-sun text-ink hover:brightness-95",
@@ -10,8 +10,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-2.5 text-sm",
-  lg: "px-6 py-3 text-[15px]",
+  sm: "px-4 py-1.5 text-xs",
+  md: "px-5 py-2 text-sm",
+  lg: "px-6 py-2.5 text-sm lg:text-[15px]",
 };
 
 type Props = {
@@ -23,7 +24,7 @@ type Props = {
 };
 
 export default function Button({ href, children, variant = "sun", size = "md", className = "" }: Props) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition ${variants[variant]} ${sizes[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 hover:-translate-y-0.5 active:translate-y-0 ${variants[variant]} ${sizes[size]} ${className}`;
   if (href.startsWith("http") || href.startsWith("tel:")) {
     return (
       <a

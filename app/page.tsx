@@ -38,11 +38,12 @@ export default function Home() {
     <>
       {/* Hero */}
       <Section
+        hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         innerClassName="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]"
         decor={<Wave className="z-10 text-cream" />}
       >
-        <div className="relative z-10">
+        <div className="relative z-10 animate-fade-up">
           <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-display">
             Fresh, fluffy & <Highlight>happy</Highlight>
             <br /> pups start here
@@ -69,7 +70,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-sm lg:mr-0 lg:max-w-[460px]">
+        <div className="relative mx-auto w-full max-w-sm animate-fade-up [animation-delay:150ms] lg:mr-0 lg:max-w-[460px]">
           {/* Tilted pink pebble behind the puppy, as in the design */}
           <Blob shape="drop" className="left-[14%] right-[6%] top-[3%] bottom-[22%] -rotate-[24deg] bg-pink-soft" />
           <Image
@@ -81,9 +82,9 @@ export default function Home() {
             sizes="(min-width: 1024px) 360px, 70vw"
             className="relative mx-auto -mb-16 w-[78%] md:-mb-20 lg:-mb-24"
           />
-          <Icon name="paw" className="absolute left-[8%] top-0 size-8 text-pink" />
-          <Icon name="paw" className="absolute -right-2 top-[45%] size-12 text-pink" />
-          <Icon name="bone" className="absolute -left-1 top-[62%] size-10 rotate-[-35deg] fill-current text-pink" />
+          <Icon name="paw" className="absolute left-[8%] top-0 size-8 animate-float text-pink" />
+          <Icon name="paw" className="absolute -right-2 top-[45%] size-12 animate-float-slow text-pink" />
+          <Icon name="bone" className="absolute -left-1 top-[62%] size-10 rotate-[-35deg] animate-float fill-current text-pink [animation-delay:1s]" />
           <span aria-hidden className="absolute left-[2%] top-1/4 size-3 rounded-full bg-sun" />
           <span aria-hidden className="absolute right-[22%] top-[2%] size-5 rounded-full bg-sun" />
           <span aria-hidden className="absolute right-[4%] top-[66%] size-4 rounded-full border-2 border-ink" />
@@ -114,9 +115,9 @@ export default function Home() {
             View all services <Icon name="arrow" className="size-4" />
           </Link>
         </div>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s) => (
-            <li key={s.slug}>
+            <li key={s.slug} className="reveal">
               <ServiceCard title={s.title} text={s.short} icon={s.homeIcon} />
             </li>
           ))}
@@ -125,7 +126,7 @@ export default function Home() {
 
       {/* About */}
       <Section className="bg-butter" innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="relative mx-auto w-full max-w-lg">
+        <div className="reveal relative mx-auto w-full max-w-lg">
           {/* Same pebble outline as the photo, turned slightly so it peeks out top-right and bottom-left */}
           <Blob shape="pebble" className="inset-0 translate-y-3 rotate-[9deg] bg-pink-soft" />
           <div className="relative aspect-[4/3] overflow-hidden" style={{ borderRadius: blobShapes.pebble }}>
@@ -137,7 +138,7 @@ export default function Home() {
               className="object-cover object-top"
             />
           </div>
-          <Icon name="sparkle" className="absolute -top-3 right-6 size-8" />
+          <Icon name="sparkle" className="absolute -top-3 right-6 size-8 animate-float" />
         </div>
         <div>
           <SectionHeading eyebrow="About us" eyebrowIcon="brush" title="Grooming with love, not just scissors" />
@@ -155,12 +156,14 @@ export default function Home() {
 
       {/* Why us */}
       <div className="bg-butter px-6 md:px-12 lg:px-20">
-        <section className="relative mx-auto max-w-[1760px] rounded-panel bg-blush px-6 py-10 md:px-12 lg:px-16 lg:py-12">
-          <Icon name="paw" className="absolute -top-4 right-10 size-10 text-pink" />
+        <section className="reveal relative mx-auto max-w-[1760px] rounded-panel bg-blush px-6 py-10 md:px-12 lg:px-16 lg:py-12">
+          <Icon name="paw" className="absolute -top-4 right-10 size-10 animate-float text-pink" />
           <SectionHeading align="center" title="Why pups (and parents) love us" />
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="stagger mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {reasons.map((r) => (
-              <FeatureItem key={r.title} title={r.title} text={r.text} />
+              <div key={r.title} className="reveal">
+                <FeatureItem title={r.title} text={r.text} />
+              </div>
             ))}
           </div>
         </section>
@@ -187,9 +190,9 @@ export default function Home() {
             title="Our Hygiene Promise"
             subtitle="Every pup gets a clean start, every single time."
           />
-          <PawList className="mt-5" items={hygiene} />
+          <PawList className="reveal mt-5" items={hygiene} />
         </div>
-        <div className="relative mx-auto w-full max-w-xl">
+        <div className="reveal relative mx-auto w-full max-w-xl">
           {/* Pink pebble peeking out on the left, right and bottom of the photo */}
           <Blob shape="bean" className="-bottom-6 -left-7 -right-6 top-[14%] rotate-3 bg-pink-soft" />
           <div className="relative aspect-[5/4] overflow-hidden rounded-panel bg-white">
@@ -220,9 +223,9 @@ export default function Home() {
             See full gallery
           </Button>
         </div>
-        <ul className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+        <ul className="stagger mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {hallOfFame.map((dog, i) => (
-            <li key={dog.image}>
+            <li key={dog.image} className="reveal">
               <Polaroid image={dog.image} name={dog.name} rotate={tilts[i]} />
             </li>
           ))}
@@ -245,7 +248,7 @@ export default function Home() {
           </>
         }
       >
-        <div className="relative mx-auto max-w-2xl pt-6">
+        <div className="reveal relative mx-auto max-w-2xl pt-6">
           {/* Pink pebble behind the card, spilling out bottom-left and right */}
           <Blob shape="drop" className="-bottom-6 -left-6 -right-10 top-[12%] -rotate-6 bg-pink-soft md:-left-12 md:-right-24 md:-bottom-8" />
           <Testimonials items={testimonials} />

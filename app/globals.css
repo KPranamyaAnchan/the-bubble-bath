@@ -52,6 +52,82 @@
   /* Shadows */
   --shadow-card: 0 10px 30px -12px rgb(26 26 26 / 0.15);
   --shadow-polaroid: 0 12px 24px -10px rgb(26 26 26 / 0.25);
+
+  /* Animations: animate-fade-up (page load), animate-float / animate-float-slow (decorations) */
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+}
+
+/*
+  Scroll reveal: add the "reveal" class to anything that should fade up as it scrolls into view.
+  components/ScrollReveal.tsx adds "js-reveal" to <html> and "is-visible" to each element,
+  so content stays visible if JavaScript is off. Put "stagger" on a list to cascade its items.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .stagger > :nth-child(2) {
+    --reveal-delay: 80ms;
+  }
+  .stagger > :nth-child(3) {
+    --reveal-delay: 160ms;
+  }
+  .stagger > :nth-child(4) {
+    --reveal-delay: 240ms;
+  }
+  .stagger > :nth-child(5) {
+    --reveal-delay: 120ms;
+  }
+  .stagger > :nth-child(6) {
+    --reveal-delay: 200ms;
+  }
+  .stagger > :nth-child(7) {
+    --reveal-delay: 280ms;
+  }
+  .stagger > :nth-child(8) {
+    --reveal-delay: 360ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer base {

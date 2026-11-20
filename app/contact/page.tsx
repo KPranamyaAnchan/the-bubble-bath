@@ -46,6 +46,7 @@ export default function ContactPage() {
   return (
     <>
       <Section
+        hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         innerClassName="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]"
         decor={
@@ -73,21 +74,21 @@ export default function ContactPage() {
           height={1923}
           priority
           sizes="(min-width: 768px) 320px, 60vw"
-          className="relative mx-auto -mb-24 w-56 md:-mb-28 md:w-72 lg:-mb-36 lg:w-80"
+          className="relative mx-auto -mb-24 w-56 animate-fade-up md:-mb-28 md:w-72 lg:-mb-36 lg:w-80"
         />
       </Section>
 
       <Section className="bg-cream">
-        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="stagger grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {cards.map((card) => (
-            <li key={card.title} className="flex flex-col rounded-card border-2 border-line bg-butter p-6">
-              <span className="inline-flex size-12 items-center justify-center rounded-full bg-sun">
-                <Icon name={card.icon} className="size-6" />
+            <li key={card.title} className="reveal flex flex-col rounded-card border-2 border-line bg-butter p-5">
+              <span className="inline-flex size-9 items-center justify-center rounded-full bg-sun">
+                <Icon name={card.icon} className="size-[18px]" />
               </span>
-              <h2 className="mt-5 text-lg lg:text-h3">{card.title}</h2>
-              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-body">{card.body}</p>
+              <h2 className="mt-3 text-base lg:text-lg">{card.title}</h2>
+              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-body">{card.body}</p>
               {card.action && (
-                <Button href={card.action.href} variant="pink" className="mt-5 self-start">
+                <Button href={card.action.href} variant="pink" className="mt-4 self-start">
                   {card.action.label}
                 </Button>
               )}

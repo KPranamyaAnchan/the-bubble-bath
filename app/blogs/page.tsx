@@ -17,6 +17,7 @@ export default function BlogsPage() {
     <>
       {/* Hero + featured post */}
       <Section
+        hero
         className="overflow-hidden bg-butter"
         decor={<span aria-hidden className="absolute -left-32 -top-40 size-80 rounded-full bg-pink-soft lg:size-[26rem]" />}
       >
@@ -32,15 +33,15 @@ export default function BlogsPage() {
           }
         />
 
-        <article className="relative mt-24 rounded-panel bg-white p-3 sm:mt-28 lg:mt-12 lg:p-5">
+        <article className="reveal relative mt-24 rounded-panel bg-white p-3 sm:mt-32 lg:mt-10 lg:p-5">
           <Image
             src="/images/dachshund-puppy-transparent.png"
             alt=""
             width={733}
             height={1100}
             priority
-            sizes="240px"
-            className="pointer-events-none absolute -top-22 right-6 z-10 w-32 sm:-top-27 sm:w-40 lg:-top-40 lg:right-[8%] lg:w-60"
+            sizes="224px"
+            className="pointer-events-none absolute right-6 top-0 z-10 w-32 -translate-y-[60%] sm:w-40 lg:right-[8%] lg:w-56"
           />
           <Link href={`/blogs/${featuredPost.slug}`} className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
             <div className="relative aspect-[3/2] overflow-hidden rounded-card">
@@ -67,9 +68,9 @@ export default function BlogsPage() {
       {/* All posts */}
       <Section className="bg-cream">
         <h2 className="sr-only">Latest posts</h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {listedPosts.map((post) => (
-            <li key={post.slug}>
+            <li key={post.slug} className="reveal">
               <BlogCard post={post} />
             </li>
           ))}

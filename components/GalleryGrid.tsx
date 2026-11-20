@@ -32,7 +32,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
 
       <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:mt-8 lg:columns-3">
         {visible.map((item) => (
-          <li key={item.title} className="mb-4 break-inside-avoid">
+          <li key={item.title} className="reveal mb-4 break-inside-avoid">
             <figure className="rounded-card bg-white p-2.5 shadow-card">
               <Image
                 src={item.image}

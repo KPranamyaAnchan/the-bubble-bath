@@ -43,11 +43,12 @@ export default function ServicesPage() {
     <>
       {/* Hero */}
       <Section
+        hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
             <Blob shape="bean" className="-left-24 bottom-0 h-56 w-56 bg-pink-soft md:h-72 md:w-72 lg:h-80 lg:w-80" />
-            <Icon name="bone" className="absolute right-[8%] top-16 size-10 rotate-[30deg] fill-current text-pink" />
+            <Icon name="bone" className="absolute right-[8%] top-16 size-10 rotate-[30deg] animate-float fill-current text-pink" />
             <span aria-hidden className="absolute right-[12%] top-1/2 size-5 rounded-full bg-sun" />
             <Wave className="text-cream" />
           </>
@@ -79,12 +80,12 @@ export default function ServicesPage() {
             </>
           }
         />
-        <div className="mt-6 grid gap-6 border-t border-black/10 pt-6 md:grid-cols-2">
+        <div className="stagger mt-6 grid gap-6 border-t border-black/10 pt-6 md:grid-cols-2">
           {approach.map((a) => (
-            <div key={a.title} className="flex gap-4">
+            <div key={a.title} className="reveal flex gap-4">
               <IconCircle icon={a.icon} />
               <div>
-                <h3 className="text-lg lg:text-h3">{a.title}</h3>
+                <h3 className="text-base lg:text-lg">{a.title}</h3>
                 <p className="mt-1 max-w-lg text-[15px] text-body">{a.text}</p>
               </div>
             </div>
@@ -92,9 +93,9 @@ export default function ServicesPage() {
         </div>
 
         <h2 className="sr-only">Our services</h2>
-        <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-12 xl:grid-cols-3">
+        <ul className="stagger mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 xl:grid-cols-4">
           {services.map((s) => (
-            <li key={s.slug}>
+            <li key={s.slug} className="reveal">
               <ServiceDetailCard service={s} />
             </li>
           ))}
@@ -103,7 +104,7 @@ export default function ServicesPage() {
 
       {/* Care beyond the coat */}
       <div className="bg-cream px-6 pb-12 md:px-12 md:pb-16 lg:px-20 lg:pb-20">
-        <section className="relative mx-auto grid max-w-[1760px] items-center gap-8 rounded-panel bg-blush px-6 py-8 md:px-10 lg:grid-cols-2 lg:px-12 lg:py-10">
+        <section className="reveal relative mx-auto grid max-w-[1760px] items-center gap-8 rounded-panel bg-blush px-6 py-8 md:px-10 lg:grid-cols-2 lg:px-12 lg:py-10">
           <Icon name="paw" className="absolute -top-3 right-8 size-10 text-pink" />
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <div className="relative shrink-0">
@@ -122,10 +123,10 @@ export default function ServicesPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {care.map((c) => (
-              <article key={c.title} className="rounded-card bg-white p-5">
+              <article key={c.title} className="rounded-card bg-white p-4 lg:p-5">
                 <IconCircle icon={c.icon} />
-                <h3 className="mt-3 text-lg">{c.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-body">{c.text}</p>
+                <h3 className="mt-3 text-base lg:text-lg">{c.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-body">{c.text}</p>
               </article>
             ))}
           </div>

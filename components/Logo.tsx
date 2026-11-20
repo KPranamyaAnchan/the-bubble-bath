@@ -13,8 +13,8 @@ export default function Logo({ size = "sm", className = "" }: Props) {
   }
   return (
     <Link href="/" className={`flex items-center gap-3 ${className}`} aria-label={`${site.name} home`}>
-      <Image src={site.logo} alt="" width={52} height={52} className="size-10 lg:size-12" />
-      <span className="whitespace-nowrap font-display text-lg font-semibold lg:text-xl">{site.name}</span>
+      <Image src={site.logo} alt="" width={52} height={52} className="size-9 lg:size-10" />
+      <span className="whitespace-nowrap font-display text-base font-semibold lg:text-lg">{site.name}</span>
     </Link>
   );
 }

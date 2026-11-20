@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Fredoka } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );

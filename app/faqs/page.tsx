@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBanner from "@/components/CtaBanner";
+import FaqAccordion from "@/components/FaqAccordion";
 import Highlight from "@/components/Highlight";
-import Icon from "@/components/Icon";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Wave from "@/components/Wave";
@@ -17,6 +17,7 @@ export default function FaqsPage() {
   return (
     <>
       <Section
+        hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
@@ -40,19 +41,7 @@ export default function FaqsPage() {
       </Section>
 
       <Section className="bg-cream">
-        <div className="mx-auto max-w-3xl space-y-4">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="group rounded-card border-2 border-line bg-butter open:bg-white">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-lg font-semibold md:p-6 md:text-xl [&::-webkit-details-marker]:hidden">
-                {faq.q}
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sun transition group-open:rotate-45">
-                  <Icon name="plus" className="size-4" />
-                </span>
-              </summary>
-              <p className="px-5 pb-6 text-base leading-relaxed text-body md:px-6">{faq.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} />
       </Section>
 
       <CtaBanner title="Still curious? Come say hi" />

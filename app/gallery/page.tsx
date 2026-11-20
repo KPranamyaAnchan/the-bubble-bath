@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <Section
+        hero
       className="overflow-hidden bg-butter"
       decor={
         <>
