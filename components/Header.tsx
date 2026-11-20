@@ -92,7 +92,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between rounded-card px-4 py-4 font-display text-2xl font-semibold ${
+                  className={`flex items-center justify-between rounded-card px-4 py-3 font-display text-xl font-semibold ${
                     active ? "bg-white text-berry" : "hover:bg-white/60"
                   }`}
                 >

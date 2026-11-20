@@ -30,9 +30,9 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
         ))}
       </div>
 
-      <ul className="mt-8 columns-1 gap-5 sm:columns-2 lg:mt-10 lg:columns-3">
+      <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:mt-8 lg:columns-3">
         {visible.map((item) => (
-          <li key={item.title} className="mb-5 break-inside-avoid">
+          <li key={item.title} className="mb-4 break-inside-avoid">
             <figure className="rounded-card bg-white p-2.5 shadow-card">
               <Image
                 src={item.image}

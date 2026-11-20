@@ -17,7 +17,7 @@ export default function FaqsPage() {
   return (
     <>
       <Section
-        className="overflow-hidden bg-butter pb-24 md:pb-28 lg:pb-36"
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
             <span aria-hidden className="absolute -right-24 -top-24 size-72 rounded-full bg-pink-soft lg:size-96" />

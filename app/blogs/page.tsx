@@ -54,8 +54,8 @@ export default function BlogsPage() {
             </div>
             <div className="relative px-3 pb-6 lg:px-0 lg:pb-0 lg:pr-10 lg:pt-24">
               <span className="inline-block rounded-full bg-sun px-3 py-1 text-xs font-semibold">Featured</span>
-              <h2 className="mt-4 text-2xl md:text-3xl xl:text-[2rem]">{featuredPost.title}</h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-body">{featuredPost.excerpt}</p>
+              <h2 className="mt-3 text-xl md:text-2xl lg:text-[1.75rem]">{featuredPost.title}</h2>
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-body">{featuredPost.excerpt}</p>
               <p className="mt-4 text-sm font-semibold text-berry">
                 {featuredPost.date} · {featuredPost.readTime}
               </p>
@@ -67,7 +67,7 @@ export default function BlogsPage() {
       {/* All posts */}
       <Section className="bg-cream">
         <h2 className="sr-only">Latest posts</h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {listedPosts.map((post) => (
             <li key={post.slug}>
               <BlogCard post={post} />

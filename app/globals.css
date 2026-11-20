@@ -34,15 +34,15 @@
   --text-eyebrow: 0.875rem;
   --text-eyebrow--letter-spacing: 0.08em;
   --text-eyebrow--font-weight: 600;
-  --text-display: 4.5rem; /* 72px hero headings */
+  --text-display: 3.5rem; /* 56px hero headings */
   --text-display--line-height: 1.1;
-  --text-h1: 3.5rem; /* 56px page headings */
+  --text-h1: 2.75rem; /* 44px page headings */
   --text-h1--line-height: 1.1;
-  --text-h2: 3rem; /* 48px section headings */
+  --text-h2: 2.25rem; /* 36px section headings */
   --text-h2--line-height: 1.15;
-  --text-h3: 1.5rem; /* 24px card titles */
+  --text-h3: 1.25rem; /* 20px card titles */
   --text-h3--line-height: 1.25;
-  --text-lead: 1.25rem; /* 20px intro paragraphs */
+  --text-lead: 1.125rem; /* 18px intro paragraphs */
   --text-lead--line-height: 1.6;
 
   /* Radius */
@@ -72,6 +72,6 @@
 /* Long-form blog article headings */
 @layer components {
   .article h2 {
-    @apply pt-6 font-display text-2xl font-semibold text-ink md:text-3xl;
+    @apply pt-4 font-display text-xl font-semibold text-ink md:text-2xl;
   }
 }

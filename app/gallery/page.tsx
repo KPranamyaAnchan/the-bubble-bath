@@ -33,7 +33,7 @@ export default function GalleryPage() {
         }
         subtitle="Fresh cuts, fluffy coats and very good boys and girls."
       />
-      <div className="mt-8">
+      <div className="mt-6">
         <GalleryGrid items={galleryItems} />
       </div>
     </Section>

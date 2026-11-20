@@ -22,7 +22,7 @@ export default function ServiceDetailCard({ service }: { service: Service }) {
       <div className="flex flex-col py-1">
         <div className="flex items-start gap-3">
           <IconCircle icon={service.icon} size="sm" />
-          <h3 className="pt-1.5 text-lg leading-snug lg:text-xl">{service.title}</h3>
+          <h3 className="pt-1.5 text-base leading-snug lg:text-lg">{service.title}</h3>
         </div>
         <p className="mt-4 flex-1 text-sm leading-relaxed text-body">{service.description}</p>
         <Button href={site.bookHref} variant="pink" className="mt-5 self-start px-4! text-xs sm:text-sm">

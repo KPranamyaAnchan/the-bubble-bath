@@ -8,13 +8,13 @@ type Props = { size?: "sm" | "lg"; className?: string };
 export default function Logo({ size = "sm", className = "" }: Props) {
   if (size === "lg") {
     return (
-      <Image src={site.logo} alt={`${site.name} logo`} width={88} height={88} className={`size-20 lg:size-22 ${className}`} />
+      <Image src={site.logo} alt={`${site.name} logo`} width={88} height={88} className={`size-16 lg:size-20 ${className}`} />
     );
   }
   return (
     <Link href="/" className={`flex items-center gap-3 ${className}`} aria-label={`${site.name} home`}>
-      <Image src={site.logo} alt="" width={52} height={52} className="size-10 lg:size-13" />
-      <span className="whitespace-nowrap font-display text-lg font-semibold lg:text-2xl">{site.name}</span>
+      <Image src={site.logo} alt="" width={52} height={52} className="size-10 lg:size-12" />
+      <span className="whitespace-nowrap font-display text-lg font-semibold lg:text-xl">{site.name}</span>
     </Link>
   );
 }

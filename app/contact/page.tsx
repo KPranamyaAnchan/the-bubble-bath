@@ -46,7 +46,7 @@ export default function ContactPage() {
   return (
     <>
       <Section
-        className="overflow-hidden bg-butter pb-24 md:pb-28 lg:pb-36"
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         innerClassName="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]"
         decor={
           <>
@@ -84,7 +84,7 @@ export default function ContactPage() {
               <span className="inline-flex size-12 items-center justify-center rounded-full bg-sun">
                 <Icon name={card.icon} className="size-6" />
               </span>
-              <h2 className="mt-5 text-xl lg:text-h3">{card.title}</h2>
+              <h2 className="mt-5 text-lg lg:text-h3">{card.title}</h2>
               <p className="mt-2 flex-1 text-[15px] leading-relaxed text-body">{card.body}</p>
               {card.action && (
                 <Button href={card.action.href} variant="pink" className="mt-5 self-start">

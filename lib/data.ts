@@ -165,7 +165,7 @@ export const galleryItems: {
   { title: "Leaving softer than they came", category: "Before/After", image: "/images/placeholders/gallery-12.svg", width: 800, height: 930 },
 ];
 
-export const hallOfFame = [1, 2, 3, 4, 5].map((n) => ({
+export const hallOfFame = [1, 2, 3, 4].map((n) => ({
   name: "Dog Name", // TODO: real pup names
   image: `/images/placeholders/hall-of-fame-${n}.svg`,
 }));

@@ -14,16 +14,16 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-[1760px] px-6 pt-12 md:px-12 md:pt-16 lg:px-20 lg:pt-20">
+      <div className="mx-auto max-w-[1760px] px-6 pt-12 md:px-12 md:pt-16 lg:px-20 lg:pt-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Logo size="lg" />
-            <p className="mt-4 font-display text-2xl font-semibold">{site.name}</p>
-            <p className="mt-2 text-lg text-white/90">{site.tagline}</p>
+            <p className="mt-4 font-display text-xl font-semibold">{site.name}</p>
+            <p className="mt-1 text-base text-white/90">{site.tagline}</p>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
-            <h2 className="font-display text-lg font-semibold text-sun">Quick links</h2>
+            <h2 className="font-display text-base font-semibold text-sun">Quick links</h2>
             <ul className="mt-4 space-y-3 text-[15px]">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -36,7 +36,7 @@ export default function Footer() {
           </nav>
 
           <div className="lg:col-span-4">
-            <h2 className="font-display text-lg font-semibold text-sun">Contact</h2>
+            <h2 className="font-display text-base font-semibold text-sun">Contact</h2>
             <address className="mt-4 space-y-3 text-[15px] not-italic leading-relaxed">
               <p>
                 <a href={site.phoneHref} className="hover:text-sun">
@@ -48,13 +48,13 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="font-display text-lg font-semibold text-sun">Hours</h2>
+            <h2 className="font-display text-base font-semibold text-sun">Hours</h2>
             <ul className="mt-4 space-y-2 text-[15px]">
               {site.hours.map((h) => (
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <h2 className="mt-8 font-display text-lg font-semibold text-sun">Socials</h2>
+            <h2 className="mt-8 font-display text-base font-semibold text-sun">Socials</h2>
             <ul className="mt-4 flex gap-3">
               {socials.map((s) => (
                 <li key={s.label}>
@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/70 sm:flex-row sm:justify-between lg:mt-24">
+        <div className="mt-14 flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/70 sm:flex-row sm:justify-between lg:mt-14">
           <p>© 2026 {site.name} (TBB)</p>
           <p>Dog grooming salon · Whitefield, Bengaluru</p>
         </div>

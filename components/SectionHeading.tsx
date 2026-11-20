@@ -13,10 +13,10 @@ type Props = {
 };
 
 const sizes = {
-  display: "text-4xl sm:text-5xl lg:text-6xl xl:text-display",
-  h1: "text-4xl sm:text-5xl xl:text-h1",
-  h2: "text-3xl sm:text-4xl xl:text-h2",
-  "h2-sm": "text-3xl xl:text-4xl",
+  display: "text-4xl lg:text-display",
+  h1: "text-3xl lg:text-h1",
+  h2: "text-2xl sm:text-3xl lg:text-h2",
+  "h2-sm": "text-2xl lg:text-3xl",
 };
 
 export default function SectionHeading({
@@ -39,7 +39,7 @@ export default function SectionHeading({
       )}
       <Tag className={sizes[size]}>{title}</Tag>
       {subtitle && (
-        <p className={`mt-4 max-w-2xl text-base text-body md:text-lg ${center ? "mx-auto" : ""}`}>{subtitle}</p>
+        <p className={`mt-3 max-w-2xl text-base text-body ${center ? "mx-auto" : ""}`}>{subtitle}</p>
       )}
     </div>
   );

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): 
 function BathGuide() {
   return (
     <>
-      <p className="text-lg leading-relaxed text-ink md:text-xl">
+      <p className="text-base leading-relaxed text-ink lg:text-lead">
         Bengaluru&apos;s weather is lovely for us, but it&apos;s a mixed bag for our dogs. Cool mornings, sudden rain,
         dusty Whitefield roads and damp evenings can leave a coat feeling greasy one week and dry the next. So the old
         &ldquo;once a month&rdquo; rule doesn&apos;t always fit. Let&apos;s work out what your dog actually needs.
@@ -76,7 +76,7 @@ function BathGuide() {
         ]}
       />
 
-      <blockquote className="relative my-12 rounded-card bg-blush px-6 py-6 font-display text-xl font-medium md:px-8 md:text-2xl">
+      <blockquote className="relative my-10 rounded-card bg-blush px-6 py-5 font-display text-lg font-medium md:px-8 md:text-xl">
         <Icon name="paw" className="absolute -top-5 left-6 size-9 text-pink" />
         &ldquo;A good bath isn&apos;t about perfume. It&apos;s about healthy skin underneath.&rdquo;
       </blockquote>
@@ -110,7 +110,7 @@ function BathGuide() {
 function Summary({ post }: { post: Post }) {
   return (
     <>
-      <p className="text-lg leading-relaxed text-ink md:text-xl">{post.excerpt}</p>
+      <p className="text-base leading-relaxed text-ink lg:text-lead">{post.excerpt}</p>
       <p>
         The full article is on its way. In the meantime, our groomers are happy to answer questions about your
         dog&apos;s coat, skin and grooming routine at your next visit.
@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
     <>
       {/* Header + cover */}
       <Section
-        className="overflow-hidden bg-butter pb-24 md:pb-28 lg:pb-36"
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
             <span aria-hidden className="absolute -right-24 -top-24 size-72 rounded-full bg-pink-soft lg:size-[26rem]" />
@@ -158,23 +158,23 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
               </li>
             </ol>
           </nav>
-          <h1 className="relative mt-5 text-3xl sm:text-4xl xl:text-h1">
+          <h1 className="relative mt-4 text-3xl lg:text-h1">
             <Icon name="paw" className="absolute -left-10 top-2 hidden size-8 text-pink/60 xl:block" />
             {post.title}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-body md:text-lg">{post.excerpt}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-body">{post.excerpt}</p>
           <p className="mt-3 text-sm font-semibold text-berry">
             {post.date} · {post.readTime}
           </p>
         </div>
-        <div className="relative mx-auto mt-10 aspect-[2/1] max-w-6xl overflow-hidden rounded-panel border-2 border-line">
+        <div className="relative mx-auto mt-8 aspect-[2/1] max-w-5xl overflow-hidden rounded-panel border-2 border-line">
           <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
         </div>
       </Section>
 
       {/* Article */}
-      <Section className="bg-cream pb-24 md:pb-28 lg:pb-36" decor={<Wave className="text-butter" variant={2} />}>
-        <article className="article mx-auto max-w-[900px] space-y-5 text-base leading-relaxed text-body">
+      <Section className="bg-cream pb-16 md:pb-20 lg:pb-24" decor={<Wave className="text-butter" variant={2} />}>
+        <article className="article mx-auto max-w-[900px] space-y-4 text-[15px] leading-relaxed text-body lg:text-base">
           {post.body === "bath-guide" ? <BathGuide /> : <Summary post={post} />}
 
           <footer className="mt-10! flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-6">

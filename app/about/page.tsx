@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Blob from "@/components/Blob";
+import Blob, { blobShapes } from "@/components/Blob";
 import CtaBanner from "@/components/CtaBanner";
 import Highlight from "@/components/Highlight";
 import Icon from "@/components/Icon";
@@ -49,7 +49,7 @@ export default function AboutPage() {
     <>
       {/* Hero */}
       <Section
-        className="overflow-hidden bg-butter pb-24 md:pb-28 lg:pb-36"
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
         innerClassName="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]"
         decor={
           <>
@@ -79,18 +79,18 @@ export default function AboutPage() {
             width={640}
             height={640}
             priority
-            sizes="(min-width: 1024px) 480px, 40vw"
-            className="w-full max-w-[480px]"
+            sizes="(min-width: 1024px) 400px, 40vw"
+            className="w-full max-w-[400px]"
           />
           <Icon name="paw" className="absolute bottom-[30%] right-0 size-10 text-pink" />
         </div>
       </Section>
 
       {/* Our story */}
-      <Section className="bg-cream" innerClassName="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <Section className="bg-cream" innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
-          <h2 className="text-3xl sm:text-4xl xl:text-h2">Our story</h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-body md:text-lg">
+          <h2 className="text-2xl sm:text-3xl lg:text-h2">Our story</h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-body lg:text-base">
             <p>
               The Bubble Bath was started by pet lovers who wanted Whitefield to have a grooming space that&apos;s truly
               clean, calm and caring. What began as a small salon has grown into a go-to spot for hundreds of pet
@@ -101,18 +101,19 @@ export default function AboutPage() {
               and we never rush a nervous pup.
             </p>
           </div>
-          <dl className="mt-8 flex gap-10">
+          <dl className="mt-6 flex gap-10">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse">
-                <dt className="text-berry md:text-lg">{s.label}</dt>
-                <dd className="font-display text-3xl font-semibold lg:text-4xl">{s.value}</dd>
+                <dt className="text-berry">{s.label}</dt>
+                <dd className="font-display text-2xl font-semibold lg:text-3xl">{s.value}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="relative mx-auto w-full max-w-2xl">
-          <Blob variant={1} className="absolute inset-0 translate-x-4 translate-y-6 text-pink-soft" />
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[55%_45%_50%_50%/50%_55%_45%_50%]">
+        <div className="relative mx-auto w-full max-w-xl">
+          {/* Pink copy of the same outline, offset down-right like the design */}
+          <Blob shape="drop" className="inset-0 translate-x-4 translate-y-5 bg-pink-soft" />
+          <div className="relative aspect-[6/5] overflow-hidden" style={{ borderRadius: blobShapes.drop }}>
             <Image
               src="/images/placeholders/salon-interior.svg"
               alt="Inside The Bubble Bath salon in Whitefield"
@@ -127,7 +128,7 @@ export default function AboutPage() {
       {/* Inside the salon */}
       <Section
         className="overflow-hidden bg-butter"
-        innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-16"
+        innerClassName="grid gap-10 lg:grid-cols-2 lg:gap-12"
         decor={<span aria-hidden className="absolute -right-24 top-0 hidden size-80 rounded-full bg-peach lg:block" />}
       >
         <div>
@@ -137,7 +138,7 @@ export default function AboutPage() {
             title="A visit, from wag-in to wag-out"
             subtitle="A bright, hygienic grooming space with sterilised tools and dedicated stations. Built for calm, careful, one-pup-at-a-time grooming."
           />
-          <div className="relative mt-8 max-w-md">
+          <div className="relative mt-6 max-w-sm">
             <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-panel bg-pink-soft" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-panel">
               <Image
@@ -150,7 +151,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-        <ol className="grid content-center gap-5 sm:grid-cols-2">
+        <ol className="grid content-center gap-4 sm:grid-cols-2">
           {steps.map((s, i) => (
             <li key={s.title}>
               <StepCard step={String(i + 1).padStart(2, "0")} {...s} />

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Blob from "@/components/Blob";
+import Blob, { blobShapes } from "@/components/Blob";
 import Bubble from "@/components/Bubble";
 import Button from "@/components/Button";
 import CtaBanner from "@/components/CtaBanner";
@@ -31,27 +31,27 @@ const hygiene = [
   "Clean, well-ventilated salon",
 ];
 
-const tilts = [-3, 2, -1.5, 3, -2];
+const tilts = [-3, 2, -1.5, 3];
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
       <Section
-        className="overflow-hidden bg-butter pb-20 md:pb-24 lg:pb-28"
-        innerClassName="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]"
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
+        innerClassName="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]"
         decor={<Wave className="z-10 text-cream" />}
       >
         <div className="relative z-10">
-          <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl xl:text-[4rem] 2xl:text-display">
+          <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-display">
             Fresh, fluffy & <Highlight>happy</Highlight>
             <br /> pups start here
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-body lg:text-xl lg:leading-relaxed">
+          <p className="mt-5 max-w-lg text-base text-body lg:text-lead">
             Premium grooming and a pet store, all under one roof in Whitefield. Gentle hands, hygienic tools, and a pup who
             comes home looking (and feeling) their best.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button href={site.bookHref} variant="pink" size="lg">
               Book Now
             </Button>
@@ -59,7 +59,7 @@ export default function Home() {
               View Services
             </Button>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-lg">
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
             <li className="flex items-center gap-2">
               <Icon name="paw" className="size-4 text-pink" /> 300+ happy pups
             </li>
@@ -69,37 +69,38 @@ export default function Home() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md lg:mr-0 lg:max-w-[600px]">
-          <Blob variant={2} className="absolute inset-x-[8%] top-0 bottom-[12%] text-pink-soft" />
+        <div className="relative mx-auto w-full max-w-sm lg:mr-0 lg:max-w-[460px]">
+          {/* Tilted pink pebble behind the puppy, as in the design */}
+          <Blob shape="drop" className="left-[14%] right-[6%] top-[3%] bottom-[22%] -rotate-[24deg] bg-pink-soft" />
           <Image
             src="/images/bubble-bath-puppy-transparent.png"
             alt="Happy brown and white puppy with a freshly groomed coat"
             width={733}
             height={1100}
             priority
-            sizes="(min-width: 1024px) 480px, 75vw"
-            className="relative mx-auto -mb-20 w-[78%] md:-mb-24 lg:-mb-28"
+            sizes="(min-width: 1024px) 360px, 70vw"
+            className="relative mx-auto -mb-16 w-[78%] md:-mb-20 lg:-mb-24"
           />
-          <Icon name="paw" className="absolute left-0 top-0 size-10 text-pink" />
-          <Icon name="paw" className="absolute -right-2 top-1/2 size-16 text-pink" />
-          <Icon name="bone" className="absolute -left-2 top-2/3 size-12 text-pink" />
-          <span aria-hidden className="absolute left-[2%] top-1/4 size-4 rounded-full bg-sun" />
-          <span aria-hidden className="absolute right-[20%] top-[3%] size-6 rounded-full bg-sun" />
-          <span aria-hidden className="absolute right-[2%] top-[70%] size-5 rounded-full border-2 border-ink" />
+          <Icon name="paw" className="absolute left-[8%] top-0 size-8 text-pink" />
+          <Icon name="paw" className="absolute -right-2 top-[45%] size-12 text-pink" />
+          <Icon name="bone" className="absolute -left-1 top-[62%] size-10 rotate-[-35deg] fill-current text-pink" />
+          <span aria-hidden className="absolute left-[2%] top-1/4 size-3 rounded-full bg-sun" />
+          <span aria-hidden className="absolute right-[22%] top-[2%] size-5 rounded-full bg-sun" />
+          <span aria-hidden className="absolute right-[4%] top-[66%] size-4 rounded-full border-2 border-ink" />
         </div>
       </Section>
 
       {/* Services */}
       <Section
-        className="overflow-hidden bg-cream pb-20 md:pb-24 lg:pb-32"
+        className="overflow-hidden bg-cream pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
-            <Blob variant={3} className="absolute -right-10 top-0 hidden w-96 text-blush lg:block" />
+            <Blob shape="bean" className="-right-16 top-6 hidden h-72 w-80 bg-blush lg:block" />
             <Wave className="text-butter" variant={2} />
           </>
         }
       >
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Services"
             eyebrowIcon="scissors"
@@ -108,12 +109,12 @@ export default function Home() {
           />
           <Link
             href="/services"
-            className="inline-flex items-center gap-1 self-start border-b-2 border-pink pb-1 font-semibold text-berry md:self-auto"
+            className="inline-flex items-center gap-1 self-start border-b-2 border-pink pb-1 text-sm font-semibold text-berry md:self-auto"
           >
             View all services <Icon name="arrow" className="size-4" />
           </Link>
         </div>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 xl:grid-cols-4">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s) => (
             <li key={s.slug}>
               <ServiceCard title={s.title} text={s.short} icon={s.homeIcon} />
@@ -123,10 +124,11 @@ export default function Home() {
       </Section>
 
       {/* About */}
-      <Section className="bg-butter" innerClassName="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="relative mx-auto w-full max-w-xl">
-          <Blob variant={1} className="absolute -bottom-6 -left-4 right-2 top-6 text-pink-soft" />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[45%_55%_40%_60%/55%_45%_55%_45%]">
+      <Section className="bg-butter" innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="relative mx-auto w-full max-w-lg">
+          {/* Same pebble outline as the photo, turned slightly so it peeks out top-right and bottom-left */}
+          <Blob shape="pebble" className="inset-0 translate-y-3 rotate-[9deg] bg-pink-soft" />
+          <div className="relative aspect-[4/3] overflow-hidden" style={{ borderRadius: blobShapes.pebble }}>
             <Image
               src="/images/groomer-spaniel.jpg"
               alt="Groomer gently brushing a Cavalier King Charles Spaniel"
@@ -135,17 +137,17 @@ export default function Home() {
               className="object-cover object-top"
             />
           </div>
-          <Icon name="sparkle" className="absolute -top-4 right-8 size-10" />
+          <Icon name="sparkle" className="absolute -top-3 right-6 size-8" />
         </div>
         <div>
           <SectionHeading eyebrow="About us" eyebrowIcon="brush" title="Grooming with love, not just scissors" />
-          <p className="mt-6 text-base leading-relaxed text-body md:text-lg">
+          <p className="mt-4 text-[15px] leading-relaxed text-body lg:text-base">
             The Bubble Bath began with one simple idea: grooming should feel like pampering, not a chore. Tucked into
             Whitefield, our salon and pet store give Bengaluru&apos;s pet parents a clean, calm space they can trust.
             Every pup is handled with patience, every tool is sterilised, and every visit ends with a wagging tail.
           </p>
-          <PawList className="mt-6" items={["Gentle handling", "Pet-safe products", "Stress-free environment"]} />
-          <Button href="/about" variant="pink" className="mt-8">
+          <PawList className="mt-4" items={["Gentle handling", "Pet-safe products", "Stress-free environment"]} />
+          <Button href="/about" variant="pink" className="mt-6">
             Know more
           </Button>
         </div>
@@ -153,10 +155,10 @@ export default function Home() {
 
       {/* Why us */}
       <div className="bg-butter px-6 md:px-12 lg:px-20">
-        <section className="relative mx-auto max-w-[1760px] rounded-panel bg-blush px-6 py-12 md:px-12 lg:px-20 lg:py-16">
-          <Icon name="paw" className="absolute -top-4 right-10 size-12 text-pink" />
+        <section className="relative mx-auto max-w-[1760px] rounded-panel bg-blush px-6 py-10 md:px-12 lg:px-16 lg:py-12">
+          <Icon name="paw" className="absolute -top-4 right-10 size-10 text-pink" />
           <SectionHeading align="center" title="Why pups (and parents) love us" />
-          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {reasons.map((r) => (
               <FeatureItem key={r.title} title={r.title} text={r.text} />
             ))}
@@ -166,14 +168,14 @@ export default function Home() {
 
       {/* Hygiene */}
       <Section
-        className="overflow-hidden bg-butter pb-24 md:pb-28 lg:pb-36"
-        innerClassName="grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
+        innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-14"
         decor={
           <>
-            <Bubble className="-left-20 top-6 size-40" />
-            <Bubble className="left-[8%] top-4 size-14" />
-            <Bubble className="left-1/2 top-10 size-6" />
-            <Bubble className="-right-16 bottom-24 size-56" />
+            <Bubble className="-left-20 top-6 size-36" />
+            <Bubble className="left-[8%] top-4 size-12" />
+            <Bubble className="left-1/2 top-10 size-5" />
+            <Bubble className="-right-16 bottom-20 size-48" />
             <Wave className="text-cream" />
           </>
         }
@@ -185,16 +187,17 @@ export default function Home() {
             title="Our Hygiene Promise"
             subtitle="Every pup gets a clean start, every single time."
           />
-          <PawList className="mt-6" items={hygiene} />
+          <PawList className="mt-5" items={hygiene} />
         </div>
-        <div className="relative">
-          <Blob variant={3} className="absolute -bottom-8 -left-8 -right-6 top-8 text-pink-soft" />
+        <div className="relative mx-auto w-full max-w-xl">
+          {/* Pink pebble peeking out on the left, right and bottom of the photo */}
+          <Blob shape="bean" className="-bottom-6 -left-7 -right-6 top-[14%] rotate-3 bg-pink-soft" />
           <div className="relative aspect-[5/4] overflow-hidden rounded-panel bg-white">
             <Image
               src="/images/yorkie-grooming.jpg"
               alt="Yorkshire Terrier surrounded by grooming scissors, a comb, clippers and a mirror"
               fill
-              sizes="(min-width: 1024px) 45vw, 90vw"
+              sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover"
             />
           </div>
@@ -203,23 +206,23 @@ export default function Home() {
 
       {/* Hall of fame */}
       <Section
-        className="overflow-hidden bg-cream pb-24 md:pb-28 lg:pb-36"
+        className="overflow-hidden bg-cream pb-16 md:pb-20 lg:pb-24"
         decor={
           <>
-            <Blob variant={2} className="absolute -bottom-10 -left-40 w-80 text-blush" />
+            <Blob shape="round" className="-bottom-16 -left-32 size-72 bg-blush" />
             <Wave className="text-butter" variant={2} />
           </>
         }
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-3xl sm:text-4xl xl:text-h2">The fluff hall of fame</h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-h2">The fluff hall of fame</h2>
           <Button href="/gallery" variant="outline">
             See full gallery
           </Button>
         </div>
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-0">
+        <ul className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {hallOfFame.map((dog, i) => (
-            <li key={dog.image} className={i === 4 ? "hidden sm:block" : ""}>
+            <li key={dog.image}>
               <Polaroid image={dog.image} name={dog.name} rotate={tilts[i]} />
             </li>
           ))}
@@ -228,7 +231,7 @@ export default function Home() {
 
       {/* Testimonial */}
       <Section
-        className="overflow-hidden bg-cream"
+        className="overflow-hidden bg-cream pb-4 md:pb-6 lg:pb-8"
         decor={
           <>
             <Wave className="text-butter" position="top" variant={2} />
@@ -237,13 +240,14 @@ export default function Home() {
               alt=""
               width={670}
               height={985}
-              className="absolute -left-6 top-12 hidden w-60 -scale-x-100 lg:block xl:w-80"
+              className="absolute -left-6 top-10 hidden w-52 -scale-x-100 lg:block xl:w-64"
             />
           </>
         }
       >
-        <div className="relative mx-auto max-w-3xl pt-8">
-          <Blob variant={2} className="absolute -bottom-8 -left-6 -right-6 top-24 text-pink-soft md:-left-16 md:-right-24" />
+        <div className="relative mx-auto max-w-2xl pt-6">
+          {/* Pink pebble behind the card, spilling out bottom-left and right */}
+          <Blob shape="drop" className="-bottom-6 -left-6 -right-10 top-[12%] -rotate-6 bg-pink-soft md:-left-12 md:-right-24 md:-bottom-8" />
           <Testimonials items={testimonials} />
         </div>
       </Section>

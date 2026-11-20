@@ -80,10 +80,10 @@ export default function Icon({ name, className = "size-5" }: Props) {
       );
     case "bone":
       return (
-        <svg {...common}>
-          <path d="M8 9h8M8 15h8" />
-          <path d="M8 9a2.5 2.5 0 1 0-3-2.4A2.5 2.5 0 1 0 5 12a2.5 2.5 0 1 0 0 5.4 2.5 2.5 0 1 0 3-2.4" />
-          <path d="M16 9a2.5 2.5 0 1 1 3-2.4A2.5 2.5 0 1 1 19 12a2.5 2.5 0 1 1 0 5.4 2.5 2.5 0 1 1-3-2.4" />
+        // Classic dog bone: a straight shaft with two round knobs at each end.
+        // Outlined by default; add "fill-current" for a solid bone.
+        <svg {...common} strokeWidth={1.75}>
+          <path d="M7.4 10.5H16.6A2.5 2.5 0 1 1 20.19 12A2.5 2.5 0 1 1 16.6 13.5H7.4A2.5 2.5 0 1 1 3.81 12A2.5 2.5 0 1 1 7.4 10.5Z" />
         </svg>
       );
     case "flower":

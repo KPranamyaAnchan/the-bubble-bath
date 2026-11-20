@@ -20,7 +20,7 @@ export default function BlogCard({ post, className = "bg-butter" }: Props) {
         </div>
         <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
           <span className="self-start rounded-full bg-blush px-2.5 py-1 text-xs font-semibold text-berry">{post.category}</span>
-          <h3 className="mt-3 text-lg leading-snug lg:text-xl">{post.title}</h3>
+          <h3 className="mt-2 text-base leading-snug lg:text-lg">{post.title}</h3>
           <p className="mt-auto pt-3 text-sm text-body">
             {post.date} · {post.readTime}
           </p>
