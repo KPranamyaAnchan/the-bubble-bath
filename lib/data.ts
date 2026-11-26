@@ -14,7 +14,7 @@ export const site = {
     "002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout, Whitefield, Bengaluru",
   hours: ["Tue–Sun: 9 AM – 8:30 PM", "Mon: Closed"],
   bookHref: "/contact",
-  logo: "/images/placeholders/logo-placeholder.svg",
+  logo: "/images/logo.png",
 };
 
 export const navLinks = [
