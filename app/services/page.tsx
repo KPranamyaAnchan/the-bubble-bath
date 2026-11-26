@@ -16,18 +16,19 @@ export const metadata: Metadata = {
     "Regular baths, basic and full grooming, deshedding, medicated baths and more for small, large and giant breeds in Whitefield, Bengaluru.",
 };
 
-const approach: { title: string; text: string; icon: IconName }[] = [
-  {
-    title: "One-on-one sessions",
-    text: "Stress-free grooming with one dog at a time, so every pup gets our full attention.",
-    icon: "paw",
-  },
-  {
-    title: "Cuts for every age",
-    text: "Full grooming, bath and blow-dry, breed-specific styling, and comfort cuts for puppies and seniors.",
-    icon: "scissors",
-  },
-];
+// Used by the commented-out "One-on-one sessions" / "Cuts for every age" points below.
+// const approach: { title: string; text: string; icon: IconName }[] = [
+//   {
+//     title: "One-on-one sessions",
+//     text: "Stress-free grooming with one dog at a time, so every pup gets our full attention.",
+//     icon: "paw",
+//   },
+//   {
+//     title: "Cuts for every age",
+//     text: "Full grooming, bath and blow-dry, breed-specific styling, and comfort cuts for puppies and seniors.",
+//     icon: "scissors",
+//   },
+// ];
 
 const care: { title: string; text: string; icon: IconName }[] = [
   { title: "Gentle care", text: "Skin-soothing natural shampoos, ear and eye cleaning, and nail care.", icon: "bowl" },
@@ -69,7 +70,7 @@ export default function ServicesPage() {
         />
       </Section>
 
-      {/* How we groom + service cards */}
+      {/* Service cards */}
       <Section className="bg-cream">
         <SectionHeading
           eyebrow="How we groom"
@@ -80,6 +81,8 @@ export default function ServicesPage() {
             </>
           }
         />
+        {/* "One-on-one sessions" / "Cuts for every age" points, removed for now
+            (uncomment this block and the `approach` list above to restore):
         <div className="stagger mt-6 grid gap-6 border-t border-black/10 pt-6 md:grid-cols-2">
           {approach.map((a) => (
             <div key={a.title} className="reveal flex gap-4">
@@ -91,9 +94,10 @@ export default function ServicesPage() {
             </div>
           ))}
         </div>
+        */}
 
         <h2 className="sr-only">Our services</h2>
-        <ul className="stagger mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 xl:grid-cols-4">
           {services.map((s) => (
             <li key={s.slug} className="reveal">
               <ServiceDetailCard service={s} />
