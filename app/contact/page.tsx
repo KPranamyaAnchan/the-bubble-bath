@@ -34,10 +34,8 @@ export default function ContactPage() {
     <Section
       hero
       className="overflow-hidden bg-butter"
-      innerClassName="grid items-start gap-10 lg:grid-cols-2 lg:gap-14"
       decor={<Blob shape="round" className="-bottom-24 -left-28 size-72 bg-pink-soft lg:size-96" />}
     >
-      {/* Contact details + map */}
       <div className="animate-fade-up">
         <SectionHeading
           as="h1"
@@ -49,33 +47,41 @@ export default function ContactPage() {
             </>
           }
         />
-        <ul className="mt-6 space-y-3">
-          {details.map((d) => (
-            <li key={d.icon} className="flex items-center gap-3 text-[15px] lg:text-base">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sun">
-                <Icon name={d.icon} className="size-[18px]" />
-              </span>
-              <span>{d.content}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card border-2 border-pink-soft bg-placeholder">
-          <iframe
-            src={mapEmbed}
-            title="Map showing The Bubble Bath in Whitefield, Bengaluru"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 size-full border-0"
-          />
-        </div>
       </div>
 
-      {/* Booking form */}
-      <div className="relative animate-fade-up [animation-delay:150ms]">
-        <Icon name="paw" className="absolute -right-3 -top-5 z-10 size-10 animate-float text-pink" />
-        <div className="rounded-panel bg-white p-6 shadow-card md:p-8">
-          <h2 className="mb-6 text-2xl lg:text-[1.75rem]">Request an appointment</h2>
-          <ContactBookingForm />
+      {/* Two columns below the heading: both start level with the phone number,
+          and on desktop the map stretches to end level with the form card. */}
+      <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-12">
+        {/* Contact details + map */}
+        <div className="flex animate-fade-up flex-col gap-6">
+          <ul className="space-y-3">
+            {details.map((d) => (
+              <li key={d.icon} className="flex items-center gap-3 text-[15px] lg:text-base">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sun">
+                  <Icon name={d.icon} className="size-[18px]" />
+                </span>
+                <span>{d.content}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="relative h-64 overflow-hidden rounded-card border-2 border-pink-soft bg-placeholder sm:h-72 lg:h-auto lg:min-h-64 lg:flex-1">
+            <iframe
+              src={mapEmbed}
+              title="Map showing The Bubble Bath in Whitefield, Bengaluru"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 size-full border-0"
+            />
+          </div>
+        </div>
+
+        {/* Booking form */}
+        <div className="relative animate-fade-up [animation-delay:150ms]">
+          <Icon name="paw" className="absolute -right-3 -top-5 z-10 size-10 animate-float text-pink" />
+          <div className="rounded-panel bg-white p-6 shadow-card md:p-8">
+            <h2 className="mb-5 text-xl lg:text-2xl">Request an appointment</h2>
+            <ContactBookingForm />
+          </div>
         </div>
       </div>
     </Section>
