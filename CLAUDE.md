@@ -16,3 +16,5 @@ Design references live in `design/` (one PNG per page; `-mobile` files are the m
 - Use `next/font` for fonts, `next/image` for images, `next/link` for internal navigation.
 - Semantic HTML and meaningful `alt` text on every image (`alt=""` only for purely decorative images).
 - **Commit after each page** with a clear message.
+- **Booking:** every "Book" button uses `components/booking/BookButton` to open the site-wide booking popup (`BookingProvider` in the layout). Requests go to `/api/booking`, which forwards them to `BOOKING_WEBHOOK_URL` (see `.env.example`).
+- **Blogs are switched off** (`app/_blogs`, link commented out in `lib/data.ts`) until the posts are finalised.
