@@ -32,7 +32,7 @@ export default function Icon({ name, className = "size-5" }: Props) {
     case "paw-outline":
       // Same paw as above, drawn as an outline (used for inactive review buttons).
       return (
-        <svg {...common} strokeWidth={1.4}>
+        <svg {...common} strokeWidth={2}>
           <ellipse cx="6" cy="10" rx="1.6" ry="2.1" />
           <ellipse cx="10" cy="6" rx="1.6" ry="2.1" />
           <ellipse cx="14.5" cy="6" rx="1.6" ry="2.1" />

@@ -72,7 +72,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
                 onClick={() => setIndex(i)}
                 aria-label={`Show review ${i + 1} of ${items.length}, by ${item.name}`}
                 aria-pressed={active}
-                className={`rounded-full p-1 text-pink transition hover:scale-110 ${active ? "" : "opacity-70 hover:opacity-100"}`}
+                className={`rounded-full p-1 transition hover:scale-110 ${active ? "text-pink" : "text-berry/60 hover:text-berry"}`}
               >
                 {/* Filled paw = review on show, outline paws = the others */}
                 <Icon name={active ? "paw" : "paw-outline"} className="size-6" />

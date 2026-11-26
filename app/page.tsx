@@ -226,7 +226,7 @@ export default function Home() {
         <ul className="stagger mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {hallOfFame.map((dog, i) => (
             <li key={dog.image} className="reveal">
-              <Polaroid image={dog.image} name={dog.name} rotate={tilts[i]} />
+              <Polaroid image={dog.image} name={dog.name} alt={dog.alt} rotate={tilts[i]} />
             </li>
           ))}
         </ul>

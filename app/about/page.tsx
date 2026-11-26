@@ -116,11 +116,11 @@ export default function AboutPage() {
           <Blob shape="drop" className="inset-0 translate-x-4 translate-y-5 bg-pink-soft" />
           <div className="relative aspect-[6/5] overflow-hidden" style={{ borderRadius: blobShapes.drop }}>
             <Image
-              src="/images/placeholders/salon-interior.svg"
-              alt="Inside The Bubble Bath salon in Whitefield"
+              src="/images/salon-dog-painting.webp"
+              alt="A large painting of five dogs on a wall inside The Bubble Bath salon in Whitefield"
               fill
               sizes="(min-width: 1024px) 45vw, 90vw"
-              className="object-cover"
+              className="object-cover object-[50%_58%]"
             />
           </div>
         </div>
