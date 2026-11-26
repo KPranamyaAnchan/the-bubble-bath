@@ -7,28 +7,25 @@ type Testimonial = { name: string; meta: string; quote: string };
 
 const AUTOPLAY_MS = 5000;
 
-// Review carousel: slides to the next review every 5 seconds, pauses while hovered or focused,
-// and paw buttons jump to a review (filled paw = the review on show).
+// Review carousel: slides to the next review every 5 seconds and loops. Paw buttons jump to a
+// review (filled paw = the review on show). It only pauses while a keyboard user is on the paws.
 export default function Testimonials({ items }: { items: Testimonial[] }) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [keyboardPaused, setKeyboardPaused] = useState(false);
 
   // Restarts after every slide change, so a click on a paw gives that review a full 5 seconds.
   useEffect(() => {
-    if (items.length < 2 || paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (items.length < 2 || keyboardPaused) return;
     const timer = window.setTimeout(() => setIndex((i) => (i + 1) % items.length), AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
-  }, [index, paused, items.length]);
+  }, [index, keyboardPaused, items.length]);
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Customer reviews"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onFocus={(e) => setKeyboardPaused(e.target.matches(":focus-visible"))}
+      onBlur={() => setKeyboardPaused(false)}
       className="relative rounded-panel bg-butter py-8 text-center shadow-card md:py-10"
     >
       <Icon name="paw" className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 text-pink-soft" />
@@ -36,7 +33,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
       {/* Sliding track: every review sits side by side; the track moves one card width per step */}
       <div className="overflow-hidden">
         <div
-          className="flex transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]"
+          className="review-track flex"
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {items.map((item, i) => (

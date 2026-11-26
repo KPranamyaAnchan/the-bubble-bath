@@ -125,17 +125,17 @@ export default function Home() {
       </Section>
 
       {/* About */}
-      <Section className="bg-butter" innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="reveal relative mx-auto w-full max-w-lg">
+      <Section className="bg-butter" innerClassName="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+        <div className="reveal relative mx-auto w-full max-w-xl lg:max-w-2xl">
           {/* Same pebble outline as the photo, turned slightly so it peeks out top-right and bottom-left */}
           <Blob shape="pebble" className="inset-0 translate-y-3 rotate-[9deg] bg-pink-soft" />
-          <div className="relative aspect-[4/3] overflow-hidden" style={{ borderRadius: blobShapes.pebble }}>
+          <div className="relative aspect-[5/4] overflow-hidden" style={{ borderRadius: blobShapes.pebble }}>
             <Image
-              src="/images/groomer-spaniel.jpg"
-              alt="Groomer gently brushing a Cavalier King Charles Spaniel"
+              src="/images/groomers-at-work.webp"
+              alt="Two masked groomers at The Bubble Bath trimming a Shih Tzu on a grooming table"
               fill
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              className="object-cover object-top"
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              className="object-cover object-[50%_60%]"
             />
           </div>
           <Icon name="sparkle" className="absolute -top-3 right-6 size-8 animate-float" />
