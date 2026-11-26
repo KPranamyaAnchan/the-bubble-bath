@@ -9,7 +9,7 @@ export const site = {
   phoneHref: "tel:+919972500708",
   whatsapp: "https://wa.me/919972500708",
   instagram: "https://www.instagram.com/thebubblebath22/",
-  facebook: "#", // TODO: add Facebook URL
+  facebook: "https://www.facebook.com/atthebubblebath",
   address:
     "002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout, Whitefield, Bengaluru",
   hours: ["Tue–Sun: 9 AM – 8:30 PM", "Mon: Closed"],
