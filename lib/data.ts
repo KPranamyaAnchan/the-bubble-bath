@@ -180,9 +180,9 @@ export const galleryItems: {
 // TODO: replace the remaining placeholders and "Dog Name" captions with real pups.
 export const hallOfFame = [
   {
-    name: "Dog Name",
+    name: "Sara",
     image: "/images/shih-tzu-duck-hat.jpg",
-    alt: "Freshly groomed Shih Tzu in a yellow duck-print hat, sitting on a fluffy white rug",
+    alt: "Sara the Shih Tzu, freshly groomed, in a yellow duck-print hat on a fluffy white rug",
   },
   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-2.svg" },
   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-3.svg" },
