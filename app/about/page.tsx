@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { value: "300+", label: "happy pups" },
+  { value: "3000+", label: "happy pups" },
   { value: "2022", label: "opened in Whitefield" },
 ];
 
