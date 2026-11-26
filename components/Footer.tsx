@@ -15,16 +15,17 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto max-w-[1760px] px-6 pt-12 md:px-12 md:pt-16 lg:px-20 lg:pt-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+        {/* On desktop the four columns size to their content and spread with equal gaps between them */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:flex lg:justify-between lg:gap-12">
+          <div className="lg:max-w-60">
             <Logo size="lg" />
             <p className="mt-4 font-display text-xl font-semibold">{site.name}</p>
             <p className="mt-1 text-base text-white/90">{site.tagline}</p>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-2">
+          <nav aria-label="Footer">
             <h2 className="font-display text-base font-semibold text-sun">Quick links</h2>
-            <ul className="mt-4 space-y-3 text-[15px]">
+            <ul className="mt-4 space-y-2.5 text-[15px]">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="hover:text-sun">
@@ -35,26 +36,26 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-4">
+          <div className="lg:max-w-xs">
             <h2 className="font-display text-base font-semibold text-sun">Contact</h2>
-            <address className="mt-4 space-y-3 text-[15px] not-italic leading-relaxed">
+            <address className="mt-4 space-y-2.5 text-[15px] not-italic leading-relaxed">
               <p>
                 <a href={site.phoneHref} className="hover:text-sun">
                   {site.phone}
                 </a>
               </p>
-              <p className="max-w-md">{site.address}</p>
+              <p>{site.address}</p>
             </address>
           </div>
 
-          <div className="lg:col-span-2">
+          <div>
             <h2 className="font-display text-base font-semibold text-sun">Hours</h2>
-            <ul className="mt-4 space-y-2 text-[15px]">
+            <ul className="mt-4 space-y-2.5 text-[15px]">
               {site.hours.map((h) => (
                 <li key={h}>{h}</li>
               ))}
             </ul>
-            <h2 className="mt-8 font-display text-base font-semibold text-sun">Socials</h2>
+            <h2 className="mt-6 font-display text-base font-semibold text-sun">Socials</h2>
             <ul className="mt-4 flex gap-3">
               {socials.map((s) => (
                 <li key={s.label}>
