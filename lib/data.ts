@@ -8,7 +8,7 @@ export const site = {
   phone: "+91 99725 00708",
   phoneHref: "tel:+919972500708",
   whatsapp: "https://wa.me/919972500708",
-  instagram: "#", // TODO: add Instagram URL
+  instagram: "https://www.instagram.com/thebubblebath22/",
   facebook: "#", // TODO: add Facebook URL
   address:
     "002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout, Whitefield, Bengaluru",
