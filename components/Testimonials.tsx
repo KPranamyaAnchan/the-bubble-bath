@@ -22,23 +22,38 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
           <span className="block text-sm text-berry">{t.meta}</span>
         </span>
       </figcaption>
-      <blockquote className="mt-5 font-display text-lg font-medium leading-snug md:text-xl lg:text-2xl">
-        “{t.quote}”
-      </blockquote>
+      {/* All quotes share one grid cell, so the card keeps the height of the longest and quotes cross-fade */}
+      <div className="mt-5 grid">
+        {items.map((item, i) => (
+          <blockquote
+            key={item.name}
+            aria-hidden={i !== index}
+            className={`font-display text-lg font-medium leading-snug transition-opacity duration-500 [grid-area:1/1] md:text-xl lg:text-2xl ${
+              i === index ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            “{item.quote}”
+          </blockquote>
+        ))}
+      </div>
       {items.length > 1 && (
-        <div className="mt-6 flex justify-center gap-6">
-          {items.map((item, i) => (
-            <button
-              key={item.name}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Show review ${i + 1}`}
-              aria-current={i === index}
-              className={i === index ? "text-pink" : "text-pink/40 hover:text-pink/70"}
-            >
-              <Icon name="paw" className="size-5" />
-            </button>
-          ))}
+        <div className="mt-6 flex justify-center gap-4">
+          {items.map((item, i) => {
+            const active = i === index;
+            return (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Show review ${i + 1} of ${items.length}, by ${item.name}`}
+                aria-pressed={active}
+                className={`rounded-full p-1 text-pink transition hover:scale-110 ${active ? "" : "opacity-70 hover:opacity-100"}`}
+              >
+                {/* Filled paw = review on show, outline paws = the others */}
+                <Icon name={active ? "paw" : "paw-outline"} className="size-6" />
+              </button>
+            );
+          })}
         </div>
       )}
     </figure>

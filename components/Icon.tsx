@@ -1,7 +1,7 @@
 import type { IconName } from "@/lib/data";
 
 type Props = {
-  name: IconName | "menu" | "close" | "arrow" | "instagram" | "facebook" | "whatsapp" | "link" | "image" | "phone" | "pin" | "clock" | "plus";
+  name: IconName | "paw-outline" | "menu" | "close" | "arrow" | "instagram" | "facebook" | "whatsapp" | "link" | "image" | "phone" | "pin" | "clock" | "plus";
   className?: string;
 };
 
@@ -27,6 +27,17 @@ export default function Icon({ name, className = "size-5" }: Props) {
           <ellipse cx="14.5" cy="6" rx="2" ry="2.5" />
           <ellipse cx="18.5" cy="10" rx="2" ry="2.5" />
           <path d="M12.2 11c-2.6 0-5.2 3.4-5.2 5.8 0 1.7 1.3 2.7 2.9 2.7 1 0 1.6-.5 2.3-.5s1.3.5 2.3.5c1.6 0 2.9-1 2.9-2.7 0-2.4-2.6-5.8-5.2-5.8Z" />
+        </svg>
+      );
+    case "paw-outline":
+      // Same paw as above, drawn as an outline (used for inactive review buttons).
+      return (
+        <svg {...common} strokeWidth={1.4}>
+          <ellipse cx="6" cy="10" rx="1.6" ry="2.1" />
+          <ellipse cx="10" cy="6" rx="1.6" ry="2.1" />
+          <ellipse cx="14.5" cy="6" rx="1.6" ry="2.1" />
+          <ellipse cx="18.5" cy="10" rx="1.6" ry="2.1" />
+          <path d="M12.2 11.4c-2.3 0-4.8 3.1-4.8 5.4 0 1.5 1.1 2.4 2.6 2.4.9 0 1.5-.5 2.2-.5s1.3.5 2.2.5c1.5 0 2.6-.9 2.6-2.4 0-2.3-2.5-5.4-4.8-5.4Z" />
         </svg>
       );
     case "bath":
