@@ -162,14 +162,29 @@ export const galleryItems: {
   image: string;
   width: number;
   height: number;
+  alt?: string; // describes the photo; falls back to the title
 }[] = [
   { title: "Spaniel ears, styled with care", category: "Before/After", image: "/images/placeholders/gallery-1.svg", width: 800, height: 640 },
   { title: "Clean paws, happy steps", category: "Dogs", image: "/images/placeholders/gallery-4.svg", width: 800, height: 920 },
-  { title: "Post-spa glow", category: "Salon", image: "/images/placeholders/gallery-7.svg", width: 800, height: 880 },
+  {
+    title: "Gentle hands at work",
+    category: "Salon",
+    image: "/images/groomers-at-work.webp",
+    width: 1268,
+    height: 1240,
+    alt: "Two masked groomers at The Bubble Bath trimming a Shih Tzu on a grooming table",
+  },
   { title: "Small pup, big makeover", category: "Dogs", image: "/images/placeholders/gallery-10.svg", width: 800, height: 850 },
   { title: "Fresh out of the bubble bath", category: "Dogs", image: "/images/shih-tzu-duck-hat.jpg", width: 1500, height: 2000 },
   { title: "Teddy cut, done right", category: "Before/After", image: "/images/placeholders/gallery-5.svg", width: 800, height: 880 },
-  { title: "Fluffed, brushed, ready to strut", category: "Salon", image: "/images/placeholders/gallery-8.svg", width: 800, height: 520 },
+  {
+    title: "The pack on our salon wall",
+    category: "Salon",
+    image: "/images/salon-dog-painting.webp",
+    width: 1179,
+    height: 1334,
+    alt: "A large painting of five dogs hanging on a wall inside The Bubble Bath salon",
+  },
   { title: "Poodle perfection", category: "Dogs", image: "/images/placeholders/gallery-11.svg", width: 800, height: 880 },
   { title: "Calm hands, calm pup", category: "Before/After", image: "/images/placeholders/gallery-3.svg", width: 800, height: 1020 },
   { title: "Before you ask: yes, that's the same dog", category: "Salon", image: "/images/placeholders/gallery-6.svg", width: 800, height: 580 },

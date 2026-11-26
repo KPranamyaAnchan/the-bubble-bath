@@ -36,7 +36,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
             <figure className="rounded-card bg-white p-2.5 shadow-card">
               <Image
                 src={item.image}
-                alt={item.title}
+                alt={item.alt ?? item.title}
                 width={item.width}
                 height={item.height}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
