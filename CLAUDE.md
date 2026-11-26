@@ -17,4 +17,6 @@ Design references live in `design/` (one PNG per page; `-mobile` files are the m
 - Semantic HTML and meaningful `alt` text on every image (`alt=""` only for purely decorative images).
 - **Commit after each page** with a clear message.
 - **Booking:** every "Book" button uses `components/booking/BookButton` to open the site-wide booking popup (`BookingProvider` in the layout). Requests go to `/api/booking`, which forwards them to `BOOKING_WEBHOOK_URL` (see `.env.example`).
+- **Never show prices** anywhere on the site (pages, structured data, share images). Visitors book or call for pricing.
+- **Privacy Policy is switched off** (`app/_privacy`; its footer link, booking-form consent line and sitemap entry are commented out) until it is approved. Once live, update it (and its "Last updated" date) whenever what we collect or who we share it with changes.
 - **Blogs are switched off** (`app/_blogs`, link commented out in `lib/data.ts`) until the posts are finalised.

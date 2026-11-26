@@ -199,6 +199,14 @@ export default function BookingForm({ variant, defaultService, onSent }: Props) 
             )
           )}
         </div>
+        {/* Consent line, switched off with the Privacy Policy page (app/_privacy). Uncomment when it goes live.
+        <p className="mt-2 text-center text-xs text-body">
+          By sending this request, you agree to us using your details to arrange your booking, as described in our{" "}
+          <Link href="/privacy" target="_blank" className="font-semibold text-berry underline-offset-2 hover:underline">
+            Privacy Policy
+          </Link>
+          .
+        </p> */}
       </div>
     </form>
   );

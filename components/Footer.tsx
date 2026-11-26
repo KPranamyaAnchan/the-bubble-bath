@@ -75,7 +75,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/70 sm:flex-row sm:justify-between lg:mt-14">
-          <p>© 2026 {site.name} (TBB)</p>
+          <p>
+            © 2026 {site.name} (TBB)
+            {/* Privacy Policy is switched off until it's approved. To bring it back, rename app/_privacy
+                to app/privacy and uncomment this link (plus the ones in BookingForm.tsx and sitemap.ts).
+            {" · "}
+            <Link href="/privacy" className="hover:text-sun">
+              Privacy Policy
+            </Link> */}
+          </p>
           <p>Dog grooming salon · Whitefield, Bengaluru</p>
         </div>
       </div>
