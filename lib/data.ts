@@ -61,6 +61,15 @@ export const services: Service[] = [
     image: "/images/placeholders/service-regular-bath.svg",
   },
   {
+    slug: "medicated-bath",
+    title: "Medicated bath",
+    short: "A therapeutic bath for sensitive, itchy or irritated skin.",
+    description:
+      "A therapeutic bath with medicated shampoo for sensitive, itchy or irritated skin.",
+    icon: "drop",
+    image: "/images/placeholders/service-medicated-bath.svg",
+  },
+  {
     slug: "basic-grooming",
     title: "Basic grooming",
     short: "Bath and blow dry, plus nails, ears, teeth, paws and hygiene trims.",
@@ -71,30 +80,12 @@ export const services: Service[] = [
   },
   {
     slug: "shape-out",
-    title: "Shape out of the extra hair",
+    title: "Shaping of extra hair",
     short: "A tidy trim on chest, skirting, legs, tail and ears. Body coat untouched.",
     description:
       "We shape the chest, skirting, hands, legs, tail, behind the ears and the back. The body coat is left as it is.",
     icon: "scissors",
     image: "/images/placeholders/service-shape-out.svg",
-  },
-  {
-    slug: "medicated-bath",
-    title: "Medicated bath",
-    short: "A therapeutic bath for sensitive, itchy or irritated skin.",
-    description:
-      "A therapeutic bath with medicated shampoo for sensitive, itchy or irritated skin.",
-    icon: "drop",
-    image: "/images/placeholders/service-medicated-bath.svg",
-  },
-  {
-    slug: "deshedding",
-    title: "Deshedding",
-    short: "Removes the loose undercoat to cut down shedding at home.",
-    description:
-      "Targeted removal of the loose, dead undercoat. Less hair around the house and a lighter, healthier coat.",
-    icon: "brush",
-    image: "/images/placeholders/service-deshedding.svg",
   },
   {
     slug: "full-grooming",
@@ -106,13 +97,13 @@ export const services: Service[] = [
     image: "/images/placeholders/service-full-grooming.svg",
   },
   {
-    slug: "oil-massage",
-    title: "Relaxing oil massage",
-    short: "A soothing oil massage that relaxes and nourishes the coat.",
+    slug: "deshedding",
+    title: "Deshedding",
+    short: "Removes the loose undercoat to cut down shedding at home.",
     description:
-      "A calming oil massage that eases tired muscles, soothes nervous pups and leaves the coat nourished and shiny.",
-    icon: "bowl",
-    image: "/images/placeholders/service-oil-massage.svg",
+      "Targeted removal of the loose, dead undercoat. Less hair around the house and a lighter, healthier coat.",
+    icon: "brush",
+    image: "/images/placeholders/service-deshedding.svg",
   },
   {
     slug: "customised",
@@ -122,6 +113,15 @@ export const services: Service[] = [
       "Not sure what to pick? Tell us about your pup and we'll put together a session that suits their coat, size and temperament.",
     icon: "heart",
     image: "/images/placeholders/service-customised.svg",
+  },
+  {
+    slug: "oil-massage",
+    title: "Relaxing oil massage",
+    short: "A soothing oil massage that relaxes and nourishes the coat.",
+    description:
+      "A calming oil massage that eases tired muscles, soothes nervous pups and leaves the coat nourished and shiny.",
+    icon: "bowl",
+    image: "/images/placeholders/service-oil-massage.svg",
   },
 ];
 

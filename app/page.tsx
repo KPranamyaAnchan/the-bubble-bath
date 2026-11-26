@@ -119,7 +119,7 @@ export default function Home() {
         <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s) => (
             <li key={s.slug} className="reveal">
-              <ServiceCard title={s.title} text={s.short} icon={s.icon} href={`/services/${s.slug}`} />
+              <ServiceCard title={s.title} text={s.short} icon={s.icon} />
             </li>
           ))}
         </ul>

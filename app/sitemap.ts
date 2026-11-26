@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { services } from "@/lib/data";
 import { siteUrl } from "@/lib/siteUrl";
+// import { services } from "@/lib/data";
 
 // Lists every public page for search engines (served at /sitemap.xml).
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,10 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: path === "" ? 1 : 0.7,
     })),
-    ...services.map((s) => ({
-      url: `${siteUrl}/services/${s.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    // Service pages are switched off (app/services/_service-page). Uncomment with the import above
+    // when they go live.
+    // ...services.map((s) => ({
+    //   url: `${siteUrl}/services/${s.slug}`,
+    //   changeFrequency: "monthly" as const,
+    //   priority: 0.6,
+    // })),
   ];
 }
