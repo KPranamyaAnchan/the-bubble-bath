@@ -22,7 +22,9 @@ export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/blogs", label: "Blogs" },
+  // Blogs are switched off until the posts are finalised. To bring them back, rename
+  // app/_blogs to app/blogs and uncomment the next line.
+  // { href: "/blogs", label: "Blogs" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact Us" },
 ];
@@ -123,6 +125,97 @@ export const services: Service[] = [
   },
 ];
 
+// Detail page content for each service (/services/[slug]).
+// DRAFT copy written from the service descriptions — please check it with the salon.
+export type ServiceDetail = {
+  steps: { title: string; text: string }[];
+  bestFor: string[];
+  prep: string[];
+};
+
+export const serviceDetails: Record<string, ServiceDetail> = {
+  "regular-bath": {
+    steps: [
+      { title: "Deep-cleansing bath", text: "A warm wash with pet-safe shampoo to lift dirt, dust and odour." },
+      { title: "Conditioning", text: "A gentle conditioner to soften the coat and protect the skin." },
+      { title: "Full blow dry", text: "Dried right down to the skin so no damp patches are left behind." },
+      { title: "Brush-out", text: "A full coat brush-out to leave it soft, fluffy and tangle-free." },
+    ],
+    bestFor: ["Pups due a refresh between grooms", "Short and medium coats", "Dogs back from muddy monsoon walks"],
+    prep: ["Take your pup for a short walk before the visit", "Tell us about any skin allergies", "Bring their favourite treat"],
+  },
+  "basic-grooming": {
+    steps: [
+      { title: "Bath & blow dry", text: "Everything in a regular bath, from wash to brush-out." },
+      { title: "Nails, ears & teeth", text: "Nail clip and file, ear cleaning and teeth brushing." },
+      { title: "Paw care", text: "Under-paw cleaning and neat paw shaping." },
+      { title: "Hygiene trims", text: "Sanitary, underbelly and under-eye trims for comfort." },
+    ],
+    bestFor: ["Monthly maintenance for every breed", "Puppies getting used to grooming", "Dogs who don't need a full haircut"],
+    prep: ["Let us know if your pup is sensitive about paws or ears", "Mention any recent ear or skin infections", "Plan for around 1.5 to 2 hours"],
+  },
+  "shape-out": {
+    steps: [
+      { title: "Coat check", text: "We look at the coat and agree the shape you'd like." },
+      { title: "Chest & skirting", text: "Tidy trims on the chest and skirting." },
+      { title: "Legs, tail & ears", text: "Hands, legs, tail and behind the ears shaped neatly." },
+      { title: "Final tidy", text: "The back is tidied while the body coat is left as it is." },
+    ],
+    bestFor: ["Long and fluffy coats", "Owners who want to keep the coat length", "A neat look between full grooms"],
+    prep: ["Show us a photo of the look you like", "Brush out big tangles at home if you can", "Tell us how short is too short"],
+  },
+  "medicated-bath": {
+    steps: [
+      { title: "Skin check", text: "We look for redness, flaking or hot spots before we start." },
+      { title: "Medicated wash", text: "A therapeutic medicated shampoo for sensitive or itchy skin." },
+      { title: "Contact time", text: "The shampoo is left on long enough to work, then rinsed well." },
+      { title: "Gentle dry", text: "A low-heat dry that's kind to irritated skin." },
+    ],
+    bestFor: ["Itchy, flaky or irritated skin", "Dogs prone to allergies", "Recovery after ticks or fleas"],
+    prep: ["Bring any shampoo your vet has prescribed", "Share your vet's advice or diagnosis", "Avoid applying oils or creams on the day"],
+  },
+  deshedding: {
+    steps: [
+      { title: "Deshedding bath", text: "A bath that loosens the dead undercoat." },
+      { title: "Undercoat removal", text: "Targeted brushing and tools to lift out loose undercoat." },
+      { title: "Blow-out", text: "A strong blow dry to push out the remaining loose hair." },
+      { title: "Finishing brush", text: "A final brush for a lighter, healthier coat." },
+    ],
+    bestFor: ["Double coats like Huskies and Golden Retrievers", "Labradors and other heavy shedders", "Seasonal coat changes"],
+    prep: ["Expect a bigger session during shedding season", "Tell us if your dog is anxious around dryers", "Keep up regular brushing at home afterwards"],
+  },
+  "full-grooming": {
+    steps: [
+      { title: "Basic grooming", text: "Bath, blow dry, nails, ears, teeth, paws and hygiene trims." },
+      { title: "Body haircut", text: "A complete body haircut, by breed style or your preference." },
+      { title: "Face trim", text: "A careful face and head trim to finish the look." },
+      { title: "Final fluff", text: "One last brush and fluff before pick-up." },
+    ],
+    bestFor: ["Shih Tzus, Poodles and Lhasa Apsos", "Breed-specific styles", "Long coats due a fresh cut"],
+    prep: ["Bring a photo of the style you'd like", "Plan for around 2 to 3 hours", "Let us know if this is your pup's first full groom"],
+  },
+  "oil-massage": {
+    steps: [
+      { title: "Warm-up", text: "Your pup settles in while we check the coat and skin." },
+      { title: "Oil massage", text: "A calming oil massage that eases tired muscles." },
+      { title: "Coat nourishment", text: "The oil is worked through to nourish the coat." },
+      { title: "Rest & finish", text: "A quiet rest so your pup goes home relaxed and shiny." },
+    ],
+    bestFor: ["Nervous or anxious pups", "Senior dogs with stiff muscles", "Dry, dull coats"],
+    prep: ["Tell us about any joint or muscle problems", "Add a bath if you'd like the oil washed off", "Mention any oil or fragrance sensitivities"],
+  },
+  customised: {
+    steps: [
+      { title: "Tell us about your pup", text: "Share their coat, size, temperament and what they need." },
+      { title: "We suggest a plan", text: "We put together the services that suit them best." },
+      { title: "Groom at their pace", text: "One groomer, one dog, with breaks whenever needed." },
+      { title: "Notes for home", text: "We share how it went and tips to keep them fresh." },
+    ],
+    bestFor: ["Pups with special needs", "Senior dogs or first-timers", "Anyone unsure what to book"],
+    prep: ["Write down anything we should know", "Share any vet advice", "Call us if you'd like to talk it through first"],
+  },
+};
+
 export const testimonials = [
   {
     name: "Nandu Narayanan",
@@ -203,7 +296,7 @@ export type Post = {
   date: string;
   readTime: string;
   image: string;
-  body?: "bath-guide"; // full article content key (see app/blogs/[slug]/page.tsx)
+  body?: "bath-guide"; // full article content key (see app/_blogs/[slug]/page.tsx)
   tags?: string[];
 };
 
