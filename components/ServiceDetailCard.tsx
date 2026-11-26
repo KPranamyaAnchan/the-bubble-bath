@@ -8,7 +8,7 @@ export default function ServiceDetailCard({ service }: { service: Service }) {
   return (
     <article
       id={service.slug}
-      className="group flex h-full scroll-mt-24 flex-col rounded-card border-2 border-line bg-butter p-3 transition duration-300 hover:-translate-y-1 hover:shadow-card"
+      className="group flex h-full scroll-mt-24 flex-col rounded-card border-2 border-line bg-butter p-3 transition duration-300 hover:-translate-y-1 hover:border-pink hover:shadow-card"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-pink-soft">
         <Image

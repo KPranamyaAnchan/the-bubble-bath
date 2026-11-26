@@ -118,7 +118,7 @@ export default function Home() {
         <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s) => (
             <li key={s.slug} className="reveal">
-              <ServiceCard title={s.title} text={s.short} icon={s.homeIcon} />
+              <ServiceCard title={s.title} text={s.short} icon={s.icon} />
             </li>
           ))}
         </ul>
@@ -223,7 +223,7 @@ export default function Home() {
             See full gallery
           </Button>
         </div>
-        <ul className="stagger mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+        <ul className="stagger mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-10 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
           {hallOfFame.map((dog, i) => (
             <li key={dog.image} className="reveal">
               <Polaroid image={dog.image} name={dog.name} alt={dog.alt} rotate={tilts[i]} />

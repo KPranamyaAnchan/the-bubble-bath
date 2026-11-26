@@ -45,7 +45,6 @@ export type Service = {
   short: string; // homepage card text
   description: string; // services page text
   icon: IconName;
-  homeIcon: IconName;
   image: string;
 };
 
@@ -57,7 +56,6 @@ export const services: Service[] = [
     description:
       "A gentle bath and conditioning with pet-safe products, then a blow dry and a full coat brush-out. Soft, clean and tangle-free.",
     icon: "bath",
-    homeIcon: "bath",
     image: "/images/placeholders/service-regular-bath.svg",
   },
   {
@@ -67,7 +65,6 @@ export const services: Service[] = [
     description:
       "Everything in a regular bath, plus nail clip and file, ear cleaning, teeth brushing, under-paw cleaning, sanitary and underbelly trim, paw shaping and under-eye trim.",
     icon: "paw",
-    homeIcon: "scissors",
     image: "/images/placeholders/service-basic-grooming.svg",
   },
   {
@@ -77,7 +74,6 @@ export const services: Service[] = [
     description:
       "We shape the chest, skirting, hands, legs, tail, behind the ears and the back. The body coat is left as it is.",
     icon: "scissors",
-    homeIcon: "paw",
     image: "/images/placeholders/service-shape-out.svg",
   },
   {
@@ -87,7 +83,6 @@ export const services: Service[] = [
     description:
       "A therapeutic bath with medicated shampoo for sensitive, itchy or irritated skin.",
     icon: "drop",
-    homeIcon: "bowl",
     image: "/images/placeholders/service-medicated-bath.svg",
   },
   {
@@ -97,7 +92,6 @@ export const services: Service[] = [
     description:
       "Targeted removal of the loose, dead undercoat. Less hair around the house and a lighter, healthier coat.",
     icon: "brush",
-    homeIcon: "bowl",
     image: "/images/placeholders/service-deshedding.svg",
   },
   {
@@ -107,7 +101,6 @@ export const services: Service[] = [
     description:
       "All the basic grooming services, plus a complete body and face haircut, styled to your dog's breed or your preference.",
     icon: "sparkle",
-    homeIcon: "bowl",
     image: "/images/placeholders/service-full-grooming.svg",
   },
   {
@@ -117,7 +110,6 @@ export const services: Service[] = [
     description:
       "A calming oil massage that eases tired muscles, soothes nervous pups and leaves the coat nourished and shiny.",
     icon: "bowl",
-    homeIcon: "bowl",
     image: "/images/placeholders/service-oil-massage.svg",
   },
   {
@@ -127,7 +119,6 @@ export const services: Service[] = [
     description:
       "Not sure what to pick? Tell us about your pup and we'll put together a session that suits their coat, size and temperament.",
     icon: "heart",
-    homeIcon: "bowl",
     image: "/images/placeholders/service-customised.svg",
   },
 ];
