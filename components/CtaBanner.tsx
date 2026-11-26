@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Button from "./Button";
+import BookButton from "./booking/BookButton";
 import Section from "./Section";
-import { site } from "@/lib/data";
+
 
 type Props = { title: string; peekingDog?: boolean; className?: string };
 
@@ -23,7 +23,7 @@ export default function CtaBanner({ title, peekingDog = false, className = "bg-c
             />
           )}
           <h2 className="text-xl md:text-2xl lg:text-[1.75rem]">{title}</h2>
-          <Button href={site.bookHref}>Book Now</Button>
+          <BookButton>Book Now</BookButton>
         </div>
       </div>
     </Section>

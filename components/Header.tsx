@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Button from "./Button";
+import BookButton from "./booking/BookButton";
 import Icon from "./Icon";
 import Logo from "./Logo";
-import { navLinks, site } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -56,7 +56,7 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <div className="hidden sm:block">
-            <Button href={site.bookHref}>Book an appointment</Button>
+            <BookButton>Book an appointment</BookButton>
           </div>
           <button
             type="button"
@@ -99,11 +99,9 @@ export default function Header() {
             );
           })}
         </ul>
-        <div onClick={() => setOpen(false)}>
-          <Button href={site.bookHref} size="lg" className="mt-8 w-full">
-            Book an appointment
-          </Button>
-        </div>
+        <BookButton size="lg" className="mt-8 w-full" onClick={() => setOpen(false)}>
+          Book an appointment
+        </BookButton>
       </nav>
     </header>
   );

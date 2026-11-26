@@ -15,16 +15,17 @@ const sizes: Record<Size, string> = {
   lg: "px-6 py-2.5 text-sm lg:text-[15px]",
 };
 
-type Props = {
-  href: string;
-  children: React.ReactNode;
-  variant?: Variant;
-  size?: Size;
-  className?: string;
-};
+export type ButtonStyle = { variant?: Variant; size?: Size; className?: string };
 
-export default function Button({ href, children, variant = "sun", size = "md", className = "" }: Props) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 hover:-translate-y-0.5 active:translate-y-0 ${variants[variant]} ${sizes[size]} ${className}`;
+// Shared pill button look, also used by BookButton and form submit buttons.
+export function buttonClasses({ variant = "sun", size = "md", className = "" }: ButtonStyle = {}) {
+  return `inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`;
+}
+
+type Props = ButtonStyle & { href: string; children: React.ReactNode };
+
+export default function Button({ href, children, ...style }: Props) {
+  const classes = buttonClasses(style);
   if (href.startsWith("http") || href.startsWith("tel:")) {
     return (
       <a

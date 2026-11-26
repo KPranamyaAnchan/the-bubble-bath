@@ -3,6 +3,7 @@ import { DM_Sans, Fredoka } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import BookingProvider from "@/components/booking/BookingProvider";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -34,11 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <BookingProvider>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </BookingProvider>
         <ScrollReveal />
       </body>
     </html>

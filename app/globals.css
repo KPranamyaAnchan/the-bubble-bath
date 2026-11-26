@@ -79,6 +79,32 @@
   }
 }
 
+/* Popups (booking + success dialogs): pop in, fade the backdrop, lock page scroll while open */
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+dialog.popup[open] {
+  animation: popup-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+dialog.popup[open]::backdrop {
+  animation: backdrop-in 0.3s ease;
+}
+html:has(dialog.popup[open]) {
+  overflow: hidden;
+}
+
 /*
   Scroll reveal: add the "reveal" class to anything that should fade up as it scrolls into view.
   components/ScrollReveal.tsx adds "js-reveal" to <html> and "is-visible" to each element,

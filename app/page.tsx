@@ -3,6 +3,7 @@ import Link from "next/link";
 import Blob, { blobShapes } from "@/components/Blob";
 import Bubble from "@/components/Bubble";
 import Button from "@/components/Button";
+import BookButton from "@/components/booking/BookButton";
 import CtaBanner from "@/components/CtaBanner";
 import FeatureItem from "@/components/FeatureItem";
 import Highlight from "@/components/Highlight";
@@ -14,7 +15,7 @@ import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
 import Testimonials from "@/components/Testimonials";
 import Wave from "@/components/Wave";
-import { hallOfFame, services, site, testimonials } from "@/lib/data";
+import { hallOfFame, services, testimonials } from "@/lib/data";
 
 const reasons = [
   { title: "Safe Products", text: "Gentle, pet-safe shampoos and products only." },
@@ -53,9 +54,9 @@ export default function Home() {
             comes home looking (and feeling) their best.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={site.bookHref} variant="pink" size="lg">
+            <BookButton variant="pink" size="lg">
               Book Now
-            </Button>
+            </BookButton>
             <Button href="/services" variant="outline" size="lg">
               View Services
             </Button>
@@ -118,7 +119,7 @@ export default function Home() {
         <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s) => (
             <li key={s.slug} className="reveal">
-              <ServiceCard title={s.title} text={s.short} icon={s.icon} />
+              <ServiceCard title={s.title} text={s.short} icon={s.icon} href={`/services/${s.slug}`} />
             </li>
           ))}
         </ul>
