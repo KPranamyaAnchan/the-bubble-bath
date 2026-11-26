@@ -62,7 +62,7 @@ export default function Home() {
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
             <li className="flex items-center gap-2">
-              <Icon name="paw" className="size-4 text-pink" /> 300+ happy pups
+              <Icon name="paw" className="size-4 text-pink" /> 3000+ happy pups
             </li>
             <li className="flex items-center gap-2">
               <Icon name="paw" className="size-4 text-pink" /> Certified groomers
