@@ -15,7 +15,8 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
   return (
     <>
       <div role="group" aria-label="Filter photos" className="flex flex-wrap justify-center gap-2 sm:gap-3">
-        {filters.map((f) => (
+        {/* Only show categories that have at least one photo */}
+        {filters.filter((f) => f === "All" || items.some((i) => i.category === f)).map((f) => (
           <button
             key={f}
             type="button"

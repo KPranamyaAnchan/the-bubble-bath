@@ -1,5 +1,6 @@
 // All site content in one place so pages and components stay simple.
-// Images under /images/placeholders/ are neutral placeholders — replace them with real photos.
+// Images under /images/placeholders/ are neutral placeholders. Gallery and hall-of-fame entries
+// that use them are commented out below; uncomment and swap in a real photo to bring one back.
 
 export const site = {
   name: "The Bubble Bath",
@@ -248,8 +249,8 @@ export const galleryItems: {
   height: number;
   alt?: string; // describes the photo; falls back to the title
 }[] = [
-  { title: "Spaniel ears, styled with care", category: "Before/After", image: "/images/placeholders/gallery-1.svg", width: 800, height: 640 },
-  { title: "Clean paws, happy steps", category: "Dogs", image: "/images/placeholders/gallery-4.svg", width: 800, height: 920 },
+  //   { title: "Spaniel ears, styled with care", category: "Before/After", image: "/images/placeholders/gallery-1.svg", width: 800, height: 640 },
+  //   { title: "Clean paws, happy steps", category: "Dogs", image: "/images/placeholders/gallery-4.svg", width: 800, height: 920 },
   {
     title: "Gentle hands at work",
     category: "Salon",
@@ -258,9 +259,9 @@ export const galleryItems: {
     height: 1240,
     alt: "Two masked groomers at The Bubble Bath trimming a Shih Tzu on a grooming table",
   },
-  { title: "Small pup, big makeover", category: "Dogs", image: "/images/placeholders/gallery-10.svg", width: 800, height: 850 },
+  //   { title: "Small pup, big makeover", category: "Dogs", image: "/images/placeholders/gallery-10.svg", width: 800, height: 850 },
   { title: "Fresh out of the bubble bath", category: "Dogs", image: "/images/shih-tzu-duck-hat.jpg", width: 1500, height: 2000 },
-  { title: "Teddy cut, done right", category: "Before/After", image: "/images/placeholders/gallery-5.svg", width: 800, height: 880 },
+  //   { title: "Teddy cut, done right", category: "Before/After", image: "/images/placeholders/gallery-5.svg", width: 800, height: 880 },
   {
     title: "The pack on our salon wall",
     category: "Salon",
@@ -269,11 +270,11 @@ export const galleryItems: {
     height: 1334,
     alt: "A large painting of five dogs hanging on a wall inside The Bubble Bath salon",
   },
-  { title: "Poodle perfection", category: "Dogs", image: "/images/placeholders/gallery-11.svg", width: 800, height: 880 },
-  { title: "Calm hands, calm pup", category: "Before/After", image: "/images/placeholders/gallery-3.svg", width: 800, height: 1020 },
-  { title: "Before you ask: yes, that's the same dog", category: "Salon", image: "/images/placeholders/gallery-6.svg", width: 800, height: 580 },
-  { title: "Blow-dry day", category: "Dogs", image: "/images/placeholders/gallery-9.svg", width: 800, height: 880 },
-  { title: "Leaving softer than they came", category: "Before/After", image: "/images/placeholders/gallery-12.svg", width: 800, height: 930 },
+  //   { title: "Poodle perfection", category: "Dogs", image: "/images/placeholders/gallery-11.svg", width: 800, height: 880 },
+  //   { title: "Calm hands, calm pup", category: "Before/After", image: "/images/placeholders/gallery-3.svg", width: 800, height: 1020 },
+  //   { title: "Before you ask: yes, that's the same dog", category: "Salon", image: "/images/placeholders/gallery-6.svg", width: 800, height: 580 },
+  //   { title: "Blow-dry day", category: "Dogs", image: "/images/placeholders/gallery-9.svg", width: 800, height: 880 },
+  //   { title: "Leaving softer than they came", category: "Before/After", image: "/images/placeholders/gallery-12.svg", width: 800, height: 930 },
 ];
 
 // TODO: replace the remaining placeholders and "Dog Name" captions with real pups.
@@ -283,9 +284,9 @@ export const hallOfFame = [
     image: "/images/shih-tzu-duck-hat.jpg",
     alt: "Sara the Shih Tzu, freshly groomed, in a yellow duck-print hat on a fluffy white rug",
   },
-  { name: "Dog Name", image: "/images/placeholders/hall-of-fame-2.svg" },
-  { name: "Dog Name", image: "/images/placeholders/hall-of-fame-3.svg" },
-  { name: "Dog Name", image: "/images/placeholders/hall-of-fame-4.svg" },
+  //   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-2.svg" },
+  //   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-3.svg" },
+  //   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-4.svg" },
 ] as { name: string; image: string; alt?: string }[];
 
 export type Post = {

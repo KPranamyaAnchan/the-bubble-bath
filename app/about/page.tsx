@@ -129,7 +129,7 @@ export default function AboutPage() {
       {/* Inside the salon */}
       <Section
         className="overflow-hidden bg-butter"
-        innerClassName="grid gap-10 lg:grid-cols-2 lg:gap-12"
+        innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-12"
         decor={<span aria-hidden className="absolute -right-24 top-0 hidden size-80 rounded-full bg-peach lg:block" />}
       >
         <div>
@@ -139,6 +139,7 @@ export default function AboutPage() {
             title="A visit, from wag-in to wag-out"
             subtitle="A bright, hygienic grooming space with sterilised tools and dedicated stations. Built for calm, careful, one-pup-at-a-time grooming."
           />
+          {/* Grooming station photo, commented out until a real photo replaces the placeholder:
           <div className="reveal relative mt-6 max-w-sm">
             <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-panel bg-pink-soft" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-panel">
@@ -150,7 +151,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </div> */}
         </div>
         <ol className="stagger grid content-center gap-4 sm:grid-cols-2">
           {steps.map((s, i) => (

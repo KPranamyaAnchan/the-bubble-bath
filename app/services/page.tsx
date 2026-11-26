@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+// import Image from "next/image"; // used by the commented-out "Care beyond the coat" photo
 import Blob from "@/components/Blob";
 import Highlight from "@/components/Highlight";
 import Icon from "@/components/Icon";
@@ -107,6 +107,7 @@ export default function ServicesPage() {
         <section className="reveal relative mx-auto grid max-w-[1760px] items-center gap-8 rounded-panel bg-blush px-6 py-8 md:px-10 lg:grid-cols-2 lg:px-12 lg:py-10">
           <Icon name="paw" className="absolute -top-3 right-8 size-10 text-pink" />
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            {/* Ear-cleaning photo, commented out until a real photo replaces the placeholder:
             <div className="relative shrink-0">
               <span aria-hidden className="absolute -left-3 -top-3 size-full rounded-full bg-pink-soft" />
               <div className="relative size-36 overflow-hidden rounded-full lg:size-44">
@@ -118,7 +119,7 @@ export default function ServicesPage() {
                   className="object-cover"
                 />
               </div>
-            </div>
+            </div> */}
             <SectionHeading eyebrow="Care beyond the coat" title="Gentle on skin, watchful on health" size="h2-sm" />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

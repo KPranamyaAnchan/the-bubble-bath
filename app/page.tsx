@@ -126,7 +126,7 @@ export default function Home() {
       </Section>
 
       {/* About */}
-      <Section className="bg-butter" innerClassName="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+      <Section className="overflow-hidden bg-butter" innerClassName="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div className="reveal relative mx-auto w-full max-w-xl lg:max-w-2xl">
           {/* Same pebble outline as the photo, turned slightly so it peeks out top-right and bottom-left */}
           <Blob shape="pebble" className="inset-0 translate-y-3 rotate-[9deg] bg-pink-soft" />
@@ -224,9 +224,10 @@ export default function Home() {
             See full gallery
           </Button>
         </div>
-        <ul className="stagger mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-10 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
+        {/* Centred so it looks right with any number of photos (placeholders are commented out in lib/data.ts) */}
+        <ul className="stagger mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-x-4 gap-y-10 lg:mt-16 lg:gap-x-6">
           {hallOfFame.map((dog, i) => (
-            <li key={dog.image} className="reveal">
+            <li key={dog.image} className="reveal w-[calc(50%-0.5rem)] max-w-64 lg:w-[calc(25%-1.125rem)]">
               <Polaroid image={dog.image} name={dog.name} alt={dog.alt} rotate={tilts[i]} />
             </li>
           ))}
