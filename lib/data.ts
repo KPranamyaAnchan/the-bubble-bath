@@ -12,7 +12,11 @@ export const site = {
   instagram: "https://www.instagram.com/thebubblebath22/",
   facebook: "https://www.facebook.com/atthebubblebath",
   address:
-    "002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout, Whitefield, Bengaluru",
+    "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal, Whitefield, Bangalore, Karnataka 560066",
+  // Where the Google map and "Get directions" point (the salon's Google listing address).
+  // The address shown on the site is `address` above.
+  mapQuery:
+    "The Bubble Bath, 002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout, Whitefield, Bengaluru, Karnataka 560066",
   hours: ["Tue–Sun: 9 AM – 8:30 PM", "Mon: Closed"],
   bookHref: "/contact",
   logo: "/images/logo.png",

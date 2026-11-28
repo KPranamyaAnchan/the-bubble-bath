@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: `Book a grooming appointment at The Bubble Bath, Whitefield, Bengaluru. Call or WhatsApp us on ${site.phone}.`,
 };
 
-const place = `${site.name}, ${site.address}`;
+const place = site.mapQuery;
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(place)}&z=16&output=embed`;
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 

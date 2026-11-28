@@ -196,10 +196,10 @@ export default function Home() {
         <div className="reveal relative mx-auto w-full max-w-xl">
           {/* Pink pebble peeking out on the left, right and bottom of the photo */}
           <Blob shape="bean" className="-bottom-6 -left-7 -right-6 top-[14%] rotate-3 bg-pink-soft" />
-          <div className="relative aspect-[5/4] overflow-hidden rounded-panel bg-white">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-white">
             <Image
-              src="/images/yorkie-grooming.jpg"
-              alt="Yorkshire Terrier surrounded by grooming scissors, a comb, clippers and a mirror"
+              src="/images/shih-tzu-grooming-tools.webp"
+              alt="Happy Shih Tzu on a fluffy rug, surrounded by hands holding a mirror, brush, scissors and clippers"
               fill
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover"

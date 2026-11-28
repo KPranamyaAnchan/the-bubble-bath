@@ -49,10 +49,10 @@ const businessSchema = {
   telephone: site.phoneHref.replace("tel:", ""), // international format, e.g. +919972500708
   address: {
     "@type": "PostalAddress",
-    streetAddress:
-      "002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout",
-    addressLocality: "Whitefield, Bengaluru",
+    streetAddress: "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal, Whitefield",
+    addressLocality: "Bangalore",
     addressRegion: "Karnataka",
+    postalCode: "560066",
     addressCountry: "IN",
   },
   openingHoursSpecification: [
