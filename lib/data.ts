@@ -262,13 +262,38 @@ export const galleryItems: {
   //   { title: "Small pup, big makeover", category: "Dogs", image: "/images/placeholders/gallery-10.svg", width: 800, height: 850 },
   { title: "Fresh out of the bubble bath", category: "Dogs", image: "/images/shih-tzu-duck-hat.jpg", width: 1500, height: 2000 },
   //   { title: "Teddy cut, done right", category: "Before/After", image: "/images/placeholders/gallery-5.svg", width: 800, height: 880 },
+  // Removed from the gallery for now (the photo is still used on the About page):
+  // {
+  //   title: "The pack on our salon wall",
+  //   category: "Salon",
+  //   image: "/images/salon-dog-painting.webp",
+  //   width: 1179,
+  //   height: 1334,
+  //   alt: "A large painting of five dogs hanging on a wall inside The Bubble Bath salon",
+  // },
   {
-    title: "The pack on our salon wall",
-    category: "Salon",
-    image: "/images/salon-dog-painting.webp",
-    width: 1179,
-    height: 1334,
-    alt: "A large painting of five dogs hanging on a wall inside The Bubble Bath salon",
+    title: "Olive, bandana-ready",
+    category: "Dogs",
+    image: "/images/olive-bandana.webp",
+    width: 1239,
+    height: 1269,
+    alt: "Olive the Golden Retriever, freshly groomed, wearing a colourful bandana",
+  },
+  {
+    title: "Zane, dapper in a bow tie",
+    category: "Dogs",
+    image: "/images/zane-bow-tie.webp",
+    width: 1241,
+    height: 1268,
+    alt: "Zane the Golden Retriever, freshly groomed, wearing a red tartan bow tie",
+  },
+  {
+    title: "Neo and the pom-pom collar",
+    category: "Dogs",
+    image: "/images/neo-pompom-collar.jpg",
+    width: 1206,
+    height: 1185,
+    alt: "Neo the Beagle, freshly groomed, wearing a pom-pom collar",
   },
   //   { title: "Poodle perfection", category: "Dogs", image: "/images/placeholders/gallery-11.svg", width: 800, height: 880 },
   //   { title: "Calm hands, calm pup", category: "Before/After", image: "/images/placeholders/gallery-3.svg", width: 800, height: 1020 },
@@ -277,16 +302,27 @@ export const galleryItems: {
   //   { title: "Leaving softer than they came", category: "Before/After", image: "/images/placeholders/gallery-12.svg", width: 800, height: 930 },
 ];
 
-// TODO: replace the remaining placeholders and "Dog Name" captions with real pups.
 export const hallOfFame = [
   {
     name: "Sara",
     image: "/images/shih-tzu-duck-hat.jpg",
     alt: "Sara the Shih Tzu, freshly groomed, in a yellow duck-print hat on a fluffy white rug",
   },
-  //   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-2.svg" },
-  //   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-3.svg" },
-  //   { name: "Dog Name", image: "/images/placeholders/hall-of-fame-4.svg" },
+  {
+    name: "Olive",
+    image: "/images/olive-bandana.webp",
+    alt: "Olive the Golden Retriever, freshly groomed, wearing a colourful bandana",
+  },
+  {
+    name: "Zane",
+    image: "/images/zane-bow-tie.webp",
+    alt: "Zane the Golden Retriever, freshly groomed, wearing a red tartan bow tie",
+  },
+  {
+    name: "Neo",
+    image: "/images/neo-pompom-collar.jpg",
+    alt: "Neo the Beagle, freshly groomed, wearing a pom-pom collar",
+  },
 ] as { name: string; image: string; alt?: string }[];
 
 export type Post = {
