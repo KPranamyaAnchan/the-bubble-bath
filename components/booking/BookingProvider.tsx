@@ -71,7 +71,7 @@ export default function BookingProvider({ children }: { children: React.ReactNod
               </li>
               <li className="flex items-center gap-2.5">
                 <Icon name="pin" className="size-4 shrink-0" />
-                Whitefield, Bengaluru · Free parking
+                Whitefield, Bengaluru{/* · Free parking (removed for now) */}
               </li>
             </ul>
             <Bubble className="-bottom-14 -right-12 hidden size-44 md:block" />

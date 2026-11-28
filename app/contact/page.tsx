@@ -28,8 +28,9 @@ const steps = [
 const info = [
   { icon: "clock" as const, title: "Opening hours", lines: site.hours },
   { icon: "pin" as const, title: "Visit us", lines: [site.address] },
-  { icon: "parking" as const, title: "Free parking", lines: ["Available on-site"] },
-  { icon: "card" as const, title: "Easy payments", lines: ["Credit & debit cards, NFC mobile payments"] },
+  // Removed for now (uncomment to bring back):
+  // { icon: "parking" as const, title: "Free parking", lines: ["Available on-site"] },
+  // { icon: "card" as const, title: "Easy payments", lines: ["Credit & debit cards, NFC mobile payments"] },
 ];
 
 export default function ContactPage() {
@@ -137,22 +138,22 @@ export default function ContactPage() {
           </ul>
         </div>
 
-        <div className="reveal flex flex-col">
-          <div className="relative min-h-80 flex-1">
-            <Blob shape="bean" className="-bottom-6 -right-5 left-10 top-16 bg-pink-soft" />
-            <div className="relative h-full min-h-80 overflow-hidden rounded-panel border-2 border-pink-soft bg-placeholder">
-              <iframe
-                src={mapEmbed}
-                title="Map showing The Bubble Bath in Whitefield, Bengaluru"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 size-full border-0"
-              />
-            </div>
+        {/* On desktop the map stretches to match the left column exactly (top of the heading to the
+            bottom of the info card); "Get directions" sits on the map so it doesn't add height. */}
+        <div className="reveal relative h-80 lg:h-auto">
+          <Blob shape="bean" className="-bottom-4 -right-4 left-10 top-10 bg-pink-soft" />
+          <div className="relative h-full overflow-hidden rounded-panel border-2 border-pink-soft bg-placeholder">
+            <iframe
+              src={mapEmbed}
+              title="Map showing The Bubble Bath in Whitefield, Bengaluru"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 size-full border-0"
+            />
+            <Button href={mapLink} size="sm" className="absolute bottom-4 left-4 shadow-card">
+              <Icon name="pin" className="size-3.5" /> Get directions
+            </Button>
           </div>
-          <Button href={mapLink} variant="outline" className="mt-8 self-start">
-            <Icon name="pin" className="size-4" /> Get directions
-          </Button>
         </div>
       </Section>
     </>
