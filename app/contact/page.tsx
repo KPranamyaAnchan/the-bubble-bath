@@ -11,6 +11,7 @@ import { whatsappBookingLink } from "@/lib/booking";
 import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact/" },
   title: "Contact Us",
   description: `Book a grooming appointment at The Bubble Bath, Whitefield, Bengaluru. Call or WhatsApp us on ${site.phone}.`,
 };

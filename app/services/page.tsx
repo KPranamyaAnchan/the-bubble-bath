@@ -11,6 +11,7 @@ import Wave from "@/components/Wave";
 import { services, type IconName } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/" },
   title: "Services",
   description:
     "Regular baths, basic and full grooming, deshedding, medicated baths and more for small, large and giant breeds in Whitefield, Bengaluru.",

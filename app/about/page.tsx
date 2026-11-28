@@ -11,6 +11,7 @@ import Wave from "@/components/Wave";
 import type { IconName } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about/" },
   title: "About",
   description:
     "The Bubble Bath is a clean, calm grooming salon and pet store in Whitefield, Bengaluru, built around one thing: your pet's comfort.",

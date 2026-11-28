@@ -7,6 +7,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { galleryItems } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery/" },
   title: "Gallery",
   description: "Fresh cuts, fluffy coats and very good boys and girls from The Bubble Bath in Whitefield.",
 };

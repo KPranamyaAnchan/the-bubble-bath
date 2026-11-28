@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Blob, { blobShapes } from "@/components/Blob";
@@ -16,6 +17,10 @@ import ServiceCard from "@/components/ServiceCard";
 import Testimonials from "@/components/Testimonials";
 import Wave from "@/components/Wave";
 import { hallOfFame, services, testimonials } from "@/lib/data";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const reasons = [
   { title: "Safe Products", text: "Gentle, pet-safe shampoos and products only." },

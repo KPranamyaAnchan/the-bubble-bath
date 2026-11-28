@@ -8,6 +8,7 @@ import Wave from "@/components/Wave";
 import { faqs } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faqs/" },
   title: "FAQs",
   description: "Answers to common questions about grooming at The Bubble Bath in Whitefield, Bengaluru.",
 };

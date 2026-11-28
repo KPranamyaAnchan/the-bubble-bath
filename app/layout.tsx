@@ -45,7 +45,7 @@ const businessSchema = {
   description,
   url: siteUrl,
   logo: `${siteUrl}${site.logo}`,
-  image: `${siteUrl}/opengraph-image`,
+  image: `${siteUrl}/opengraph-image.png`,
   telephone: site.phoneHref.replace("tel:", ""), // international format, e.g. +919972500708
   address: {
     "@type": "PostalAddress",
