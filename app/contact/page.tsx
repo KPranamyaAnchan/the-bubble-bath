@@ -1,89 +1,160 @@
 import type { Metadata } from "next";
 import Blob from "@/components/Blob";
-import ContactBookingForm from "@/components/booking/ContactBookingForm";
+import Bubble from "@/components/Bubble";
+import Button, { buttonClasses } from "@/components/Button";
 import Highlight from "@/components/Highlight";
 import Icon from "@/components/Icon";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
+import Wave from "@/components/Wave";
+import { whatsappBookingLink } from "@/lib/booking";
 import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Book a grooming appointment at The Bubble Bath, Whitefield, Bengaluru. Call or WhatsApp +91 99725 00708.",
+  description: `Book a grooming appointment at The Bubble Bath, Whitefield, Bengaluru. Call or WhatsApp us on ${site.phone}.`,
 };
 
 const place = `${site.name}, ${site.address}`;
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(place)}&z=16&output=embed`;
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 
-const details = [
-  { icon: "phone" as const, content: <a href={site.phoneHref} className="hover:text-berry">{site.phone}</a> },
-  {
-    icon: "pin" as const,
-    content: (
-      <a href={mapLink} target="_blank" rel="noopener noreferrer" className="hover:text-berry">
-        {site.address}
-      </a>
-    ),
-  },
-  { icon: "clock" as const, content: site.hours.join(" · ") },
+const steps = [
+  { title: "Reach out", text: `Call or WhatsApp us on ${site.phone}.` },
+  { title: "Tell us about your pup", text: "Name, breed, size and the service you'd like." },
+  { title: "Get your slot", text: "We confirm a time that works. Remember, we're closed on Mondays." },
+];
+
+const info = [
+  { icon: "clock" as const, title: "Opening hours", lines: site.hours },
+  { icon: "pin" as const, title: "Visit us", lines: [site.address] },
+  { icon: "parking" as const, title: "Free parking", lines: ["Available on-site"] },
+  { icon: "card" as const, title: "Easy payments", lines: ["Credit & debit cards, NFC mobile payments"] },
 ];
 
 export default function ContactPage() {
   return (
-    <Section
-      hero
-      className="overflow-hidden bg-butter"
-      decor={<Blob shape="round" className="-bottom-24 -left-28 size-72 bg-pink-soft lg:size-96" />}
-    >
-      <div className="animate-fade-up">
-        <SectionHeading
-          as="h1"
-          size="h1"
-          eyebrow="Contact & booking"
-          title={
-            <>
-              Let&apos;s book a <Highlight>bubble</Highlight> bath
-            </>
-          }
-        />
-      </div>
+    <>
+      {/* Hero: call or WhatsApp */}
+      <Section
+        hero
+        className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
+        decor={
+          <>
+            <Bubble className="right-[6%] top-6 hidden size-36 md:block lg:size-40" />
+            <Wave className="text-cream" />
+          </>
+        }
+      >
+        <div className="animate-fade-up">
+          <SectionHeading
+            as="h1"
+            size="h1"
+            align="center"
+            title={
+              <>
+                Book with a <Highlight>call</Highlight> or a quick message
+              </>
+            }
+            subtitle="Just call or WhatsApp us and we'll find a slot that suits your pup."
+          />
+        </div>
 
-      {/* Two columns below the heading: both start level with the phone number,
-          and on desktop the map stretches to end level with the form card. */}
-      <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-12">
-        {/* Contact details + map */}
-        <div className="flex animate-fade-up flex-col gap-6">
-          <ul className="space-y-3">
-            {details.map((d) => (
-              <li key={d.icon} className="flex items-center gap-3 text-[15px] lg:text-base">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-sun">
-                  <Icon name={d.icon} className="size-[18px]" />
+        <div className="relative z-10 mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+          <article className="reveal flex flex-col rounded-panel bg-white p-6 shadow-card md:p-8">
+            <span className="inline-flex size-12 items-center justify-center rounded-full bg-sun">
+              <Icon name="phone" className="size-5" />
+            </span>
+            <p className="mt-5 text-eyebrow uppercase text-berry">Call us</p>
+            <h2 className="mt-1 text-2xl lg:text-[1.75rem]">{site.phone}</h2>
+            <p className="mt-2 flex-1 text-sm text-body lg:text-[15px]">
+              Talk to us directly to book, reschedule or ask anything.
+            </p>
+            <Button href={site.phoneHref} variant="outline" className="mt-5 self-start">
+              <Icon name="phone" className="size-4" /> Call now
+            </Button>
+          </article>
+
+          <article className="reveal relative flex flex-col overflow-hidden rounded-panel bg-pink p-6 shadow-card md:p-8">
+            <span aria-hidden className="absolute -right-10 -top-10 size-36 rounded-full border-2 border-white/70" />
+            <span className="relative inline-flex size-12 items-center justify-center rounded-full bg-sun">
+              <Icon name="whatsapp" className="size-5" />
+            </span>
+            <p className="relative mt-5 text-eyebrow uppercase text-ink">WhatsApp us</p>
+            <h2 className="relative mt-1 text-2xl lg:text-[1.75rem]">Message to book</h2>
+            <p className="relative mt-2 flex-1 text-sm text-ink/80 lg:text-[15px]">
+              Send your pup&apos;s name, breed, service and a preferred day. We&apos;ll reply with a slot.
+            </p>
+            <a
+              href={whatsappBookingLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({ className: "relative mt-5 self-start" })}
+            >
+              <Icon name="whatsapp" className="size-4" /> Open WhatsApp
+            </a>
+          </article>
+        </div>
+      </Section>
+
+      {/* How booking works + map */}
+      <Section
+        className="overflow-hidden bg-butter"
+        innerClassName="grid gap-10 lg:grid-cols-2 lg:gap-14"
+      >
+        <div>
+          <SectionHeading eyebrow="How booking works" title="Three easy steps" />
+          <ol className="stagger mt-6 space-y-5">
+            {steps.map((s, i) => (
+              <li key={s.title} className="reveal flex gap-4">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-pink bg-white font-display text-sm font-semibold">
+                  {i + 1}
                 </span>
-                <span>{d.content}</span>
+                <div>
+                  <h3 className="text-base lg:text-lg">{s.title}</h3>
+                  <p className="mt-0.5 text-sm text-body">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <ul className="reveal mt-8 space-y-5 rounded-panel bg-white p-6 md:p-8">
+            {info.map((item) => (
+              <li key={item.title} className="flex gap-4">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-sun">
+                  <Icon name={item.icon} className="size-5" />
+                </span>
+                <div>
+                  <h3 className="text-base">{item.title}</h3>
+                  {item.lines.map((line) => (
+                    <p key={line} className="text-sm leading-relaxed text-body">
+                      {line}
+                    </p>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
-          <div className="relative h-64 overflow-hidden rounded-card border-2 border-pink-soft bg-placeholder sm:h-72 lg:h-auto lg:min-h-64 lg:flex-1">
-            <iframe
-              src={mapEmbed}
-              title="Map showing The Bubble Bath in Whitefield, Bengaluru"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 size-full border-0"
-            />
-          </div>
         </div>
 
-        {/* Booking form */}
-        <div className="relative animate-fade-up [animation-delay:150ms]">
-          <Icon name="paw" className="absolute -right-3 -top-5 z-10 size-10 animate-float text-pink" />
-          <div className="rounded-panel bg-white p-6 shadow-card md:p-8">
-            <h2 className="mb-5 text-xl lg:text-2xl">Request an appointment</h2>
-            <ContactBookingForm />
+        <div className="reveal flex flex-col">
+          <div className="relative min-h-80 flex-1">
+            <Blob shape="bean" className="-bottom-6 -right-5 left-10 top-16 bg-pink-soft" />
+            <div className="relative h-full min-h-80 overflow-hidden rounded-panel border-2 border-pink-soft bg-placeholder">
+              <iframe
+                src={mapEmbed}
+                title="Map showing The Bubble Bath in Whitefield, Bengaluru"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 size-full border-0"
+              />
+            </div>
           </div>
+          <Button href={mapLink} variant="outline" className="mt-8 self-start">
+            <Icon name="pin" className="size-4" /> Get directions
+          </Button>
         </div>
-      </div>
-    </Section>
+      </Section>
+    </>
   );
 }

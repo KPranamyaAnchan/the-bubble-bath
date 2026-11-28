@@ -43,7 +43,10 @@ export default function PrivacyPage() {
           </p>
 
           <h2>2. What we collect</h2>
-          <p>When you send a booking request on this website (the booking popup or the Contact page form), we collect:</p>
+          <p>
+            This website has no forms: you book by calling us or messaging us on WhatsApp. When you book (by phone,
+            WhatsApp or at the salon), we collect:
+          </p>
           <ul>
             <li>
               <strong>Your name and phone number</strong>, so we can call or message you about the booking.
@@ -55,14 +58,11 @@ export default function PrivacyPage() {
               <strong>The service, preferred date and time</strong> you choose.
             </li>
             <li>
-              <strong>Anything you choose to tell us</strong> in the notes box, such as allergies, skin conditions or
-              how your dog feels about grooming.
+              <strong>Anything you choose to tell us</strong>, such as allergies, skin conditions or how your dog feels
+              about grooming.
             </li>
           </ul>
-          <p>
-            If you call us, message us on WhatsApp or visit the salon, we keep the same kind of details to manage your
-            appointments. We do not ask for payment details, ID documents or your address on this website.
-          </p>
+          <p>We do not ask for payment card details, ID documents or your home address when you book.</p>
           <p>
             Like most websites, our hosting provider may automatically record basic technical information (such as your
             IP address, browser type and the pages requested) to keep the site running and secure. We do not use this to
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
 
           <h2>4. Your consent</h2>
           <p>
-            By sending a booking request you consent to us using your details for the purposes above. You can withdraw
+            By booking with us you consent to us using your details for the purposes above. You can withdraw
             your consent at any time by contacting us (see section 9). Withdrawing is as easy as giving consent. It
             won&apos;t affect anything we did before you withdrew, but we may not be able to take or keep your booking
             without your phone number.
@@ -93,9 +93,8 @@ export default function PrivacyPage() {
           <p>We only share your details when needed, with:</p>
           <ul>
             <li>
-              Service providers that help us run this website and receive booking requests (for example our website host,
-              and the email, spreadsheet or messaging tools we use). They may only use your data to provide their service
-              to us.
+              Service providers that help us run this website and manage bookings (for example our website host and the
+              messaging or scheduling tools we use). They may only use your data to provide their service to us.
             </li>
             <li>Government authorities or others, when the law requires it.</li>
           </ul>

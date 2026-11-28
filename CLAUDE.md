@@ -16,9 +16,9 @@ Design references live in `design/` (one PNG per page; `-mobile` files are the m
 - Use `next/font` for fonts, `next/image` for images, `next/link` for internal navigation.
 - Semantic HTML and meaningful `alt` text on every image (`alt=""` only for purely decorative images).
 - **Commit after each page** with a clear message.
-- **Booking:** every "Book" button uses `components/booking/BookButton` to open the site-wide booking popup (`BookingProvider` in the layout). Requests go to `/api/booking`, which forwards them to `BOOKING_WEBHOOK_URL` (see `.env.example`).
+- **Booking is by phone or WhatsApp only (no online form).** Every "Book" button uses `components/booking/BookButton` to open the site-wide booking popup (`BookingProvider` in the layout) with "Call us" and "WhatsApp us" options. `lib/booking.ts` builds the pre-filled WhatsApp message.
 - **Never show prices** anywhere on the site (pages, structured data, share images). Visitors book or call for pricing.
-- **Privacy Policy is switched off** (`app/_privacy`; its footer link, booking-form consent line and sitemap entry are commented out) until it is approved. Once live, update it (and its "Last updated" date) whenever what we collect or who we share it with changes.
+- **Privacy Policy is switched off** (`app/_privacy`; its footer link and sitemap entry are commented out) until it is approved. Once live, update it (and its "Last updated" date) whenever what we collect or who we share it with changes.
 - **Service pages are switched off** (`app/services/_service-page`): service cards on Home and Services don't link anywhere, and the sitemap entries are commented out. Their content stays in `serviceDetails` in `lib/data.ts`.
 - **Service order** (as set by the salon): Regular bath, Medicated bath, Basic grooming, Shaping of extra hair, Full grooming, Deshedding, Customised services, Relaxing oil massage.
 - **Blogs are switched off** (`app/_blogs`, link commented out in `lib/data.ts`) until the posts are finalised.

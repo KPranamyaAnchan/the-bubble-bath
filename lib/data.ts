@@ -6,7 +6,7 @@ export const site = {
   name: "The Bubble Bath",
   short: "TBB",
   tagline: "Fresh coats, happy tails.",
-  phone: "+91 99725 00708",
+  phone: "099725 00708",
   phoneHref: "tel:+919972500708",
   whatsapp: "https://wa.me/919972500708",
   instagram: "https://www.instagram.com/thebubblebath22/",

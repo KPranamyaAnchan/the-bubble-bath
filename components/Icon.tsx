@@ -1,7 +1,7 @@
 import type { IconName } from "@/lib/data";
 
 type Props = {
-  name: IconName | "paw-outline" | "menu" | "close" | "arrow" | "instagram" | "facebook" | "whatsapp" | "link" | "image" | "phone" | "pin" | "clock" | "plus";
+  name: IconName | "paw-outline" | "menu" | "close" | "arrow" | "instagram" | "facebook" | "whatsapp" | "link" | "image" | "phone" | "pin" | "clock" | "plus" | "parking" | "card";
   className?: string;
 };
 
@@ -182,6 +182,20 @@ export default function Icon({ name, className = "size-5" }: Props) {
         <svg {...common}>
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 2" />
+        </svg>
+      );
+    case "parking":
+      return (
+        <svg {...common}>
+          <rect x="4" y="4" width="16" height="16" rx="4" />
+          <path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" />
+        </svg>
+      );
+    case "card":
+      return (
+        <svg {...common}>
+          <rect x="3" y="6" width="18" height="12" rx="2.5" />
+          <path d="M3 10h18M7 14.5h4" />
         </svg>
       );
   }

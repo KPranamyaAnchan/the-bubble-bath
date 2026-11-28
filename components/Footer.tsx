@@ -78,7 +78,7 @@ export default function Footer() {
           <p>
             © 2026 {site.name} (TBB)
             {/* Privacy Policy is switched off until it's approved. To bring it back, rename app/_privacy
-                to app/privacy and uncomment this link (plus the ones in BookingForm.tsx and sitemap.ts).
+                to app/privacy and uncomment this link (plus the one in sitemap.ts).
             {" · "}
             <Link href="/privacy" className="hover:text-sun">
               Privacy Policy
