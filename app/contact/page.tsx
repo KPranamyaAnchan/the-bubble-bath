@@ -99,13 +99,14 @@ export default function ContactPage() {
       </Section>
 
       {/* How booking works + map */}
-      <Section
-        className="overflow-hidden bg-butter"
-        innerClassName="grid gap-10 lg:grid-cols-2 lg:gap-14"
-      >
+      <Section className="overflow-hidden bg-butter">
+        <SectionHeading eyebrow="How booking works" title="Three easy steps" />
+
+        {/* Below the heading: steps + info on the left; on desktop the map starts level with
+            "Reach out" and ends level with the bottom of the info card. */}
+        <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
-          <SectionHeading eyebrow="How booking works" title="Three easy steps" />
-          <ol className="stagger mt-6 space-y-5">
+          <ol className="stagger space-y-5">
             {steps.map((s, i) => (
               <li key={s.title} className="reveal flex gap-4">
                 <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-pink bg-white font-display text-sm font-semibold">
@@ -138,8 +139,7 @@ export default function ContactPage() {
           </ul>
         </div>
 
-        {/* On desktop the map stretches to match the left column exactly (top of the heading to the
-            bottom of the info card); "Get directions" sits on the map so it doesn't add height. */}
+        {/* "Get directions" sits on the map so it doesn't add height. */}
         <div className="reveal relative h-80 lg:h-auto">
           <Blob shape="bean" className="-bottom-4 -right-4 left-10 top-10 bg-pink-soft" />
           <div className="relative h-full overflow-hidden rounded-panel border-2 border-pink-soft bg-placeholder">
@@ -154,6 +154,7 @@ export default function ContactPage() {
               <Icon name="pin" className="size-3.5" /> Get directions
             </Button>
           </div>
+        </div>
         </div>
       </Section>
     </>
