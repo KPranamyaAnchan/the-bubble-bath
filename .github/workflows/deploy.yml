@@ -37,6 +37,22 @@ jobs:
       - name: Remove empty folders
         run: find out -type d -empty -delete
 
+      # TEMPORARY: shows which folders the FTP login can see, to find the website's real folder.
+      # Prints names only (the password is a secret and is masked). Remove once server-dir is fixed.
+      - name: List FTP folders (temporary)
+        continue-on-error: true
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for dir in "" "public_html/" "domains/" "domains/thebubblebath.in/" "domains/thebubblebath.in/public_html/"; do
+            echo "===== /$dir ====="
+            curl -sS --ssl-reqd --insecure --list-only --max-time 30 \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$dir" | sort | head -40 \
+              || echo "(cannot open)"
+          done
+
       - name: Upload to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
