@@ -1,19 +1,23 @@
-# Builds the static site and uploads it to Hostinger over FTP on every push to main.
-# Needs repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-# (GitHub repo -> Settings -> Secrets and variables -> Actions).
-name: Deploy to Hostinger
+# Builds the static site on every push to main and publishes the finished files (the `out`
+# folder) to the `deploy` branch. Hostinger's Git deployment (hPanel -> Advanced -> Git) pulls
+# the `deploy` branch into public_html, triggered by Hostinger's webhook added in GitHub.
+name: Build and publish to deploy branch
 
 on:
   push:
     branches: [main]
+  workflow_dispatch: # allows a manual run from the Actions tab
 
-# Never run two deploys at once; a newer push replaces a waiting one.
+permissions:
+  contents: write # needed to push the deploy branch
+
+# Never run two publishes at once.
 concurrency:
-  group: deploy-hostinger
+  group: publish-deploy-branch
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
@@ -31,35 +35,18 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      # Next.js leaves an empty out/_next/<build-id>/ folder; Hostinger's FTP server refuses to
-      # create it (550 "No such file or directory"), which aborts the upload. Empty folders
-      # serve nothing, so remove them before uploading.
+      # Next.js leaves an empty out/_next/<build-id>/ folder; it serves nothing.
       - name: Remove empty folders
         run: find out -type d -empty -delete
 
-      # TEMPORARY: shows which folders the FTP login can see, to find the website's real folder.
-      # Prints names only (the password is a secret and is masked). Remove once server-dir is fixed.
-      - name: List FTP folders (temporary)
-        continue-on-error: true
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          for dir in "" "public_html/" "domains/" "domains/thebubblebath.in/" "domains/thebubblebath.in/public_html/"; do
-            echo "===== /$dir ====="
-            curl -sS --ssl-reqd --insecure --list-only --max-time 30 \
-              --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$dir" | sort | head -40 \
-              || echo "(cannot open)"
-          done
-
-      - name: Upload to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      # Commits the built site to the `deploy` branch (keeping its history, so Hostinger's
+      # `git pull` always works). Includes .htaccess.
+      - name: Publish to deploy branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./out/
-          # The Hostinger FTP account already opens inside public_html, so upload to its starting folder.
-          server-dir: ./
-          protocol: ftps
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./out
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: "Publish site from"
