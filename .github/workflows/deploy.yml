@@ -1,23 +1,25 @@
-# Builds the static site on every push to main and publishes the finished files (the `out`
-# folder) to the `deploy` branch. Hostinger's Git deployment (hPanel -> Advanced -> Git) pulls
-# the `deploy` branch into public_html, triggered by Hostinger's webhook added in GitHub.
-name: Build and publish to deploy branch
+# Builds the static site on every push to main and copies it to Hostinger over SSH (rsync)
+# into the website's folder. Needs repository secrets (Settings -> Secrets and variables -> Actions):
+#   SSH_HOST, SSH_PORT, SSH_USER  - from hPanel -> Advanced -> SSH Access
+#   SSH_PRIVATE_KEY               - private half of the deploy key (public half added in hPanel)
+name: Deploy to Hostinger
 
 on:
   push:
     branches: [main]
   workflow_dispatch: # allows a manual run from the Actions tab
 
-permissions:
-  contents: write # needed to push the deploy branch
-
-# Never run two publishes at once.
+# Never run two deploys at once.
 concurrency:
-  group: publish-deploy-branch
+  group: deploy-hostinger
   cancel-in-progress: false
 
+env:
+  # The website's folder, relative to the SSH user's home directory.
+  SITE_DIR: domains/thebubblebath.in/public_html
+
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
@@ -39,14 +41,35 @@ jobs:
       - name: Remove empty folders
         run: find out -type d -empty -delete
 
-      # Commits the built site to the `deploy` branch (keeping its history, so Hostinger's
-      # `git pull` always works). Includes .htaccess.
-      - name: Publish to deploy branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: deploy
-          publish_dir: ./out
-          user_name: github-actions[bot]
-          user_email: 41898282+github-actions[bot]@users.noreply.github.com
-          commit_message: "Publish site from"
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      # Stop before copying anything if the website folder isn't where we expect.
+      - name: Check website folder
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "test -d '$SITE_DIR' && echo 'Found $SITE_DIR' || { echo 'Missing $SITE_DIR'; ls -la; exit 1; }"
+
+      # Copies the build; --delete removes files that are no longer part of the site.
+      # .well-known (used by SSL certificates) is never touched.
+      - name: Upload to Hostinger
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          rsync -rlz --delete --exclude='.well-known/' --itemize-changes \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            out/ "$SSH_USER@$SSH_HOST:$SITE_DIR/"
