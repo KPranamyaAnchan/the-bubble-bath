@@ -31,6 +31,12 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      # Next.js leaves an empty out/_next/<build-id>/ folder; Hostinger's FTP server refuses to
+      # create it (550 "No such file or directory"), which aborts the upload. Empty folders
+      # serve nothing, so remove them before uploading.
+      - name: Remove empty folders
+        run: find out -type d -empty -delete
+
       - name: Upload to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
