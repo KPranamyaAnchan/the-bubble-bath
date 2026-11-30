@@ -48,13 +48,19 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          # Strip Windows line endings (\r) that sneak in when the key is copied from Notepad.
-          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          # The secret may hold the key as normal text (BEGIN...END lines) or as one base64 line
+          # (deploy-keys/tbb_deploy.base64.txt), which is easier to paste. Windows line endings
+          # (\r) and stray spaces are removed either way.
+          if printf '%s' "$SSH_PRIVATE_KEY" | grep -q "BEGIN OPENSSH PRIVATE KEY"; then
+            printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//' > ~/.ssh/deploy_key
+          else
+            printf '%s' "$SSH_PRIVATE_KEY" | tr -d '\r\n\t ' | base64 -d > ~/.ssh/deploy_key
+          fi
           chmod 600 ~/.ssh/deploy_key
           # Fail early with a clear message if the key is malformed. The fingerprint is safe to
           # print; it should be SHA256:vgvcYT3kVFXfHEmF4r63gMkta+JWrKZTUEoWih2eyOA.
           if ! ssh-keygen -y -f ~/.ssh/deploy_key > /tmp/deploy_key.pub; then
-            echo "SSH_PRIVATE_KEY is not a valid private key. Re-paste the whole tbb_deploy file (BEGIN to END lines)."
+            echo "SSH_PRIVATE_KEY is not a valid private key. Paste the single line from deploy-keys/tbb_deploy.base64.txt."
             exit 1
           fi
           echo "Key fingerprint: $(ssh-keygen -lf /tmp/deploy_key.pub)"
