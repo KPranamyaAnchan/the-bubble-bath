@@ -83,6 +83,11 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-sun">
               Privacy Policy
             </Link> */}
+            {" · "}
+            Designed by{" "}
+            <a href="https://www.brandquake.co.in/" target="_blank" rel="noopener noreferrer" className="hover:text-sun">
+              Brandquake
+            </a>
           </p>
           <p>Dog grooming salon · Whitefield, Bengaluru</p>
         </div>
