@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 
-type Testimonial = { name: string; meta: string; quote: string };
+type Testimonial = { name: string; meta: string; quote: string; rating?: number };
 
 const AUTOPLAY_MS = 5000;
 
@@ -85,6 +85,13 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
                   <span>
                     <span className="block font-semibold">{item.name}</span>
                     <span className="block text-sm text-berry">{item.meta}</span>
+                    {item.rating && (
+                      <span className="mt-1 flex gap-0.5 text-pink" role="img" aria-label={`${item.rating} out of 5 stars`}>
+                        {Array.from({ length: 5 }, (_, s) => (
+                          <Icon key={s} name="star" className={`size-4 ${s < item.rating! ? "" : "opacity-25"}`} />
+                        ))}
+                      </span>
+                    )}
                   </span>
                 </figcaption>
                 <blockquote className="mt-5 font-display text-lg font-medium leading-snug md:text-xl lg:text-2xl">

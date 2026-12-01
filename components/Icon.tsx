@@ -1,7 +1,7 @@
 import type { IconName } from "@/lib/data";
 
 type Props = {
-  name: IconName | "paw-outline" | "menu" | "close" | "arrow" | "instagram" | "facebook" | "whatsapp" | "link" | "image" | "phone" | "pin" | "clock" | "plus" | "parking" | "card";
+  name: IconName | "paw-outline" | "star" | "menu" | "close" | "arrow" | "instagram" | "facebook" | "whatsapp" | "link" | "image" | "phone" | "pin" | "clock" | "plus" | "parking" | "card";
   className?: string;
 };
 
@@ -27,6 +27,12 @@ export default function Icon({ name, className = "size-5" }: Props) {
           <ellipse cx="14.5" cy="6" rx="2" ry="2.5" />
           <ellipse cx="18.5" cy="10" rx="2" ry="2.5" />
           <path d="M12.2 11c-2.6 0-5.2 3.4-5.2 5.8 0 1.7 1.3 2.7 2.9 2.7 1 0 1.6-.5 2.3-.5s1.3.5 2.3.5c1.6 0 2.9-1 2.9-2.7 0-2.4-2.6-5.8-5.2-5.8Z" />
+        </svg>
+      );
+    case "star":
+      return (
+        <svg {...common} fill="currentColor" stroke="none">
+          <path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" />
         </svg>
       );
     case "paw-outline":

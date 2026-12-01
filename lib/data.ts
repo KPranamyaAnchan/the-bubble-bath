@@ -225,44 +225,135 @@ export const testimonials = [
   {
     name: "Nandu Narayanan",
     meta: "Parent of Soopi",
+    rating: 5,
     quote:
       "They did a full groom on my Shih Tzu perfectly. You can feel the touch of an experienced groomer, and the whole team is genuine and professional. Finally found the perfect grooming shop for my pet.",
   },
   {
     name: "Sayooj Panoor",
     meta: "Parent of Coco",
+    rating: 5,
     quote:
       "We’ve been coming here for two years. One of the best grooming centres in Whitefield, with very experienced staff and top-notch service. Highly recommended for all pet parents.",
   },
   {
     name: "Geetha J",
     meta: "Parent of Broly (Husky)",
+    rating: 5,
     quote:
       "Broly isn’t a fan of baths, but the team stayed patient through every tantrum and did a wonderful job. Big thank you to Raj, Sanchari and the team. We’ll be back!",
   },
   {
     name: "Lochan Kumar",
     meta: "Yorkie parent",
+    rating: 5,
     quote:
       "Took my Yorkie here for the first time. The staff was very polite and friendly to both my pet and us. The hairstyle I asked for was done up to my expectations. Overall, I’m satisfied with their service.",
   },
   {
     name: "Preksha Eliyab",
     meta: "Parent of Prince (Husky)",
+    rating: 5,
     quote:
       "I took my husky Prince to The Bubble Bath and couldn’t be happier. Sanchari was so friendly, the place is spotless, and the groomers went above and beyond to keep Prince relaxed. His coat came out looking like true royalty. Highly recommend for a top-notch pampering session!",
   },
   {
     name: "Aruna Devi",
     meta: "Parent of a senior Shih Tzu",
+    rating: 5,
     quote:
       "We just adopted a senior Shih Tzu who was severely matted. The team treated him with such kindness and took their time to make sure he was comfortable. He looks like a brand-new dog! They even gave me great tips on brushes to keep his coat healthy at home. Thank you, Bubble Bath team!",
   },
   {
     name: "Babi Kumar",
     meta: "Golden Retriever parent",
+    rating: 5,
     quote:
       "I took my Golden Retriever for grooming and spa and they did an absolutely amazing job. They were gentle and professional, and my dog came back looking and smelling amazing. Highly recommend The Bubble Bath to all pet parents. Thank you, guys!",
+  },
+  {
+    name: "Priyu Pri",
+    meta: "Parent of Ginger",
+    rating: 5,
+    quote:
+      "My pet’s name is Ginger and this was our first time using their service. It was really good, and they did a neat and clean job. We’ll be visiting again. Thanks for your service!",
+  },
+  {
+    name: "Hiren Sharma",
+    meta: "Golden Retriever parent",
+    rating: 5,
+    quote:
+      "An excellent place to get your fur baby groomed! The staff are exceptionally well trained, not only in handling pets gently but also in spotting any skin or ear issues. My golden retriever always comes out gleaming, smelling amazing, with the softest, silkiest coat.",
+  },
+  {
+    name: "Maitreyi Das",
+    meta: "Parent of Hugo & Lola (Huskies)",
+    rating: 5,
+    quote:
+      "Been coming here for two years and the service gets better each time. Absolute professionals! Each time Hugo and Lola walk out with their ribbons, bows and bandanas, my heart skips a little. My stinky boy Hugo comes back soft, cuddly and smelling of clean, crisp air.",
+  },
+  {
+    name: "Priya Joseph",
+    meta: "Parent of Coco (Cocker Spaniel)",
+    rating: 5,
+    quote:
+      "The best grooming session my cocker spaniel has ever had. The staff were incredibly kind, even with a last-minute booking. Coco looked absolutely stunning, and the spa treatment left his coat shiny and irresistibly soft for days.",
+  },
+  {
+    name: "Candice Sausman",
+    meta: "Parent of Muffin",
+    rating: 5,
+    quote:
+      "Very satisfied with the grooming session. The groomers are well qualified and polite, and Raj handled Muffin with real care. They understood exactly what we needed and dressed him up in a cute, colourful scarf afterwards. We’ll definitely be back.",
+  },
+  {
+    name: "Jaya Ojha",
+    meta: "Parent of Simba",
+    rating: 5,
+    quote:
+      "Took Simba for the first time. He had several knots because he hates combing, and I was worried how he’d look. The end result was good, and most importantly, they treated him well. He was very happy when I picked him up, not scared at all.",
+  },
+  {
+    name: "Biswa Prakash",
+    meta: "Parent of Milo",
+    rating: 5,
+    quote:
+      "The staff were professional and friendly, and they took great care of Milo. He came back looking and smelling fantastic. You really made him feel comfortable, and I could tell he was in good hands. I’ll definitely be returning!",
+  },
+  {
+    name: "Harish Nathan",
+    meta: "Parent of Maya (Husky)",
+    rating: 5,
+    quote:
+      "The most amazing pet grooming place I’ve seen in Whitefield. Hassle-free appointments, customisable grooming and patient, skilled staff. Maya looks like a million dollars! A big shout-out to the team.",
+  },
+  {
+    name: "Rajanee Shetty",
+    meta: "Shih Tzu parent",
+    rating: 5,
+    quote:
+      "I booked a grooming session for my Shih Tzu and I’m extremely happy with the experience. The owner and staff were incredibly professional, patient and gentle with my baby throughout. Will definitely be booking again!",
+  },
+  {
+    name: "Suman Raw",
+    meta: "Husky parent",
+    rating: 5,
+    quote:
+      "Amazing grooming service! My husky was so well taken care of, and he still looked fresh and clean a week later. That usually doesn’t happen when we get him groomed. Thank you for an excellent service.",
+  },
+  {
+    name: "Arun Venkatesh",
+    meta: "Poodle parent",
+    rating: 5,
+    quote:
+      "One of the best grooming services in Whitefield. I took my poodle for grooming and they did a fantastic job. They’re very patient and considerate with pets. Fully satisfied with their service.",
+  },
+  {
+    name: "Keziya Kuvvarapu",
+    meta: "Pet parent",
+    rating: 5,
+    quote:
+      "The staff were not only professional but genuinely caring towards my baby. The grooming was done with great attention to detail, and the place is clean and hygienic. I highly recommend them for their excellent service and friendly atmosphere.",
   },
   // Add more real reviews here — a paw button appears for each one.
 ];
