@@ -13,7 +13,7 @@ export default function BeforeAfterCard({ before, after, caption, category }: Pr
   ];
 
   return (
-    <figure className="rounded-card bg-white p-2.5 shadow-card">
+    <figure className="group rounded-card bg-white p-2.5 shadow-card">
       <div className="relative grid grid-cols-2 gap-2">
         {panes.map(({ photo, label, pill }) => (
           <div key={label} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-butter">
@@ -22,7 +22,7 @@ export default function BeforeAfterCard({ before, after, caption, category }: Pr
               alt={photo.alt}
               fill
               sizes="(min-width: 1024px) 13vw, (min-width: 768px) 17vw, (min-width: 640px) 25vw, 50vw"
-              className="object-cover object-[50%_55%]"
+              className="object-cover object-[50%_55%] transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
             />
             <span className={`absolute bottom-3 rounded-full px-3 py-1 text-xs font-semibold ${pill}`}>{label}</span>
           </div>

@@ -43,15 +43,18 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                 category={item.category}
               />
             ) : (
-            <figure className="rounded-card bg-white p-2.5 shadow-card">
-              <Image
-                src={item.image}
-                alt={item.alt ?? item.title}
-                width={item.width}
-                height={item.height}
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="h-auto w-full rounded-2xl"
-              />
+            <figure className="group rounded-card bg-white p-2.5 shadow-card">
+              {/* The photo zooms in slightly on hover; the frame clips it */}
+              <div className="overflow-hidden rounded-2xl">
+                <Image
+                  src={item.image}
+                  alt={item.alt ?? item.title}
+                  width={item.width}
+                  height={item.height}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="h-auto w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                />
+              </div>
               <figcaption className="flex items-center justify-between gap-3 px-1.5 pb-1 pt-3 text-sm font-semibold">
                 {item.title}
                 <span className="shrink-0 rounded-full bg-blush px-2.5 py-1 text-xs text-berry">{item.category}</span>
