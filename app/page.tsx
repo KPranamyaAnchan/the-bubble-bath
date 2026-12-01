@@ -39,9 +39,41 @@ const hygiene = [
 
 const tilts = [-3, 2, -1.5, 3];
 
+// Homepage structured data: the website and the store, in one JSON-LD block.
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "The Bubble Bath",
+      url: "https://thebubblebath.in/",
+    },
+    {
+      "@type": "PetStore",
+      name: "The Bubble Bath",
+      url: "https://thebubblebath.in/",
+      telephone: "+91-9972500708",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal",
+        addressLocality: "Whitefield, Bengaluru",
+        addressRegion: "Karnataka",
+        postalCode: "560066",
+        addressCountry: "IN",
+      },
+      sameAs: ["https://www.instagram.com/thebubblebath22/", "https://www.facebook.com/atthebubblebath"],
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }}
+      />
+
       {/* Hero */}
       <Section
         hero
