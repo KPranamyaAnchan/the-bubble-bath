@@ -252,6 +252,12 @@ export const testimonials = [
     quote:
       "I took my husky Prince to The Bubble Bath and couldn’t be happier. Sanchari was so friendly, the place is spotless, and the groomers went above and beyond to keep Prince relaxed. His coat came out looking like true royalty. Highly recommend for a top-notch pampering session!",
   },
+  {
+    name: "Aruna Devi",
+    meta: "Parent of a senior Shih Tzu",
+    quote:
+      "We just adopted a senior Shih Tzu who was severely matted. The team treated him with such kindness and took their time to make sure he was comfortable. He looks like a brand-new dog! They even gave me great tips on brushes to keep his coat healthy at home. Thank you, Bubble Bath team!",
+  },
   // Add more real reviews here — a paw button appears for each one.
 ];
 
