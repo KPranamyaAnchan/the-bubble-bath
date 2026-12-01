@@ -291,6 +291,18 @@ export const galleryItems: {
     height: 1599,
     alt: "The same Shih Tzu after grooming, with a neat, fluffy trim and a purple flower collar",
   },
+  {
+    title: "Long locks to puppy cut",
+    category: "Before/After",
+    before: {
+      image: "/images/long-locks-before.webp",
+      alt: "Shih Tzu before grooming, with a long, flowing brown and white coat",
+    },
+    image: "/images/long-locks-after.webp",
+    width: 1167,
+    height: 1347,
+    alt: "The same Shih Tzu after grooming, with a short, rounded puppy cut and a pink ribbon",
+  },
   //   { title: "Spaniel ears, styled with care", category: "Before/After", image: "/images/placeholders/gallery-1.svg", width: 800, height: 640 },
   //   { title: "Clean paws, happy steps", category: "Dogs", image: "/images/placeholders/gallery-4.svg", width: 800, height: 920 },
   {
