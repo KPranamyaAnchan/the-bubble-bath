@@ -21,7 +21,7 @@ export default function BeforeAfterCard({ before, after, caption, category }: Pr
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(min-width: 1024px) 16vw, (min-width: 640px) 25vw, 50vw"
+              sizes="(min-width: 1024px) 13vw, (min-width: 768px) 17vw, (min-width: 640px) 25vw, 50vw"
               className="object-cover object-[50%_55%]"
             />
             <span className={`absolute bottom-3 rounded-full px-3 py-1 text-xs font-semibold ${pill}`}>{label}</span>

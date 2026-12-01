@@ -32,7 +32,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
         ))}
       </div>
 
-      <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:mt-8 lg:columns-3">
+      <ul className="mt-6 columns-1 gap-4 sm:columns-2 md:columns-3 lg:mt-8 lg:columns-4">
         {visible.map((item) => (
           <li key={item.title} className="reveal mb-4 break-inside-avoid">
             {item.before ? (
@@ -49,7 +49,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                 alt={item.alt ?? item.title}
                 width={item.width}
                 height={item.height}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full rounded-2xl"
               />
               <figcaption className="flex items-center justify-between gap-3 px-1.5 pb-1 pt-3 text-sm font-semibold">
