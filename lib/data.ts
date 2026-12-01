@@ -246,6 +246,12 @@ export const testimonials = [
     quote:
       "Took my Yorkie here for the first time. The staff was very polite and friendly to both my pet and us. The hairstyle I asked for was done up to my expectations. Overall, I’m satisfied with their service.",
   },
+  {
+    name: "Preksha Eliyab",
+    meta: "Parent of Prince (Husky)",
+    quote:
+      "I took my husky Prince to The Bubble Bath and couldn’t be happier. Sanchari was so friendly, the place is spotless, and the groomers went above and beyond to keep Prince relaxed. His coat came out looking like true royalty. Highly recommend for a top-notch pampering session!",
+  },
   // Add more real reviews here — a paw button appears for each one.
 ];
 
