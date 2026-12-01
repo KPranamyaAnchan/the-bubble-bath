@@ -240,6 +240,12 @@ export const testimonials = [
     quote:
       "Broly isn’t a fan of baths, but the team stayed patient through every tantrum and did a wonderful job. Big thank you to Raj, Sanchari and the team. We’ll be back!",
   },
+  {
+    name: "Lochan Kumar",
+    meta: "Yorkie parent",
+    quote:
+      "Took my Yorkie here for the first time. The staff was very polite and friendly to both my pet and us. The hairstyle I asked for was done up to my expectations. Overall, I’m satisfied with their service.",
+  },
   // Add more real reviews here — a paw button appears for each one.
 ];
 
@@ -468,9 +474,9 @@ export const hallOfFame = [
     alt: "Olive the Golden Retriever, freshly groomed, wearing a colourful bandana",
   },
   {
-    name: "Zane",
-    image: "/images/zane-bow-tie.webp",
-    alt: "Zane the Golden Retriever, freshly groomed, wearing a red tartan bow tie",
+    name: "Yorkie",
+    image: "/images/yorkie-green-ribbon.webp",
+    alt: "A Yorkshire Terrier with a fresh trim, wearing a lime-green ribbon",
   },
   {
     name: "Neo",
