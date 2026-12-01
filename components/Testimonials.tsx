@@ -97,15 +97,16 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
       </div>
 
       {count > 1 && (
-        // Only three paws show: the previous review, the one on show (centre, filled) and the next.
-        // Every paw sits at its distance from the review on show, so when the review changes they
-        // all slide along like a revolving wheel; paws further away fade out at the edges.
-        <div className="relative mx-auto mt-6 h-10 w-36">
+        // Five paws show: the one on show (centre, filled), its neighbours, and two faint outer paws
+        // that hint there are more. Every paw sits at its distance from the review on show, so when
+        // the review changes they all slide along like a revolving wheel, fading in and out at the edges.
+        <div className="relative mx-auto mt-6 h-10 w-60">
           {items.map((item, i) => {
             let offset = (i - index + count) % count;
             if (offset > count / 2) offset -= count;
             const active = offset === 0;
-            const shown = Math.abs(offset) <= 1;
+            const distance = Math.abs(offset);
+            const shown = distance <= 2;
             return (
               <button
                 key={item.name}
@@ -117,7 +118,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
                 tabIndex={shown ? 0 : -1}
                 style={{ transform: `translate(calc(-50% + ${offset * 48}px), -50%)` }}
                 className={`absolute left-1/2 top-1/2 rounded-full p-1 transition-[transform,opacity,color] duration-700 ease-in-out ${
-                  shown ? "opacity-100" : "pointer-events-none opacity-0"
+                  distance <= 1 ? "opacity-100" : shown ? "opacity-35" : "pointer-events-none opacity-0"
                 } ${active ? "text-pink" : "text-berry/60 hover:text-berry"}`}
               >
                 {/* Bigger filled paw = review on show, thin outline paws = the others */}
