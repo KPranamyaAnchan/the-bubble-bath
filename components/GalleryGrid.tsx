@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import BeforeAfterCard from "./BeforeAfterCard";
 import type { GalleryCategory, galleryItems } from "@/lib/data";
 
 type Item = (typeof galleryItems)[number];
@@ -34,6 +35,13 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
       <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:mt-8 lg:columns-3">
         {visible.map((item) => (
           <li key={item.title} className="reveal mb-4 break-inside-avoid">
+            {item.before ? (
+              <BeforeAfterCard
+                before={{ src: item.before.image, alt: item.before.alt }}
+                after={{ src: item.image, alt: item.alt ?? item.title }}
+                caption={item.title}
+              />
+            ) : (
             <figure className="rounded-card bg-white p-2.5 shadow-card">
               <Image
                 src={item.image}
@@ -48,6 +56,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                 <span className="shrink-0 rounded-full bg-blush px-2.5 py-1 text-xs text-berry">{item.category}</span>
               </figcaption>
             </figure>
+            )}
           </li>
         ))}
       </ul>
