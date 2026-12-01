@@ -97,9 +97,15 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
       </div>
 
       {count > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-4">
+        // Only three paws show: the previous review, the one on show (centre, filled) and the next.
+        // Every paw sits at its distance from the review on show, so when the review changes they
+        // all slide along like a revolving wheel; paws further away fade out at the edges.
+        <div className="relative mx-auto mt-6 h-10 w-36">
           {items.map((item, i) => {
-            const active = i === index;
+            let offset = (i - index + count) % count;
+            if (offset > count / 2) offset -= count;
+            const active = offset === 0;
+            const shown = Math.abs(offset) <= 1;
             return (
               <button
                 key={item.name}
@@ -107,10 +113,15 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
                 onClick={() => setPos(i)}
                 aria-label={`Show review ${i + 1} of ${count}, by ${item.name}`}
                 aria-pressed={active}
-                className={`rounded-full p-1 transition hover:scale-110 ${active ? "text-pink" : "text-berry/60 hover:text-berry"}`}
+                aria-hidden={!shown}
+                tabIndex={shown ? 0 : -1}
+                style={{ transform: `translate(calc(-50% + ${offset * 48}px), -50%)` }}
+                className={`absolute left-1/2 top-1/2 rounded-full p-1 transition-[transform,opacity,color] duration-700 ease-in-out ${
+                  shown ? "opacity-100" : "pointer-events-none opacity-0"
+                } ${active ? "text-pink" : "text-berry/60 hover:text-berry"}`}
               >
                 {/* Bigger filled paw = review on show, thin outline paws = the others */}
-                <Icon name={active ? "paw" : "paw-outline"} className={`transition-all ${active ? "size-8" : "size-6"}`} />
+                <Icon name={active ? "paw" : "paw-outline"} className={`transition-all duration-700 ${active ? "size-8" : "size-6"}`} />
               </button>
             );
           })}
