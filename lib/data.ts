@@ -258,6 +258,12 @@ export const testimonials = [
     quote:
       "We just adopted a senior Shih Tzu who was severely matted. The team treated him with such kindness and took their time to make sure he was comfortable. He looks like a brand-new dog! They even gave me great tips on brushes to keep his coat healthy at home. Thank you, Bubble Bath team!",
   },
+  {
+    name: "Babi Kumar",
+    meta: "Golden Retriever parent",
+    quote:
+      "I took my Golden Retriever for grooming and spa and they did an absolutely amazing job. They were gentle and professional, and my dog came back looking and smelling amazing. Highly recommend The Bubble Bath to all pet parents. Thank you, guys!",
+  },
   // Add more real reviews here — a paw button appears for each one.
 ];
 
