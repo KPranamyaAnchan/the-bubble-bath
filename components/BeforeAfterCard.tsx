@@ -2,18 +2,18 @@ import Image from "next/image";
 import Icon from "./Icon";
 
 type Photo = { src: string; alt: string };
-type Props = { before: Photo; after: Photo; caption: string };
+type Props = { before: Photo; after: Photo; caption: string; category: string };
 
 // Gallery card showing a groom side by side: "Before" on the left, "After" on the right,
 // with an arrow between them and a caption underneath.
-export default function BeforeAfterCard({ before, after, caption }: Props) {
+export default function BeforeAfterCard({ before, after, caption, category }: Props) {
   const panes = [
     { photo: before, label: "Before", pill: "left-3 bg-ink text-white" },
     { photo: after, label: "After", pill: "right-3 bg-sun text-ink" },
   ];
 
   return (
-    <figure className="rounded-panel bg-white p-3 shadow-card">
+    <figure className="rounded-card bg-white p-2.5 shadow-card">
       <div className="relative grid grid-cols-2 gap-2">
         {panes.map(({ photo, label, pill }) => (
           <div key={label} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-butter">
@@ -35,7 +35,11 @@ export default function BeforeAfterCard({ before, after, caption }: Props) {
           <Icon name="arrow" className="size-5" />
         </span>
       </div>
-      <figcaption className="px-2 pb-2 pt-4 text-center font-display text-lg font-semibold">{caption}</figcaption>
+      {/* Same caption style as the other gallery cards: title + category pill */}
+      <figcaption className="flex items-center justify-between gap-3 px-1.5 pb-1 pt-3 text-sm font-semibold">
+        {caption}
+        <span className="shrink-0 rounded-full bg-blush px-2.5 py-1 text-xs text-berry">{category}</span>
+      </figcaption>
     </figure>
   );
 }

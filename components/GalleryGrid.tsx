@@ -40,6 +40,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                 before={{ src: item.before.image, alt: item.before.alt }}
                 after={{ src: item.image, alt: item.alt ?? item.title }}
                 caption={item.title}
+                category={item.category}
               />
             ) : (
             <figure className="rounded-card bg-white p-2.5 shadow-card">
