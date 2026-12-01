@@ -7,18 +7,47 @@ type Testimonial = { name: string; meta: string; quote: string };
 
 const AUTOPLAY_MS = 5000;
 
-// Review carousel: slides to the next review every 5 seconds and loops. Paw buttons jump to a
-// review (filled paw = the review on show). It only pauses while a keyboard user is on the paws.
+// Review carousel: slides to the next review every 5 seconds and loops, always moving forward.
+// Paw buttons jump to a review (filled paw = the review on show). It only pauses while a
+// keyboard user is on the paws.
 export default function Testimonials({ items }: { items: Testimonial[] }) {
-  const [index, setIndex] = useState(0);
+  const count = items.length;
+  // `pos` is the slide the track shows. Slide `count` is a copy of the first review placed at the
+  // end: the track slides forward onto it, then jumps (without animating) back to the real first
+  // review, so the loop never rewinds through every review.
+  const [pos, setPos] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [keyboardPaused, setKeyboardPaused] = useState(false);
+  const index = pos % count; // the review on show
 
   // Restarts after every slide change, so a click on a paw gives that review a full 5 seconds.
   useEffect(() => {
-    if (items.length < 2 || keyboardPaused) return;
-    const timer = window.setTimeout(() => setIndex((i) => (i + 1) % items.length), AUTOPLAY_MS);
+    if (count < 2 || keyboardPaused || pos === count) return;
+    const timer = window.setTimeout(() => setPos((p) => p + 1), AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
-  }, [index, keyboardPaused, items.length]);
+  }, [pos, keyboardPaused, count]);
+
+  // Backup for the jump back to the start, in case the browser skips the transitionend event
+  // (e.g. in a background tab). The slide itself takes 0.7s.
+  useEffect(() => {
+    if (pos !== count) return;
+    const timer = window.setTimeout(jumpToStart, 800);
+    return () => window.clearTimeout(timer);
+  }, [pos, count]);
+
+  // After the instant jump back to the start, switch the sliding animation back on.
+  useEffect(() => {
+    if (animate) return;
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+    return () => cancelAnimationFrame(frame);
+  }, [animate]);
+
+  const jumpToStart = () => {
+    setAnimate(false);
+    setPos(0);
+  };
+
+  const slides = count > 1 ? [...items, items[0]] : items;
 
   return (
     <section
@@ -33,35 +62,41 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
       {/* Sliding track: every review sits side by side; the track moves one card width per step */}
       <div className="overflow-hidden">
         <div
-          className="review-track flex"
-          style={{ transform: `translateX(-${index * 100}%)` }}
+          className={`review-track flex ${animate ? "" : "no-anim"}`}
+          style={{ transform: `translateX(-${pos * 100}%)` }}
+          onTransitionEnd={(e) => {
+            if (e.target === e.currentTarget && pos === count) jumpToStart();
+          }}
         >
-          {items.map((item, i) => (
-            <figure
-              key={item.name}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${items.length}`}
-              aria-hidden={i !== index}
-              className="w-full shrink-0 px-6 md:px-12"
-            >
-              <figcaption className="flex items-center justify-center gap-4 text-left">
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-pink font-display text-xl font-semibold">
-                  {item.name.charAt(0)}
-                </span>
-                <span>
-                  <span className="block font-semibold">{item.name}</span>
-                  <span className="block text-sm text-berry">{item.meta}</span>
-                </span>
-              </figcaption>
-              <blockquote className="mt-5 font-display text-lg font-medium leading-snug md:text-xl lg:text-2xl">
-                “{item.quote}”
-              </blockquote>
-            </figure>
-          ))}
+          {slides.map((item, i) => {
+            const isCopy = i === count;
+            return (
+              <figure
+                key={isCopy ? "loop-copy" : item.name}
+                aria-roledescription={isCopy ? undefined : "slide"}
+                aria-label={isCopy ? undefined : `${i + 1} of ${count}`}
+                aria-hidden={isCopy || i !== index}
+                className="w-full shrink-0 px-6 md:px-12"
+              >
+                <figcaption className="flex items-center justify-center gap-4 text-left">
+                  <span className="inline-flex size-12 items-center justify-center rounded-full bg-pink font-display text-xl font-semibold">
+                    {item.name.charAt(0)}
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{item.name}</span>
+                    <span className="block text-sm text-berry">{item.meta}</span>
+                  </span>
+                </figcaption>
+                <blockquote className="mt-5 font-display text-lg font-medium leading-snug md:text-xl lg:text-2xl">
+                  “{item.quote}”
+                </blockquote>
+              </figure>
+            );
+          })}
         </div>
       </div>
 
-      {items.length > 1 && (
+      {count > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
           {items.map((item, i) => {
             const active = i === index;
@@ -69,8 +104,8 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
               <button
                 key={item.name}
                 type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show review ${i + 1} of ${items.length}, by ${item.name}`}
+                onClick={() => setPos(i)}
+                aria-label={`Show review ${i + 1} of ${count}, by ${item.name}`}
                 aria-pressed={active}
                 className={`rounded-full p-1 transition hover:scale-110 ${active ? "text-pink" : "text-berry/60 hover:text-berry"}`}
               >

@@ -151,6 +151,10 @@ html:has(dialog.popup[open]) {
 .review-track {
   transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1) !important;
 }
+/* Used for the invisible jump from the copied first review back to the real one. */
+.review-track.no-anim {
+  transition: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

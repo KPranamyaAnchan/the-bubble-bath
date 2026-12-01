@@ -430,6 +430,14 @@ export const galleryItems: {
     alt: "Kobe the Lhasa Apso with a neat fringe, wearing a red and yellow flower collar",
   },
   {
+    title: "Yorkie, tied with a bow",
+    category: "Dogs",
+    image: "/images/yorkie-green-ribbon.webp",
+    width: 443,
+    height: 438,
+    alt: "A Yorkshire Terrier with a fresh trim, wearing a lime-green ribbon",
+  },
+  {
     title: "Smoke, rainbow-ready",
     category: "Dogs",
     image: "/images/smoke-rainbow-bandana.webp",
