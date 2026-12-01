@@ -426,7 +426,7 @@ export const galleryItems: {
     alt: "Lucky, a black and white Shih Tzu with a long, silky coat and a pink hair bow",
   },
   {
-    title: "Mini, small but mighty",
+    title: "Mini, ready for the runway",
     category: "Dogs",
     image: "/images/mini-pinscher.webp",
     width: 490,
