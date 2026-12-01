@@ -20,6 +20,11 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
   const [keyboardPaused, setKeyboardPaused] = useState(false);
   const index = pos % count; // the review on show
 
+  const jumpToStart = () => {
+    setAnimate(false);
+    setPos(0);
+  };
+
   // Restarts after every slide change, so a click on a paw gives that review a full 5 seconds.
   useEffect(() => {
     if (count < 2 || keyboardPaused || pos === count) return;
@@ -41,11 +46,6 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
     const frame = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
     return () => cancelAnimationFrame(frame);
   }, [animate]);
-
-  const jumpToStart = () => {
-    setAnimate(false);
-    setPos(0);
-  };
 
   const slides = count > 1 ? [...items, items[0]] : items;
 
