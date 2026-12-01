@@ -39,7 +39,8 @@ const hygiene = [
 
 const tilts = [-3, 2, -1.5, 3];
 
-// Homepage structured data: the website and the store, in one JSON-LD block.
+// Structured data for Google: the website and the store, in one JSON-LD block (homepage only).
+// No prices, by design.
 const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -51,7 +52,11 @@ const homeSchema = {
     {
       "@type": "PetStore",
       name: "The Bubble Bath",
+      description:
+        "Premium dog grooming and a pet store in Whitefield, Bengaluru. Gentle hands, hygienic tools and pet-safe products.",
       url: "https://thebubblebath.in/",
+      logo: "https://thebubblebath.in/images/logo.png",
+      image: "https://thebubblebath.in/opengraph-image.png",
       telephone: "+91-9972500708",
       address: {
         "@type": "PostalAddress",
@@ -61,6 +66,14 @@ const homeSchema = {
         postalCode: "560066",
         addressCountry: "IN",
       },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "09:00",
+          closes: "20:30",
+        },
+      ],
       sameAs: ["https://www.instagram.com/thebubblebath22/", "https://www.facebook.com/atthebubblebath"],
     },
   ],

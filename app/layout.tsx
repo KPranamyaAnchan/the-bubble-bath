@@ -37,34 +37,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Business details for Google (name, address, phone, hours, socials). No prices, by design.
-const businessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "PetStore"],
-  name: site.name,
-  description,
-  url: siteUrl,
-  logo: `${siteUrl}${site.logo}`,
-  image: `${siteUrl}/opengraph-image.png`,
-  telephone: site.phoneHref.replace("tel:", ""), // international format, e.g. +919972500708
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal, Whitefield",
-    addressLocality: "Bangalore",
-    addressRegion: "Karnataka",
-    postalCode: "560066",
-    addressCountry: "IN",
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "09:00",
-      closes: "20:30",
-    },
-  ],
-  sameAs: [site.instagram, site.facebook],
-};
+// Structured data (WebSite + PetStore JSON-LD) lives on the homepage, in app/page.tsx.
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -84,10 +57,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </BookingProvider>
         <ScrollReveal />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }}
-        />
       </body>
     </html>
   );
