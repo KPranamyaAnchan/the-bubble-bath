@@ -224,19 +224,19 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 export const testimonials = [
   {
     name: "Nandu Narayanan",
-    meta: "Parent of Soopi · Google review",
+    meta: "Parent of Soopi",
     quote:
       "They did a full groom on my Shih Tzu perfectly. You can feel the touch of an experienced groomer, and the whole team is genuine and professional. Finally found the perfect grooming shop for my pet.",
   },
   {
     name: "Sayooj Panoor",
-    meta: "Parent of Coco · Google review",
+    meta: "Parent of Coco",
     quote:
       "We’ve been coming here for two years. One of the best grooming centres in Whitefield, with very experienced staff and top-notch service. Highly recommended for all pet parents.",
   },
   {
     name: "Geetha J",
-    meta: "Parent of Broly (Husky) · Google review",
+    meta: "Parent of Broly (Husky)",
     quote:
       "Broly isn’t a fan of baths, but the team stayed patient through every tantrum and did a wonderful job. Big thank you to Raj, Sanchari and the team. We’ll be back!",
   },
