@@ -16,11 +16,18 @@ import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
 import Testimonials from "@/components/Testimonials";
 import Wave from "@/components/Wave";
+import JsonLd from "@/components/JsonLd";
 import { hallOfFame, services, testimonials } from "@/lib/data";
+import { businessSchema, websiteSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Dog Grooming Salon in Whitefield, Bengaluru | The Bubble Bath",
+  absoluteTitle: true,
+  description:
+    "Dog grooming salon and pet store in Whitefield, Bengaluru. Baths, haircuts, deshedding and medicated baths for every breed. Call or WhatsApp to book.",
+  path: "/",
+});
 
 const reasons = [
   { title: "Safe Products", text: "Gentle, pet-safe shampoos and products only." },
@@ -39,53 +46,12 @@ const hygiene = [
 
 const tilts = [-3, 2, -1.5, 3];
 
-// Structured data for Google: the website and the store, in one JSON-LD block (homepage only).
-// No prices, by design.
-const homeSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      name: "The Bubble Bath",
-      url: "https://thebubblebath.in/",
-    },
-    {
-      "@type": "PetStore",
-      name: "The Bubble Bath",
-      description:
-        "Premium dog grooming and a pet store in Whitefield, Bengaluru. Gentle hands, hygienic tools and pet-safe products.",
-      url: "https://thebubblebath.in/",
-      logo: "https://thebubblebath.in/images/logo.png",
-      image: "https://thebubblebath.in/opengraph-image.png",
-      telephone: "+91-9972500708",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal",
-        addressLocality: "Whitefield, Bengaluru",
-        addressRegion: "Karnataka",
-        postalCode: "560066",
-        addressCountry: "IN",
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          opens: "09:00",
-          closes: "20:30",
-        },
-      ],
-      sameAs: ["https://www.instagram.com/thebubblebath22/", "https://www.facebook.com/atthebubblebath"],
-    },
-  ],
-};
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }}
-      />
+      {/* Structured data for Google: the website and the salon (no prices, by design) */}
+      <JsonLd data={[websiteSchema(), businessSchema()]} />
 
       {/* Hero */}
       <Section
@@ -169,7 +135,7 @@ export default function Home() {
         <ul className="stagger mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s) => (
             <li key={s.slug} className="reveal">
-              <ServiceCard title={s.title} text={s.short} icon={s.icon} />
+              <ServiceCard title={s.title} text={s.short} icon={s.icon} href={`/services/${s.slug}`} />
             </li>
           ))}
         </ul>

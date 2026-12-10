@@ -13,11 +13,26 @@ export const site = {
   facebook: "https://www.facebook.com/atthebubblebath",
   address:
     "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal, Whitefield, Bangalore, Karnataka 560066",
+  // The same address split up for Google's business details (lib/schema.ts).
+  // This website address is the correct one; the Google Business Profile still shows an older
+  // address (see mapQuery) and should be corrected to match.
+  postalAddress: {
+    streetAddress: "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal, Whitefield",
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    postalCode: "560066",
+    addressCountry: "IN",
+  },
+  phoneIntl: "+91-9972500708",
   // Where the Google map and "Get directions" point (the salon's Google listing address).
   // The address shown on the site is `address` above.
   mapQuery:
     "The Bubble Bath, 002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle, Maithri Layout, Whitefield, Bengaluru, Karnataka 560066",
   hours: ["Tue–Sun: 9 AM – 8:30 PM", "Mon: Closed"],
+  // The same hours for Google's business details (keep in step with `hours` above).
+  openDays: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  opens: "09:00",
+  closes: "20:30",
   bookHref: "/contact",
   logo: "/images/logo.png",
 };
@@ -49,6 +64,7 @@ export type IconName =
 export type Service = {
   slug: string;
   title: string;
+  seoTitle: string; // browser tab and Google result title for the service page
   short: string; // homepage card text
   description: string; // services page text
   icon: IconName;
@@ -59,6 +75,7 @@ export const services: Service[] = [
   {
     slug: "regular-bath",
     title: "Regular bath",
+    seoTitle: "Dog Bath in Whitefield, Bengaluru",
     short: "Bath, conditioning, blow dry and a full coat brush-out.",
     description:
       "A gentle bath and conditioning with pet-safe products, then a blow dry and a full coat brush-out. Soft, clean and tangle-free.",
@@ -68,6 +85,7 @@ export const services: Service[] = [
   {
     slug: "medicated-bath",
     title: "Medicated bath",
+    seoTitle: "Medicated Bath for Dogs in Whitefield, Bengaluru",
     short: "A therapeutic bath for sensitive, itchy or irritated skin.",
     description:
       "A therapeutic bath with medicated shampoo for sensitive, itchy or irritated skin.",
@@ -77,6 +95,7 @@ export const services: Service[] = [
   {
     slug: "basic-grooming",
     title: "Basic grooming",
+    seoTitle: "Basic Dog Grooming in Whitefield, Bengaluru",
     short: "Bath and blow dry, plus nails, ears, teeth, paws and hygiene trims.",
     description:
       "Everything in a regular bath, plus nail clip and file, ear cleaning, teeth brushing, under-paw cleaning, sanitary and underbelly trim, paw shaping and under-eye trim.",
@@ -86,6 +105,7 @@ export const services: Service[] = [
   {
     slug: "shape-out",
     title: "Shaping of extra hair",
+    seoTitle: "Dog Hair Trim and Shaping in Whitefield, Bengaluru",
     short: "A tidy trim on chest, skirting, legs, tail and ears. Body coat untouched.",
     description:
       "We shape the chest, skirting, hands, legs, tail, behind the ears and the back. The body coat is left as it is.",
@@ -95,6 +115,7 @@ export const services: Service[] = [
   {
     slug: "full-grooming",
     title: "Full grooming",
+    seoTitle: "Full Dog Grooming and Haircut in Whitefield, Bengaluru",
     short: "All of basic grooming, plus a full body and face haircut.",
     description:
       "All the basic grooming services, plus a complete body and face haircut, styled to your dog's breed or your preference.",
@@ -104,6 +125,7 @@ export const services: Service[] = [
   {
     slug: "deshedding",
     title: "Deshedding",
+    seoTitle: "Dog Deshedding in Whitefield, Bengaluru",
     short: "Removes the loose undercoat to cut down shedding at home.",
     description:
       "Targeted removal of the loose, dead undercoat. Less hair around the house and a lighter, healthier coat.",
@@ -113,6 +135,7 @@ export const services: Service[] = [
   {
     slug: "customised",
     title: "Customised services",
+    seoTitle: "Customised Dog Grooming in Whitefield, Bengaluru",
     short: "Tell us what your pup needs and we'll build the session around them.",
     description:
       "Not sure what to pick? Tell us about your pup and we'll put together a session that suits their coat, size and temperament.",
@@ -122,6 +145,7 @@ export const services: Service[] = [
   {
     slug: "oil-massage",
     title: "Relaxing oil massage",
+    seoTitle: "Oil Massage for Dogs in Whitefield, Bengaluru",
     short: "A soothing oil massage that relaxes and nourishes the coat.",
     description:
       "A calming oil massage that eases tired muscles, soothes nervous pups and leaves the coat nourished and shiny.",
@@ -131,7 +155,7 @@ export const services: Service[] = [
 ];
 
 // Detail page content for each service (/services/[slug]).
-// DRAFT copy written from the service descriptions — please check it with the salon.
+// Written from the service descriptions; the salon should check the timings and details.
 export type ServiceDetail = {
   steps: { title: string; text: string }[];
   bestFor: string[];

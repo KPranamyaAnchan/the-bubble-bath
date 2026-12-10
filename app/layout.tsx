@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 });
 
 const description =
-  "Premium dog grooming and a pet store in Whitefield, Bengaluru. Gentle hands, hygienic tools and pet-safe products.";
+  "Dog grooming salon and pet store in Whitefield, Bengaluru. Gentle hands, sterilised tools and pet-safe products for every breed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,7 +37,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Structured data (WebSite + PetStore JSON-LD) lives on the homepage, in app/page.tsx.
+// Each page sets its own title, description and share tags with pageMetadata() (lib/seo.ts).
+// Structured data: business + website on the homepage; breadcrumbs, services and FAQs on their
+// pages (lib/schema.ts).
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

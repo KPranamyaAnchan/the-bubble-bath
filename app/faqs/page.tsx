@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import CtaBanner from "@/components/CtaBanner";
 import FaqAccordion from "@/components/FaqAccordion";
 import Highlight from "@/components/Highlight";
@@ -7,16 +10,18 @@ import SectionHeading from "@/components/SectionHeading";
 import Wave from "@/components/Wave";
 import { faqs } from "@/lib/data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/faqs/" },
-  title: "FAQs",
-  description: "Answers to common questions about grooming at The Bubble Bath in Whitefield, Bengaluru.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Dog Grooming FAQs: Booking, Breeds and Hygiene",
+  description:
+    "How long a groom takes, which breeds we groom, what products we use and how to book at The Bubble Bath, Whitefield, Bengaluru.",
+  path: "/faqs/",
+});
 
 // No design was supplied for this page; it reuses the site's components and styles.
 export default function FaqsPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbSchema([["FAQs", "/faqs/"]]), faqSchema()]} />
       <Section
         hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"

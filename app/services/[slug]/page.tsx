@@ -6,6 +6,7 @@ import Blob, { blobShapes } from "@/components/Blob";
 import Button from "@/components/Button";
 import BookButton from "@/components/booking/BookButton";
 import CtaBanner from "@/components/CtaBanner";
+import JsonLd from "@/components/JsonLd";
 import Highlight from "@/components/Highlight";
 import Icon from "@/components/Icon";
 import IconCircle from "@/components/IconCircle";
@@ -14,6 +15,8 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Wave from "@/components/Wave";
 import { serviceDetails, services, site } from "@/lib/data";
+import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -22,7 +25,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
-  return service ? { title: service.title, description: service.description } : {};
+  if (!service) return {};
+  return pageMetadata({
+    title: service.seoTitle,
+    description: `${service.description} Book by call or WhatsApp at The Bubble Bath, Whitefield, Bengaluru.`,
+    path: `/services/${service.slug}/`,
+  });
 }
 
 // Highlights the last word of the title, like the design ("Bath & <Brush>").
@@ -43,19 +51,46 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service || !detail) notFound();
 
   const others = services.filter((s) => s.slug !== slug);
+  // Service photos are still placeholders: until a real one is set in lib/data.ts, the hero
+  // shows the text on its own.
+  const hasPhoto = !service.image.startsWith("/images/placeholders/");
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            ["Services", "/services/"],
+            [service.title, `/services/${service.slug}/`],
+          ]),
+          serviceSchema(service),
+        ]}
+      />
+
       {/* Hero */}
       <Section
         hero
         className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24"
-        innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-14"
-        decor={<Wave className="text-cream" />}
+        innerClassName={hasPhoto ? "grid items-center gap-10 lg:grid-cols-2 lg:gap-14" : undefined}
+        decor={
+          <>
+            {/* Without a photo, the same pink circle as the About hero fills the right side */}
+            {!hasPhoto && (
+              <span aria-hidden className="absolute -right-24 -top-32 size-72 rounded-full bg-pink-soft md:size-96 lg:-right-10 lg:size-[28rem]" />
+            )}
+            <Wave className="text-cream" />
+          </>
+        }
       >
         <div className="animate-fade-up">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-xs font-semibold">
+              <li>
+                <Link href="/" className="text-berry hover:underline">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
               <li>
                 <Link href="/services" className="text-berry hover:underline">
                   Services
@@ -80,6 +115,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </div>
         </div>
 
+        {hasPhoto && (
         <div className="relative mx-auto w-full max-w-xl animate-fade-up [animation-delay:150ms]">
           <Blob shape="drop" className="inset-0 translate-x-3 translate-y-4 -rotate-6 bg-pink-soft" />
           <div className="relative aspect-[5/4] overflow-hidden" style={{ borderRadius: blobShapes.drop }}>
@@ -96,6 +132,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Icon name="paw" className="absolute -left-3 bottom-[12%] size-10 animate-float-slow text-pink" />
           <span aria-hidden className="absolute right-[8%] top-[6%] h-4 w-7 rounded-full bg-sun" />
         </div>
+        )}
       </Section>
 
       {/* What's included */}

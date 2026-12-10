@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import Blob from "@/components/Blob";
 import Bubble from "@/components/Bubble";
 import Button, { buttonClasses } from "@/components/Button";
@@ -10,11 +13,12 @@ import Wave from "@/components/Wave";
 import { whatsappBookingLink } from "@/lib/booking";
 import { site } from "@/lib/data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/contact/" },
-  title: "Contact Us",
-  description: `Book a grooming appointment at The Bubble Bath, Whitefield, Bengaluru. Call or WhatsApp us on ${site.phone}.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Book Dog Grooming in Whitefield: Call or WhatsApp",
+  description:
+    `Book a dog grooming appointment at The Bubble Bath, Whitefield, Bengaluru. Call or WhatsApp us on ${site.phone}. Open Tuesday to Sunday.`,
+  path: "/contact/",
+});
 
 const place = site.mapQuery;
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(place)}&z=16&output=embed`;
@@ -37,6 +41,7 @@ const info = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbSchema([["Contact Us", "/contact/"]])]} />
       {/* Hero: call or WhatsApp */}
       <Section
         hero

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 // import Image from "next/image"; // used by the commented-out "Care beyond the coat" photo
 import Blob from "@/components/Blob";
 import Highlight from "@/components/Highlight";
@@ -10,12 +13,12 @@ import ServiceDetailCard from "@/components/ServiceDetailCard";
 import Wave from "@/components/Wave";
 import { services, type IconName } from "@/lib/data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/services/" },
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Dog Grooming Services in Whitefield, Bengaluru",
   description:
-    "Regular baths, basic and full grooming, deshedding, medicated baths and more for small, large and giant breeds in Whitefield, Bengaluru.",
-};
+    "Regular and medicated baths, basic and full grooming, deshedding and oil massages for small, large and giant breeds at our Whitefield, Bengaluru salon.",
+  path: "/services/",
+});
 
 // Used by the commented-out "One-on-one sessions" / "Cuts for every age" points below.
 // const approach: { title: string; text: string; icon: IconName }[] = [
@@ -43,6 +46,7 @@ const care: { title: string; text: string; icon: IconName }[] = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbSchema([["Services", "/services/"]])]} />
       {/* Hero */}
       <Section
         hero

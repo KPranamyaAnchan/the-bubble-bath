@@ -1,4 +1,5 @@
 // import Image from "next/image";
+import Link from "next/link";
 import BookButton from "./booking/BookButton";
 import IconCircle from "./IconCircle";
 import type { Service } from "@/lib/data";
@@ -6,8 +7,8 @@ import type { Service } from "@/lib/data";
 // Service card (Services page): title, description and booking button.
 // The photo is commented out until real service photos arrive: uncomment the Image import and
 // the photo block below, and set each service's `image` in lib/data.ts.
-// The card doesn't link anywhere while the service pages are switched off
-// (app/services/_service-page); "Book this service" opens the booking popup.
+// The title and "More details" link to the service page; "Book this service" opens the
+// booking popup.
 export default function ServiceDetailCard({ service }: { service: Service }) {
   return (
     <article
@@ -27,12 +28,25 @@ export default function ServiceDetailCard({ service }: { service: Service }) {
       <div className="flex flex-1 flex-col px-2 pb-2 pt-2">
         <div className="flex items-center gap-2.5">
           <IconCircle icon={service.icon} size="sm" />
-          <h3 className="text-base leading-snug lg:text-lg">{service.title}</h3>
+          <h3 className="text-base leading-snug lg:text-lg">
+            <Link href={`/services/${service.slug}`} className="hover:text-berry">
+              {service.title}
+            </Link>
+          </h3>
         </div>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{service.description}</p>
-        <BookButton variant="pink" size="sm" service={service.title} className="mt-4 self-start">
-          Book this service
-        </BookButton>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <BookButton variant="pink" size="sm" service={service.title}>
+            Book this service
+          </BookButton>
+          <Link
+            href={`/services/${service.slug}`}
+            className="border-b-2 border-pink pb-0.5 text-sm font-semibold text-berry"
+            aria-label={`More details about ${service.title}`}
+          >
+            More details
+          </Link>
+        </div>
       </div>
     </article>
   );

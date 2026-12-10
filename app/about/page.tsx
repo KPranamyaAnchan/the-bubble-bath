@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Blob, { blobShapes } from "@/components/Blob";
 import CtaBanner from "@/components/CtaBanner";
@@ -10,12 +13,12 @@ import StepCard from "@/components/StepCard";
 import Wave from "@/components/Wave";
 import type { IconName } from "@/lib/data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/about/" },
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Our Dog Grooming Salon in Whitefield",
   description:
-    "The Bubble Bath is a clean, calm grooming salon and pet store in Whitefield, Bengaluru, built around one thing: your pet's comfort.",
-};
+    "The Bubble Bath is a clean, calm dog grooming salon and pet store in Whitefield, Bengaluru, open since 2022. One groomer, one dog, and no rushing a nervous pup.",
+  path: "/about/",
+});
 
 const stats = [
   { value: "3000+", label: "happy pups" },
@@ -48,6 +51,7 @@ const steps: { title: string; text: string; icon: IconName }[] = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbSchema([["About", "/about/"]])]} />
       {/* Hero */}
       <Section
         hero
