@@ -608,6 +608,18 @@ export const galleryItems: {
     height: 584,
     alt: "Coco and Momo, two long-coated small dogs, sitting side by side in front of The Bubble Bath's logo wall",
   },
+  {
+    title: "Leo, fluffy to dapper",
+    category: "Before/After",
+    before: {
+      image: "/images/leo-before.webp",
+      alt: "Leo the Shih Tzu before grooming, with a fluffy, untrimmed coat and a long beard",
+    },
+    image: "/images/leo-after.webp",
+    width: 900,
+    height: 1419,
+    alt: "Leo after grooming, with a short, neat trim, a rounded face and a floral bow tie",
+  },
   //   { title: "Poodle perfection", category: "Dogs", image: "/images/placeholders/gallery-11.svg", width: 800, height: 880 },
   //   { title: "Calm hands, calm pup", category: "Before/After", image: "/images/placeholders/gallery-3.svg", width: 800, height: 1020 },
   //   { title: "Before you ask: yes, that's the same dog", category: "Salon", image: "/images/placeholders/gallery-6.svg", width: 800, height: 580 },
