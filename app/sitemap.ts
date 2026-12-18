@@ -7,8 +7,8 @@ import { services } from "@/lib/data";
 
 // Lists every public page for search engines (served at /sitemap.xml).
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Add "/privacy" (and "/blogs") back when those pages are switched on.
-  const pages = ["", "/about", "/services", "/gallery", "/faqs", "/contact"];
+  // Add "/blogs" back when it is switched on.
+  const pages = ["", "/about", "/services", "/gallery", "/faqs", "/contact", "/privacy"];
   return [
     ...pages.map((path) => ({
       url: `${siteUrl}${path}/`, // trailing slash matches the exported page URLs

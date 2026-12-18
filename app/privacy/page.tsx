@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Wave from "@/components/Wave";
 import { site } from "@/lib/data";
+import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How The Bubble Bath collects, uses and protects your personal data when you book a groom.",
-};
+  description:
+    "How The Bubble Bath collects, uses and protects your personal data when you book a groom or visit our website.",
+  path: "/privacy/",
+});
+
+const msPrivacy = "https://privacy.microsoft.com/privacystatement";
+const link = "font-semibold text-berry hover:underline";
 
 // Written to follow India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025
 // (notice contents: what we collect, why, how to withdraw consent, exercise rights and complain).
 // Not legal advice: have it reviewed before launch, and update "Last updated" when it changes.
-const lastUpdated = "26 November 2026";
+const lastUpdated = "18 December 2026";
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbSchema([["Privacy Policy", "/privacy/"]])]} />
       <Section hero className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24" decor={<Wave className="text-cream" />}>
         <SectionHeading
           as="h1"
@@ -68,12 +77,20 @@ export default function PrivacyPage() {
             IP address, browser type and the pages requested) to keep the site running and secure. We do not use this to
             identify you.
           </p>
+          <p>
+            <strong>Website usage (Microsoft Clarity).</strong> We work with Microsoft Clarity and Microsoft Advertising to
+            see how visitors use our website, through behavioural metrics, heatmaps and session replay. This shows us,
+            for example, which pages are visited, where people tap or click and how far they scroll. It is collected
+            with first- and third-party cookies and similar technology, and includes your device and browser type,
+            approximate location and IP address. We use it only to improve the website, not to identify you.
+          </p>
 
           <h2>3. Why we use it</h2>
           <ul>
             <li>To respond to your booking request and confirm, change or remind you about appointments.</li>
             <li>To groom your dog safely, for example by noting skin sensitivities or behaviour you tell us about.</li>
             <li>To answer your questions and handle any complaints.</li>
+            <li>To understand how visitors use our website and make it easier to use (Microsoft Clarity).</li>
             <li>To meet our legal obligations.</li>
           </ul>
           <p>
@@ -96,6 +113,14 @@ export default function PrivacyPage() {
               Service providers that help us run this website and manage bookings (for example our website host and the
               messaging or scheduling tools we use). They may only use your data to provide their service to us.
             </li>
+            <li>
+              Microsoft, which provides Clarity (see section 2). Microsoft collects and uses this data as described in
+              the{" "}
+              <a href={msPrivacy} target="_blank" rel="noopener noreferrer" className={link}>
+                Microsoft Privacy Statement
+              </a>
+              , which may include using it to improve and provide its own products, such as advertising.
+            </li>
             <li>Government authorities or others, when the law requires it.</li>
           </ul>
 
@@ -103,14 +128,20 @@ export default function PrivacyPage() {
           <p>
             The Contact page shows a map from Google Maps, and some buttons open WhatsApp, Instagram or Facebook. These
             services are run by other companies, which may collect data (including cookies) under their own privacy
-            policies once you use them. Apart from this, our website does not use cookies for tracking or advertising.
+            policies once you use them.
+          </p>
+          <p>
+            Our website also uses cookies from Microsoft Clarity (see section 2). Apart from this, we do not use cookies
+            for tracking or advertising. You can stop Clarity collecting data by blocking or deleting cookies in your
+            browser settings, or with a browser extension that blocks trackers. The website will still work.
           </p>
 
           <h2>7. How long we keep it</h2>
           <p>
             We keep your booking details for as long as you are a customer, and delete them within 12 months of your last
             visit or request, unless the law requires us to keep them longer. If you ask us to delete your data, we will
-            do so unless we must keep it by law.
+            do so unless we must keep it by law. Website usage data in Microsoft Clarity is kept only for the limited
+            period set by Microsoft&apos;s own terms.
           </p>
 
           <h2>8. How we protect it</h2>

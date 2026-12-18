@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import BookingProvider from "@/components/booking/BookingProvider";
+import Clarity from "@/components/Clarity";
 import { site } from "@/lib/data";
 import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </BookingProvider>
         <ScrollReveal />
+        <Clarity />
       </body>
     </html>
   );

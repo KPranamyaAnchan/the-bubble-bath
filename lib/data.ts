@@ -34,6 +34,8 @@ export const site = {
   opens: "09:00",
   closes: "20:30",
   bookHref: "/contact",
+  // Microsoft Clarity project (heatmaps and recordings; components/Clarity.tsx).
+  clarityId: "zv39xzqdw2",
   logo: "/images/logo.png",
 };
 

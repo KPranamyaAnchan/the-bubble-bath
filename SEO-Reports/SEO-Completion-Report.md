@@ -62,7 +62,7 @@ Live-site lab scores could not be taken: the host returned 403 to headless Chrom
 |---|---|
 | Google Search Console | COMPLETED: verified, sitemap read (14 pages), homepage indexed and crawlable. PENDING: check the Pages report for the other 13 URLs; request indexing for the homepage and service pages |
 | GA4 | REQUIRES ACCOUNT ACCESS + APPROVAL: not installed; needs a Measurement ID and the Privacy Policy |
-| Microsoft Clarity | REQUIRES ACCOUNT ACCESS + APPROVAL: not installed; needs a Project ID and the Privacy Policy |
+| Microsoft Clarity | Added 18 Dec (project zv39xzqdw2, in Harshil Gupta's Clarity account): script loads once, live domain only; tags call_click, whatsapp_click, book_open. Privacy Policy switched on and names Clarity. PENDING: IP blocking (needs the salon's and office's IPs), add the client under Team |
 | Google Business Profile | REQUIRES ACCOUNT ACCESS: address must be corrected to the website's |
 | Schema | COMPLETED (validate live with the Rich Results Test after deploying) |
 | Sitemap | COMPLETED: 14 URLs |
@@ -79,7 +79,7 @@ llms.txt and llms-full.txt are an emerging convention, not a Google ranking fact
 | Phase 1: inspection and audit | COMPLETED |
 | Phase 2: GBP audit | REQUIRES ACCOUNT ACCESS (public-data findings and checklist in Off-Page report) |
 | Phase 3: Search Console | COMPLETED for setup, sitemap and homepage crawl/index checks. PENDING: Pages report, Performance data |
-| Phase 4: Clarity | REQUIRES ACCOUNT ACCESS (setup steps in Growth Plan) |
+| Phase 4: Clarity | COMPLETED (installed with the Privacy Policy); heatmap review after 1–2 weeks of traffic |
 | Phase 5: GA4 | REQUIRES ACCOUNT ACCESS (setup steps in Growth Plan) |
 | Phase 6: keyword research | COMPLETED (qualitative; no verified volumes) |
 | Phase 7: competitor analysis | COMPLETED (no backlink data) |
