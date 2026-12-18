@@ -9,8 +9,8 @@ Date: 10 December 2026
 | 1 | XML sitemap | ✅ Updated | `/sitemap.xml`, now 14 URLs (6 pages + 8 service pages) |
 | 2 | robots.txt | ✅ Correct | Allows all, points to the sitemap |
 | 3 | Canonical tags | ✅ Correct | Absolute, trailing slash, on every page incl. service pages |
-| 4 | Indexability | ⚠️ Unverified | No `noindex` on public pages; actual index status needs Search Console |
-| 5 | Crawlability | ⚠️ Check | Spoofed Googlebot/Bingbot user agents get 403 from the host (see below) |
+| 4 | Indexability | ✅ Homepage indexed | Other 13 pages: check the Search Console Pages report |
+| 5 | Crawlability | ✅ | Search Console live test: "URL is available to Google". The 403 only affects spoofed bots |
 | 6 | Status codes | ✅ | Pages 200, missing pages 404 |
 | 7 | Broken links | ✅ None | 21 internal links checked in the build |
 | 8 | Redirect chains | ✅ None | http→https and www→non-www are single 301s |
@@ -29,7 +29,11 @@ Date: 10 December 2026
 | 21 | Hreflang | N/A | English-only site for India (`lang="en"`, `og:locale en_IN`) |
 | 22 | 404 page | ✅ | Real 404 status, `noindex`, link home |
 
-## Crawler blocking (needs checking)
+## Crawler blocking: resolved, not a problem
+
+Search Console results (checked by the account owner, 18 Dec 2026): thebubblebath.in is a verified Domain property; the sitemap was submitted on 1 Dec, last read 16 Dec with status Success and 14 pages found; the homepage is indexed (last crawled 7 Dec by Googlebot smartphone, crawl and indexing allowed, canonical https://thebubblebath.in/); a live test says "URL is available to Google" and "Page can be indexed".
+
+The original check is kept below for reference.
 
 ```
 Normal Chrome user agent           → 200

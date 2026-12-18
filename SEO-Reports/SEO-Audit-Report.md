@@ -35,8 +35,10 @@ Not available: Google Search Console, Google Analytics, Microsoft Clarity, Googl
 
 ### Critical
 1. **Address mismatch (NAP).** Website: "Max Sunflower, B 004, Ground Floor, 1235 ITPL Road, near Hope Farm Signal". Google Business Profile and directories: "002, Max Sunflower, Balaji Eternal Bliss Block-A, 1235, Whitefield Main Rd, near Hope Forum Circle". **Confirmed: the website address is correct.** The Google Business Profile and directory listings must be corrected. *Requires account access.*
-2. **Possible crawler blocking by the host.** Requests with a Googlebot or Bingbot user agent get HTTP 403; GPTBot gets 429; normal browsers get 200. This is probably Hostinger's bot protection rejecting *spoofed* bots (from non-Google IPs), but it must be confirmed with Search Console → URL Inspection → "Test live URL". *Requires account access.*
-3. **Indexing unknown.** A web search for the domain returned no pages from thebubblebath.in, while a third-party directory page ranks for the brand name. Confirm in Search Console. *Requires account access.*
+2. ~~**Possible crawler blocking by the host.**~~ **Resolved, not a problem (18 Dec):** Search Console's live test says the homepage is available to Google and can be indexed. The 403 only affects fake bots. Original finding: Requests with a Googlebot or Bingbot user agent get HTTP 403; GPTBot gets 429; normal browsers get 200. This is probably Hostinger's bot protection rejecting *spoofed* bots (from non-Google IPs), but it must be confirmed with Search Console → URL Inspection → "Test live URL". *Requires account access.*
+3. **Indexing unknown.** A web search for the domain returned no pages from thebubblebath.in, while a third-party directory page ranks for the brand name. **Update (18 Dec):** the homepage is indexed. Index status of the other 13 pages still needs checking in the Search Console Pages report.
+
+Search Console results (checked by the account owner, 18 Dec 2026): thebubblebath.in is a verified Domain property; the sitemap was submitted on 1 Dec, last read 16 Dec with status Success and 14 pages found; the homepage is indexed (last crawled 7 Dec by Googlebot smartphone, crawl and indexing allowed, canonical https://thebubblebath.in/); a live test says "URL is available to Google" and "Page can be indexed".
 
 ### High
 4. Inner page titles had no search terms. **Fixed.**

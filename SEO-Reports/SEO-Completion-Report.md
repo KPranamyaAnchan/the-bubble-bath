@@ -7,7 +7,9 @@ Site: https://thebubblebath.in
 
 The site was already technically sound: HTTPS, redirects, canonicals, sitemap, real 404, alt text, Lighthouse SEO 100. This round fixed what was weak in the code: titles, share tags and structured data, plus the new service pages and llms files. The biggest remaining risks are **outside the code**: the wrong address on the Google Business Profile, a possible host block on search engine bots, and unknown index status. They all need account access.
 
-**Deployment:** nothing has been deployed. All changes are local and staged in git, not committed or pushed. Pushing to `main` deploys automatically through GitHub Actions.
+**Deployment:** committed as 5fc0e99 and deployed to https://thebubblebath.in on 10 Dec 2026 (GitHub Actions run succeeded). All pages, the sitemap (14 URLs) and both llms files were checked live.
+
+**Search Console (18 Dec):** thebubblebath.in is a verified Domain property; the sitemap was submitted on 1 Dec, last read 16 Dec with status Success and 14 pages found; the homepage is indexed (last crawled 7 Dec by Googlebot smartphone, crawl and indexing allowed, canonical https://thebubblebath.in/); a live test says "URL is available to Google" and "Page can be indexed". Google's indexed copy of the homepage dates from 7 Dec, before the SEO changes went live.
 
 ## Problems resolved (implemented and checked in the production build)
 
@@ -58,7 +60,7 @@ Live-site lab scores could not be taken: the host returned 403 to headless Chrom
 
 | Area | Status |
 |---|---|
-| Google Search Console | REQUIRES ACCOUNT ACCESS: not verified as far as the code shows; index status unknown |
+| Google Search Console | COMPLETED: verified, sitemap read (14 pages), homepage indexed and crawlable. PENDING: check the Pages report for the other 13 URLs; request indexing for the homepage and service pages |
 | GA4 | REQUIRES ACCOUNT ACCESS + APPROVAL: not installed; needs a Measurement ID and the Privacy Policy |
 | Microsoft Clarity | REQUIRES ACCOUNT ACCESS + APPROVAL: not installed; needs a Project ID and the Privacy Policy |
 | Google Business Profile | REQUIRES ACCOUNT ACCESS: address must be corrected to the website's |
@@ -76,7 +78,7 @@ llms.txt and llms-full.txt are an emerging convention, not a Google ranking fact
 |---|---|
 | Phase 1: inspection and audit | COMPLETED |
 | Phase 2: GBP audit | REQUIRES ACCOUNT ACCESS (public-data findings and checklist in Off-Page report) |
-| Phase 3: Search Console | REQUIRES ACCOUNT ACCESS |
+| Phase 3: Search Console | COMPLETED for setup, sitemap and homepage crawl/index checks. PENDING: Pages report, Performance data |
 | Phase 4: Clarity | REQUIRES ACCOUNT ACCESS (setup steps in Growth Plan) |
 | Phase 5: GA4 | REQUIRES ACCOUNT ACCESS (setup steps in Growth Plan) |
 | Phase 6: keyword research | COMPLETED (qualitative; no verified volumes) |
@@ -85,13 +87,13 @@ llms.txt and llms-full.txt are an emerging convention, not a Google ranking fact
 | Phase 8: H1 wording, content expansion | REQUIRES APPROVAL |
 | Phase 8: image compression / WebP | REQUIRES APPROVAL |
 | Phase 9: technical SEO + schema | COMPLETED |
-| Phase 9: crawler 403 check | REQUIRES ACCOUNT ACCESS |
+| Phase 9: crawler 403 check | COMPLETED: not a problem (live test passes) |
 | Phase 9: image caching header (`immutable`) | PENDING (recommendation) |
 | Phase 10: content strategy and calendar | COMPLETED (publishing requires approval) |
 | Phase 11: off-page plan | COMPLETED (backlink audit needs Search Console or a paid tool) |
 | Phase 12–13: llms.txt, llms-full.txt | COMPLETED |
 | Phase 14: final validation (build, lint, links, schema, Lighthouse) | COMPLETED locally; live validation after deployment |
 | Salon to check service-page copy and timings | PENDING |
-| Commit and deploy | REQUIRES APPROVAL |
+| Commit and deploy | COMPLETED (10 Dec) |
 | Privacy Policy | NOT APPLICABLE until tracking is added |
 | Hreflang, pagination | NOT APPLICABLE |

@@ -7,11 +7,12 @@ No ranking position or traffic number can be promised. This plan puts the most l
 
 | Task | Owner | Status |
 |---|---|---|
-| Deploy this round's SEO changes | You (push to `main`) | Requires approval |
-| Verify the domain in Google Search Console (Domain property via DNS TXT record in Hostinger) | Account owner | Requires account access |
-| URL Inspection → "Test live URL" on `/` to confirm Googlebot isn't blocked (403) | Account owner | Requires account access |
-| Submit `https://thebubblebath.in/sitemap.xml` in Search Console | Account owner | Requires account access |
-| Request indexing for Home, Services and the 8 service pages | Account owner | Requires account access |
+| Deploy this round's SEO changes | Dev | Completed 10 Dec |
+| Verify the domain in Google Search Console | Account owner | Already done (Domain property) |
+| URL Inspection → "Test live URL" on `/` | Account owner | Completed 18 Dec: available to Google, can be indexed |
+| Submit `https://thebubblebath.in/sitemap.xml` | Account owner | Done 1 Dec; read 16 Dec, 14 pages found |
+| Pages report: list any of the 14 URLs that aren't indexed, and why | Account owner | Pending |
+| Request indexing for Home (last crawled 7 Dec, before the SEO changes) and the 8 service pages | Account owner | Pending |
 | Correct the Google Business Profile address; set the website link and categories | GBP owner | Requires account access |
 | Bing Webmaster Tools: import from Search Console | Account owner | Requires account access |
 | Convert the 4 large PNGs to WebP | Dev | Requires approval |
