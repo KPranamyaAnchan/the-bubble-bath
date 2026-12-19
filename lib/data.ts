@@ -37,7 +37,7 @@ export const site = {
   // Analytics (components/Analytics.tsx): Microsoft Clarity project and Google Analytics 4
   // measurement ID ("G-…"; Google Analytics stays off while it is empty).
   clarityId: "zv39xzqdw2",
-  ga4Id: "",
+  ga4Id: "G-4S385F1GRK",
   logo: "/images/logo.png",
 };
 
