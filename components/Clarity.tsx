@@ -26,7 +26,8 @@ if (location.hostname === "thebubblebath.in") {
 
 export default function Clarity() {
   return (
-    <Script id="clarity" strategy="afterInteractive">
+    // Not id="clarity": an element with that id would become window.clarity and break the tag.
+    <Script id="ms-clarity-init" strategy="afterInteractive">
       {snippet}
     </Script>
   );
