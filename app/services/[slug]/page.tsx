@@ -15,7 +15,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Wave from "@/components/Wave";
 import { serviceDetails, services, site } from "@/lib/data";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, serviceId, serviceSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -64,6 +64,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             [service.title, `/services/${service.slug}/`],
           ]),
           serviceSchema(service),
+          webPageSchema("WebPage", `/services/${service.slug}/`, service.title, serviceId(service)),
         ]}
       />
 

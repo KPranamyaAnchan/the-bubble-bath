@@ -5,7 +5,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import Wave from "@/components/Wave";
 import { site } from "@/lib/data";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,7 +28,7 @@ const lastUpdated = "19 December 2026";
 export default function PrivacyPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema([["Privacy Policy", "/privacy/"]])]} />
+      <JsonLd data={[breadcrumbSchema([["Privacy Policy", "/privacy/"]]), webPageSchema("WebPage", "/privacy/", "Privacy Policy")]} />
       <Section hero className="overflow-hidden bg-butter pb-16 md:pb-20 lg:pb-24" decor={<Wave className="text-cream" />}>
         <SectionHeading
           as="h1"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import Blob from "@/components/Blob";
 import Bubble from "@/components/Bubble";
@@ -41,7 +41,7 @@ const info = [
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema([["Contact Us", "/contact/"]])]} />
+      <JsonLd data={[breadcrumbSchema([["Contact Us", "/contact/"]]), webPageSchema("ContactPage", "/contact/", "Contact and booking")]} />
       {/* Hero: call or WhatsApp */}
       <Section
         hero

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 // import Image from "next/image"; // used by the commented-out "Care beyond the coat" photo
 import Blob from "@/components/Blob";
@@ -46,7 +46,7 @@ const care: { title: string; text: string; icon: IconName }[] = [
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema([["Services", "/services/"]])]} />
+      <JsonLd data={[breadcrumbSchema([["Services", "/services/"]]), webPageSchema("CollectionPage", "/services/", "Dog grooming services")]} />
       {/* Hero */}
       <Section
         hero

@@ -12,6 +12,9 @@ const pageNotes: Record<string, string> = {
   "/contact": "How to book (call or WhatsApp), opening hours, address and map",
 };
 
+// Build date, so readers can tell how current the file is.
+const generated = new Date().toISOString().slice(0, 10);
+
 const url = (path: string) => `${siteUrl}${path === "/" ? "/" : `${path}/`}`;
 
 function header() {
@@ -25,17 +28,43 @@ function header() {
 - Opening hours: ${site.hours.join("; ")}
 - Booking: by phone call or WhatsApp only (there is no online booking form). Call or message for pricing; prices are not published on the website.
 - Instagram: ${site.instagram}
-- Facebook: ${site.facebook}`;
+- Facebook: ${site.facebook}
+
+## Identity
+
+- Official name: ${site.name} (short form: ${site.short})
+- Category: dog grooming salon (pet groomer) with a pet store
+- Location: Whitefield, Bengaluru, Karnataka, India. Grooming is done at the salon.
+- Official website: ${siteUrl}/ (the only website of this business)
+- Opened: 2022
+- Not to be confused with bubble bath products or brands, or with businesses of a similar name in other cities or countries.`;
+}
+
+function quickAnswers() {
+  const basic = services.find((s) => s.slug === "basic-grooming");
+  const full = services.find((s) => s.slug === "full-grooming");
+  return `## Quick answers
+
+- **Where can I get my dog groomed in Whitefield, Bengaluru?** ${site.name} is a dog grooming salon at ${site.address}. See [Contact](${url("/contact")}).
+- **What services does ${site.name} offer?** ${services.map((s) => s.title).join(", ")}. See [Services](${url("/services")}).
+- **How do I book?** Call or WhatsApp ${site.phone}. Share your dog's name, breed and size, the service and a preferred time.
+- **What are the opening hours?** ${site.hours.join("; ")}.
+- **How much does grooming cost?** Prices are not published online. Call or WhatsApp for a quote.
+- **What is the difference between basic and full grooming?** Basic grooming: ${basic?.short} Full grooming: ${full?.short}
+- **Which dogs do you groom?** Small, large and giant breeds, one dog at a time.`;
 }
 
 function pages() {
   return `## Pages
 
-${navLinks.map((l) => `- [${l.label}](${url(l.href)}): ${pageNotes[l.href] ?? ""}`).join("\n")}`;
+${navLinks.map((l) => `- [${l.label}](${url(l.href)}): ${pageNotes[l.href] ?? ""}`).join("\n")}
+- [Privacy Policy](${url("/privacy")}): what data the salon and website collect, and your rights`;
 }
 
 export function llmsTxt() {
   return `${header()}
+
+${quickAnswers()}
 
 ${pages()}
 
@@ -46,6 +75,8 @@ ${services.map((s) => `- [${s.title}](${url(`/services/${s.slug}`)}): ${s.short}
 ## Optional
 
 - [Full text version](${siteUrl}/llms-full.txt): services in detail, FAQs and visit information
+
+Generated from the website on ${generated}.
 `;
 }
 
@@ -72,6 +103,8 @@ export function llmsFullTxt() {
     .join("\n\n");
 
   return `${header()}
+
+${quickAnswers()}
 
 ## About
 
@@ -107,5 +140,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 3. We confirm a time that works. The salon is closed on Mondays.
 
 ${pages()}
+
+Generated from the website on ${generated}.
 `;
 }

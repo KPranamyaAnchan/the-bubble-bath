@@ -18,7 +18,7 @@ import Testimonials from "@/components/Testimonials";
 import Wave from "@/components/Wave";
 import JsonLd from "@/components/JsonLd";
 import { hallOfFame, services, testimonials } from "@/lib/data";
-import { businessSchema, websiteSchema } from "@/lib/schema";
+import { businessSchema, webPageSchema, websiteSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -51,7 +51,13 @@ export default function Home() {
   return (
     <>
       {/* Structured data for Google: the website and the salon (no prices, by design) */}
-      <JsonLd data={[websiteSchema(), businessSchema()]} />
+      <JsonLd
+        data={[
+          websiteSchema(),
+          businessSchema(),
+          webPageSchema("WebPage", "/", "The Bubble Bath: dog grooming salon in Whitefield, Bengaluru"),
+        ]}
+      />
 
       {/* Hero */}
       <Section

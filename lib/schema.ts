@@ -6,6 +6,11 @@ import { siteUrl } from "./siteUrl";
 
 const businessId = `${siteUrl}/#business`;
 const websiteId = `${siteUrl}/#website`;
+const img = (path: string) => `${siteUrl}${path}`;
+const area = [
+  { "@type": "Place", name: "Whitefield, Bengaluru" },
+  { "@type": "City", name: "Bengaluru" },
+];
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 
 const description =
@@ -20,13 +25,23 @@ export function businessSchema() {
     name: site.name,
     alternateName: site.short,
     description,
+    slogan: site.tagline,
+    foundingDate: "2022", // "opened in Whitefield" on the About page
     url: `${siteUrl}/`,
-    logo: `${siteUrl}${site.logo}`,
-    image: `${siteUrl}/opengraph-image.png`,
+    logo: img(site.logo),
+    // Real photos of the salon, all shown on the site
+    image: [
+      img("/opengraph-image.png"),
+      img("/images/groomers-at-work.webp"),
+      img("/images/salon-dog-painting.webp"),
+      img("/images/shih-tzu-grooming-tools.webp"),
+    ],
     telephone: site.phoneIntl,
+    contactPoint: { "@type": "ContactPoint", telephone: site.phoneIntl, contactType: "reservations" },
     address: { "@type": "PostalAddress", ...site.postalAddress },
     hasMap: mapLink,
-    areaServed: { "@type": "Place", name: "Whitefield, Bengaluru" },
+    areaServed: area,
+    knowsAbout: ["Dog grooming", "Dog bathing", "Dog deshedding", "Medicated baths for dogs", "Dog haircuts"],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -58,6 +73,23 @@ export function websiteSchema() {
   };
 }
 
+// The page itself (AboutPage, ContactPage, CollectionPage…), tied to the website and the salon.
+// mainEntity: the thing the page is about, e.g. a service's "@id".
+export function webPageSchema(type: string, path: string, name: string, mainEntity?: string) {
+  return {
+    "@type": type,
+    "@id": `${siteUrl}${path}#webpage`,
+    url: `${siteUrl}${path}`,
+    name,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": websiteId },
+    about: { "@id": businessId },
+    ...(mainEntity ? { mainEntity: { "@id": mainEntity } } : {}),
+  };
+}
+
+export const serviceId = (service: Service) => `${siteUrl}/services/${service.slug}/#service`;
+
 // "Home > Services > Deshedding" trail. Pass the pages after Home, e.g. [["Services", "/services/"]].
 export function breadcrumbSchema(trail: [name: string, path: string][]) {
   const items: [string, string][] = [["Home", "/"], ...trail];
@@ -75,18 +107,25 @@ export function breadcrumbSchema(trail: [name: string, path: string][]) {
 export function serviceSchema(service: Service) {
   return {
     "@type": "Service",
+    "@id": serviceId(service),
     name: service.title,
     serviceType: "Dog grooming",
     description: service.description,
     url: `${siteUrl}/services/${service.slug}/`,
     provider: { "@id": businessId },
-    areaServed: { "@type": "Place", name: "Whitefield, Bengaluru" },
+    areaServed: area,
   };
 }
 
 export function faqSchema() {
   return {
     "@type": "FAQPage",
+    "@id": `${siteUrl}/faqs/#webpage`,
+    url: `${siteUrl}/faqs/`,
+    name: "Dog grooming FAQs",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": websiteId },
+    about: { "@id": businessId },
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Blob, { blobShapes } from "@/components/Blob";
@@ -51,7 +51,7 @@ const steps: { title: string; text: string; icon: IconName }[] = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema([["About", "/about/"]])]} />
+      <JsonLd data={[breadcrumbSchema([["About", "/about/"]]), webPageSchema("AboutPage", "/about/", "About The Bubble Bath")]} />
       {/* Hero */}
       <Section
         hero

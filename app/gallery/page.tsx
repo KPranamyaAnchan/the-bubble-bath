@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import GalleryGrid from "@/components/GalleryGrid";
 import Highlight from "@/components/Highlight";
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function GalleryPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema([["Gallery", "/gallery/"]])]} />
+      <JsonLd data={[breadcrumbSchema([["Gallery", "/gallery/"]]), webPageSchema("CollectionPage", "/gallery/", "Dog grooming gallery")]} />
       <Section
         hero
         className="overflow-hidden bg-butter"

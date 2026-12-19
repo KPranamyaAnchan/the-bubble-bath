@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${dmSans.variable}`}>
+    <html lang="en-IN" className={`${fredoka.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
