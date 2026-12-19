@@ -34,8 +34,10 @@ export const site = {
   opens: "09:00",
   closes: "20:30",
   bookHref: "/contact",
-  // Microsoft Clarity project (heatmaps and recordings; components/Clarity.tsx).
+  // Analytics (components/Analytics.tsx): Microsoft Clarity project and Google Analytics 4
+  // measurement ID ("G-…"; Google Analytics stays off while it is empty).
   clarityId: "zv39xzqdw2",
+  ga4Id: "",
   logo: "/images/logo.png",
 };
 
